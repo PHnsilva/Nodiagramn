@@ -1,0 +1,61 @@
+#!/usr/bin/env node
+import { readFile, stat, writeFile, rename, unlink } from 'node:fs/promises';
+import { dirname, basename, resolve, extname, relative } from 'node:path';
+import { randomUUID } from 'node:crypto';
+import { InputError, validate } from '../src/model.js';
+
+const help = `nodiagranm 0.1.0 — C4 de implantação offline
+Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
+  -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
+  --check       Somente validar a estrutura da entrada
+  -h, --help    Mostrar ajuda
+  -v, --version Mostrar versão
+Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
+
+async function main(args) {
+  if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(help);
+  if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.1.0');
+  let input, output, check = false;
+  for (let i = 0; i < args.length; i++) {
+    const arg = args[i];
+    if (arg === '--check' && !check) check = true;
+    else if (['-o', '--output'].includes(arg) && !output) {
+      output = args[++i];
+      if (!output || output.startsWith('-')) throw new InputError(`${arg}: informe o caminho do PNG.`);
+    } else if (arg.startsWith('-')) throw new InputError(`Opção desconhecida ou repetida: ${arg}. Use --help.`);
+    else if (!input) input = arg;
+    else throw new InputError(`Argumento inesperado: ${arg}. Use --help.`);
+  }
+  if (!input) throw new InputError('Informe entrada.json. Use --help.');
+  if (check && output) throw new InputError('--check não aceita --output.');
+  const inputPath = resolve(input);
+  if ((await stat(inputPath)).size > 1024 * 1024) throw new InputError('Entrada excede 1 MiB; divida o diagrama.');
+  let model;
+  try { model = JSON.parse(await readFile(inputPath, 'utf8')); }
+  catch (error) {
+    if (error instanceof SyntaxError) throw new InputError('JSON inválido; confira aspas, vírgulas e codificação UTF-8 sem BOM.');
+    throw error;
+  }
+  validate(model);
+  if (check) return console.log('Entrada válida. Fatos e evidências devem ser conferidos pelo autor.');
+  const outputPath = resolve(output ?? inputPath.replace(/\.[^./\\]+$/u, '') + '.png');
+  if (extname(outputPath).toLowerCase() !== '.png') throw new InputError('A saída deve ter extensão .png.');
+  if (outputPath.toLowerCase() === inputPath.toLowerCase()) throw new InputError('Entrada e saída devem ter caminhos diferentes.');
+  const { render } = await import('../src/render.js');
+  const { png, warnings } = await render(model);
+  const temp = resolve(dirname(outputPath), `.${basename(outputPath)}.${randomUUID()}.tmp`);
+  try {
+    await writeFile(temp, png, { flag: 'wx' });
+    await rename(temp, outputPath);
+  } finally { await unlink(temp).catch(() => {}); }
+  for (const warning of warnings) console.error(`Aviso: ${warning}`);
+  console.log(`PNG: ${relative(process.cwd(), outputPath) || basename(outputPath)}`);
+}
+
+try { await main(process.argv.slice(2)); }
+catch (error) {
+  const io = { ENOENT: 'Arquivo ou pasta não encontrado; confira os caminhos e crie a pasta de saída.', EACCES: 'Sem permissão para ler ou gravar o arquivo.', EPERM: 'Arquivo bloqueado ou sem permissão; feche o PNG e tente novamente.', EISDIR: 'Esperado um arquivo, mas o caminho é uma pasta.' };
+  const dependency = ['ERR_MODULE_NOT_FOUND', 'MODULE_NOT_FOUND'].includes(error.code);
+  console.error(`Erro: ${io[error.code] ?? (dependency ? 'Dependência ausente; execute npm.cmd ci --ignore-scripts no checkout.' : error.message)}`);
+  process.exitCode = error instanceof InputError ? 2 : 1;
+}

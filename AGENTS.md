@@ -1,0 +1,13 @@
+# Nodiagranm — instruções do projeto
+
+- Consulte README.md, docs/escopo.md, docs/arquitetura.md, docs/validacao.md e a issue completa antes de implementar. A issue #1 cobre somente C4 de implantação.
+- Trabalhe em uma branch e um PR por issue. Preserve alterações existentes. Nunca envie para main, faça merge ou publique versões sem autorização explícita de Pedro.
+- A CLI é independente e funciona offline após a instalação. Não introduza servidor, infraestrutura, telemetria, API remota ou dependência dos sistemas ilustrados. Não gere cobranças.
+- A entrada descreve fatos, grupos e relações. Mantenha o layout automático; não adicione coordenadas por projeto nem ajustes manuais para exemplos específicos.
+- Valide estrutura com mensagens curtas e códigos de saída documentados. Preserve PNGs existentes quando uma entrada falhar. A conferência semântica e das evidências cabe ao agente/autor.
+- Use esta implementação da branch para gerar os diagramas do próprio projeto. Inspecione PNGs simples e densos, inclusive na largura de um PR. Documente limitações observadas.
+- Execute `node --test tests/*.test.js`. Mudanças em layout/renderização exigem regenerar os exemplos, inspeção visual e `node scripts/benchmark.js`. Registre método e resultados em docs/validacao.md; não afirme economia de tokens sem comparação reproduzível.
+- Mantenha compatibilidade do contrato v1 ao ampliar o catálogo. As próximas entregas são UML de atividades (#2) e casos de uso (#3); não as inclua no PR do MVP.
+- Todo conteúdo público deve ser genérico: código, modelos e exemplos sintéticos. Nunca copie dados, arquivos, diagramas ou código corporativos e nunca envie material privado a geradores externos.
+- O código próprio permanece `UNLICENSED` até decisão de Pedro. Preserve licenças, fontes e avisos de terceiros em assets/ e third_party/. Não escolha licença para o código próprio nesta rodada.
+- Registre decisões e instruções de retomada no repositório. Este AGENTS.md é local ao projeto; não altere o arquivo global do perfil.

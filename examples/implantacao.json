@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "title": "Biblioteca Aurora",
+  "environment": "Produção · exemplo sintético",
+  "nodes": [
+    { "id": "host", "name": "Servidor local", "technology": "Linux", "status": "publicado" },
+    { "id": "runtime", "parent": "host", "name": "Aplicações", "technology": "Processos isolados" },
+    { "id": "storage", "parent": "host", "name": "Persistência", "technology": "Volume local" }
+  ],
+  "instances": [
+    { "id": "web", "parent": "runtime", "kind": "container", "name": "Portal", "responsibility": "Consulta o catálogo e recebe reservas.", "technology": "Aplicação web", "status": "publicado" },
+    { "id": "db", "parent": "storage", "kind": "container", "name": "Catálogo", "responsibility": "Armazena títulos, leitores e reservas.", "technology": "SQL", "status": "publicado" },
+    { "id": "worker", "parent": "runtime", "kind": "container", "name": "Avisos", "responsibility": "Envia lembretes de devolução.", "technology": "Processo agendado", "status": "proposto" }
+  ],
+  "externals": [
+    { "id": "email", "name": "Correio externo", "responsibility": "Entrega mensagens aos leitores.", "status": "pendente" }
+  ],
+  "relationships": [
+    { "from": "web", "to": "db", "label": "Consulta e reserva", "technology": "SQL" },
+    { "from": "worker", "to": "db", "label": "Lê devoluções", "technology": "SQL", "status": "proposto" },
+    { "from": "worker", "to": "email", "label": "Envia lembretes", "technology": "SMTP", "status": "proposto" }
+  ]
+}
