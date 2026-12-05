@@ -85,7 +85,7 @@ JSON em UTF-8, sem BOM. Não envie coordenadas, cores, SVG, fontes ou caminhos d
 | `role` | Função visual opcional: `hosting` nos nós; `web`, `mobile`, `queue`, `database` ou `hosting` nas instâncias/externos. Não altera `kind`. |
 | `icons` | Array opcional de até quatro chaves distintas do catálogo: `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
 
-`role` escolhe um símbolo semântico; `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. O app mobile do exemplo usa **Ionic Vue + Capacitor**, uma stack explícita; o provedor da fila é RabbitMQ, autogerenciado nas máquinas virtuais Azure. O grupo de hospedagem não afirma uso de um serviço gerenciado específico.
+`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. O app mobile do exemplo usa **Ionic Vue + Capacitor**, uma stack explícita; o provedor da fila é RabbitMQ, autogerenciado nas máquinas virtuais Azure. O grupo de hospedagem não afirma uso de um serviço gerenciado específico.
 
 Exemplo de ampliação de uma instância v1:
 

@@ -41,7 +41,7 @@ export function wrap(value, width, size = 14) {
 }
 
 function blocks(item, group = false) {
-  const width = WIDTH - 32;
+  const width = WIDTH - (item.role === 'queue' && !group ? 56 : 32);
   const sections = [
     { lines: wrap(item.name, width - 28, 16), size: 16, color: '#20364b' },
     { lines: wrap(item.role ? roles[item.role] : item.typeLabel, width, 12), size: 12, color: '#526578' },
@@ -50,12 +50,14 @@ function blocks(item, group = false) {
     { lines: wrap(item.details, width, 12), size: 12, color: '#526578' },
     { lines: item.status ? [item.status] : [], size: 12, color: colors[item.status] }
   ].filter(section => section.lines.length);
-  let y = 18;
+  const topInset = !group && ['database', 'web', 'mobile', 'queue'].includes(item.role) ? 30 : 0;
+  let y = 18 + topInset;
   sections.forEach((section, i) => {
     section.y = y;
     y += section.lines.length * (section.size + 5) + (i === 0 ? 4 : 3);
   });
-  return { sections, height: y + 12 + (item.icons?.length ? 36 : 0) };
+  const height = y + 12 + (item.icons?.length ? 36 : 0);
+  return { sections, topInset, height: item.role === 'mobile' && !group ? Math.max(340, height + 32) : height };
 }
 
 function textLines(lines, x, y, size, color, extra = '') {
@@ -78,11 +80,23 @@ function icon(type, x, y) {
   return `<g transform="translate(${x},${y})" ${base}><rect x="1" y="1" width="17" height="15" rx="2"/><path d="M1 5h17"/></g>`;
 }
 
-function semanticDecoration(role, x, y, width, height, stroke) {
-  // Keep outlines inside the rectangle used by ELK for connection endpoints.
-  if (role === 'database') return `<path d="M${x},${y + 7} Q${x + width / 2},${y - 5} ${x + width},${y + 7} M${x},${y + height - 9} Q${x + width / 2},${y + height + 3} ${x + width},${y + height - 9}" fill="none" stroke="${stroke}"/>`;
-  if (role === 'queue') return `<path d="M${x + 5},${y + 8}v${height - 16}M${x + width - 5},${y + 8}v${height - 16}" stroke="${stroke}"/>`;
-  return '';
+export function elementShape(role, x, y, w, h, fill, stroke, dashed = false) {
+  const attrs = `fill="${fill}" stroke="${stroke}" stroke-width="1.3" ${dashed ? 'stroke-dasharray="6 4"' : ''}`;
+  let shell, details = '';
+  if (role === 'database') {
+    // One cylinder silhouette, not a rectangle with curved decorations on top.
+    shell = `<path d="M${x},${y + 16} C${x},${y - 5.3333333333} ${x + w},${y - 5.3333333333} ${x + w},${y + 16} V${y + h - 16} C${x + w},${y + h + 5.3333333333} ${x},${y + h + 5.3333333333} ${x},${y + h - 16} Z" ${attrs}/>`;
+    details = `<path d="M${x},${y + 16} C${x},${y + 37.3333333333} ${x + w},${y + 37.3333333333} ${x + w},${y + 16}" fill="none" stroke="${stroke}"/>`;
+  } else if (role === 'queue') {
+    shell = `<path d="M${x + 14},${y} H${x + w - 14} C${x + w + 4.6666666667},${y} ${x + w + 4.6666666667},${y + h} ${x + w - 14},${y + h} H${x + 14} C${x - 4.6666666667},${y + h} ${x - 4.6666666667},${y} ${x + 14},${y} Z" ${attrs}/>`;
+    details = `<path d="M${x + 14},${y} C${x + 32.6666666667},${y} ${x + 32.6666666667},${y + h} ${x + 14},${y + h}" fill="none" stroke="${stroke}"/><path d="M${x + 40},${y + 12}v12m8-12v12m8-12v12" fill="none" stroke="${stroke}" stroke-width="3"/>`;
+  } else {
+    const radius = role === 'mobile' ? 26 : role === 'web' ? 3 : role === 'group' ? 4 : 9;
+    shell = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" ${attrs}/>`;
+    if (role === 'web') details = `<path d="M${x},${y + 28}h${w}" stroke="${stroke}"/><g fill="${stroke}"><circle cx="${x + 12}" cy="${y + 14}" r="2"/><circle cx="${x + 21}" cy="${y + 14}" r="2"/><circle cx="${x + 30}" cy="${y + 14}" r="2"/></g>`;
+    if (role === 'mobile') details = `<path d="M${x + w / 2 - 22},${y + 15}h44M${x + w / 2 - 28},${y + h - 15}h56" stroke="${stroke}" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return `<g data-shape="${role ?? 'generic'}">${shell}${details}</g>`;
 }
 
 export function arrowHead(points) {
@@ -189,14 +203,14 @@ export async function render(model) {
       const group = item.type === 'node';
       const fill = group ? ['#f2f6fa', '#eaf2f5', '#f0eef8', '#edf5ef'][depth % 4] : item.type === 'external' ? '#fff6e8' : '#ffffff';
       const stroke = item.status ? colors[item.status] : group ? '#afc1cd' : '#91a8b9';
-      shapes.push(`<rect x="${x}" y="${y}" width="${node.width}" height="${node.height}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="1.3" ${item.status === 'proposto' || item.type === 'external' ? 'stroke-dasharray="6 4"' : ''}/>`);
+      shapes.push(elementShape(group ? 'group' : item.role, x, y, node.width, node.height, fill, stroke, item.status === 'proposto' || item.type === 'external'));
       const foreground = group ? headers : shapes;
+      const inset = !group && item.role === 'queue' ? 32 : 16;
       // Cover only the text area, keeping the connection visible alongside the header.
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
-      foreground.push(icon(item.role ?? item.type, x + 16, y + 15));
-      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(logo(key, x + 16 + i * 38, y + item.content.height - 42));
-      if (!group) foreground.push(semanticDecoration(item.role, x, y, node.width, node.height, stroke));
-      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? 42 : 16), y + section.y + section.size - 2, section.size, section.color));
+      foreground.push(icon(item.role ?? item.type, x + inset, y + 15 + item.content.topInset));
+      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(logo(key, x + inset + i * 38, y + item.content.height - 42 - (!group && item.role === 'mobile' ? 24 : 0)));
+      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section.color));
     }
     for (const edge of node.edges ?? []) {
       // ELK keeps cross-hierarchy edges at root but coordinates in edge.container.

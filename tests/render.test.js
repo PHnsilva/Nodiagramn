@@ -1,8 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { render, wrap, arrowHead } from '../src/render.js';
+import { render, wrap, arrowHead, elementShape } from '../src/render.js';
 const near = (a, b) => Math.abs(a - b) < 0.1;
+test('semantic outlines replace the rectangular shell and retain status on the silhouette', () => {
+  for (const role of ['database', 'queue']) {
+    const svg = elementShape(role, 0, 0, 244, 220, '#fff', '#123', true);
+    assert.ok(!svg.includes('<rect'), `${role} must not have a rectangular shell`);
+    assert.match(svg, /<path[^>]+fill="#fff"[^>]+stroke-dasharray="6 4"/u);
+  }
+  assert.match(elementShape('web', 0, 0, 244, 220, '#fff', '#123'), /<circle/u, 'browser toolbar');
+  assert.match(elementShape('mobile', 0, 0, 244, 340, '#fff', '#123'), /rx="26"/u, 'device silhouette');
+});
 test('arrow tips follow final segment in all four directions', () => {
   assert.equal(arrowHead([{ x: 10, y: 0 }, { x: 10, y: 20 }]), 'M6,13 L10,20 L14,13');
   assert.equal(arrowHead([{ x: 10, y: 20 }, { x: 10, y: 0 }]), 'M14,7 L10,0 L6,7');

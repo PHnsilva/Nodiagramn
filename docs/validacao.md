@@ -18,7 +18,7 @@ Os dez exemplos foram regenerados pela CLI da branch, incluindo o diagrama da pr
 
 ## Testes automatizados
 
-**64 testes aprovados, zero falhas.** A suíte usa a CLI real, além de validação e geometria:
+**65 testes aprovados, zero falhas.** A suíte usa a CLI real, além de validação e geometria:
 
 - Preserva os modelos v1 anteriores; novos campos são opcionais e a validação não altera a entrada. O layout padrão muda para horizontal;  `direction: "vertical"` preserva a alternativa vertical, sem prometer identidade com o PNG da versão anterior.
 - Verifica pessoas fora do ambiente, relações dirigidas com pessoas, símbolos semânticos, logos reais locais, resumo e legenda; tecnologia escrita em texto não infere logo ou provedor.
@@ -27,11 +27,11 @@ Os dez exemplos foram regenerados pela CLI da branch, incluindo o diagrama da pr
 - Exercita XML escapado, caminhos com espaços/acentos, códigos de saída, saída padrão, substituição atômica e preservação de PNG anterior, inclusive nas falhas dos novos campos.
 - Renderiza o exemplo enriquecido com APIs de rede Node bloqueadas. Essa guarda cobre HTTP/HTTPS, sockets, TLS, UDP e fetch; não é um firewall do sistema operacional. A inspeção de fonte também verifica ausência de chamadas de rede e processos externos no runtime.
 
-A última alteração posterior à suíte foi somente a frase do aviso de amplitude, sem mudar o PNG ou o caminho de renderização. Não houve nova medição por essa alteração textual.
+A correção dos contornos foi validada com a suíte completa e nova medição: banco usa cilindro sem caixa retangular por baixo; fila usa canal com tampa curva e marcadores de mensagens; web usa janela com barra de navegador; mobile usa dispositivo em proporção vertical, com margens para alto-falante e navegação. Os grupos usam borda simples contínua. Um teste específico impede o retorno da caixa retangular em banco e fila.
 
 ## Inspeção visual
 
-Prévia de 900 px de largura gerada de cada exemplo com o SVG interno e resvg da implementação, sem mudar posições ou conteúdo; intermediários em work/ não são saída pública. Foram inspecionados os dez exemplos nessas prévias e o exemplo enriquecido em resolução original.
+Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enriquecido em resolução original. Após a correção das silhuetas, os dez PNGs foram regenerados; foram inspecionados novamente os exemplos simples, denso e enriquecido horizontal/vertical em resolução original. As observações sobre redução a 900 px continuam sendo limites de leitura, sem garantia de legibilidade integral nessa largura.
 
 | Exemplo | Resultado observado |
 | --- | --- |
@@ -51,15 +51,15 @@ Cinco processos Node novos por caso, sequenciais, com guarda de rede ativa. Temp
 
 | Modelo | Entrada UTF-8 | Mediana | Mín.–máx. | Pico RSS | PNG |
 | --- | ---: | ---: | --- | ---: | --- |
-| simples | 348 B | 475 ms | 447–483 ms | 80.9 MiB | 45482 B · 558×860 |
-| implantacao | 1521 B | 673 ms | 645–1036 ms | 102.6 MiB | 151267 B · 2043×1347 |
-| denso | 5144 B | 995 ms | 935–1421 ms | 136.0 MiB | 338223 B · 3252×2051 |
-| tecnologias | 2371 B | 717 ms | 686–741 ms | 107.3 MiB | 195326 B · 2438×1353 |
-| tecnologias-vertical | 2398 B | 817 ms | 697–851 ms | 103.2 MiB | 184207 B · 975×2703 |
-| cenarios/comercio | 1435 B | 659 ms | 652–1038 ms | 104.8 MiB | 149816 B · 2639×1095 |
-| cenarios/fila | 1517 B | 670 ms | 648–721 ms | 103.2 MiB | 162445 B · 2054×1344 |
-| cenarios/sincronizacao | 1521 B | 654 ms | 645–937 ms | 102.3 MiB | 148508 B · 2495×1109 |
-| cenarios/contingencia | 1396 B | 623 ms | 616–627 ms | 98.3 MiB | 136237 B · 1935×1154 |
+| simples | 348 B | 1110 ms | 1010–1475 ms | 80.4 MiB | 44585 B · 558×860 |
+| implantacao | 1521 B | 1109 ms | 1042–2152 ms | 102.6 MiB | 149323 B · 2043×1347 |
+| denso | 5144 B | 1627 ms | 1383–2162 ms | 135.5 MiB | 335858 B · 3252×2051 |
+| tecnologias | 2371 B | 847 ms | 825–1294 ms | 109.1 MiB | 212735 B · 2438×1443 |
+| tecnologias-vertical | 2398 B | 907 ms | 805–943 ms | 105.5 MiB | 196549 B · 975×3051 |
+| cenarios/comercio | 1435 B | 795 ms | 760–1463 ms | 104.5 MiB | 147922 B · 2639×1095 |
+| cenarios/fila | 1517 B | 805 ms | 766–1240 ms | 103.1 MiB | 160488 B · 2054×1344 |
+| cenarios/sincronizacao | 1521 B | 1105 ms | 778–1411 ms | 102.1 MiB | 147029 B · 2495×1109 |
+| cenarios/contingencia | 1396 B | 1456 ms | 1065–1600 ms | 98.2 MiB | 133622 B · 1935×1154 |
 
 Amostras, métricas e SHA-256 completos em [benchmark.json](benchmark.json) e [benchmark-contextos.json](benchmark-contextos.json). O segundo contém também os dois exemplos enriquecidos. O script grava em work/benchmark/results.json; os relatórios versionados são cópias da rodada descrita. Não foi quantificada economia de tokens, nem se afirma melhoria de desempenho em relação a rodadas anteriores.
 
