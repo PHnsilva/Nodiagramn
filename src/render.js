@@ -44,27 +44,33 @@ export function wrap(value, width, size = 14) {
 }
 
 function blocks(item, group = false) {
-  const width = WIDTH - (item.role === 'queue' && !group ? 56 : 32);
+  const queue = !group && item.role === 'queue';
+  const profiles = { queue: [300, 360], web: [256, 304], mobile: [164, 188], database: [180, 216], user: [152, 196] };
+  const [minWidth, maxWidth] = profiles[item.role] ?? [180, WIDTH];
+  const natural = Math.max(textWidth(item.name, 16) + 58, textWidth(item.technology ?? '', 12) + 32, textWidth(item.responsibility ?? '', 14) + 32);
+  const nodeWidth = group ? WIDTH : Math.ceil(Math.min(maxWidth, Math.max(minWidth, natural)));
+  const width = nodeWidth - (queue ? 64 : 32);
+  const logoSpace = queue ? (item.icons?.length ?? 0) * 30 : 0;
   const sections = [
-    { lines: wrap(item.name, width - 28, 16), size: 16, color: '#20364b' },
-    { lines: wrap(item.role ? roles[item.role] : item.typeLabel, width, 12), size: 12, color: '#526578' },
-    { lines: wrap(item.technology, width, 12), size: 12, color: '#526578' },
-    { lines: wrap(group ? item.description : item.responsibility, width, 14), size: 14, color: '#263e50' },
-    { lines: wrap(item.details, width, 12), size: 12, color: '#526578' },
-    { lines: item.status ? [item.status] : [], size: 12, color: colors[item.status] }
+    { lines: wrap(item.name, Math.max(60, width - 28 - logoSpace), queue ? 15 : 16), size: queue ? 15 : 16, color: '#20364b' },
+    { lines: wrap(queue ? ['Fila', item.technology].filter(Boolean).join(' · ') : item.role ? roles[item.role] : item.typeLabel, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
+    { lines: wrap(queue ? undefined : item.technology, width, 12), size: 12, color: '#526578' },
+    { lines: wrap(group ? item.description : item.responsibility, width, queue ? 12 : 14), size: queue ? 12 : 14, color: '#263e50' },
+    { lines: wrap(item.details, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
+    { lines: item.status ? [item.status] : [], size: queue ? 11 : 12, color: colors[item.status] }
   ].filter(section => section.lines.length);
-  const topInset = !group && ['database', 'web', 'mobile', 'queue'].includes(item.role) ? 30 : 0;
-  let y = 18 + topInset;
+  const topInset = !group && ['database', 'web', 'mobile'].includes(item.role) ? 30 : 0;
+  let y = (queue ? 10 : 18) + topInset;
   sections.forEach((section, i) => {
     section.y = y;
-    y += section.lines.length * (section.size + 5) + (i === 0 ? 4 : 3);
+    y += section.lines.length * (section.size + (queue ? 3 : 5)) + (i === 0 ? 4 : queue ? 2 : 3);
   });
-  const height = y + 12 + (item.icons?.length ? 36 : 0);
-  return { sections, topInset, height: item.role === 'mobile' && !group ? Math.max(340, height + 32) : height };
+  const height = y + (queue ? 10 : 12) + (!queue && item.icons?.length ? 36 : 0);
+  return { sections, topInset, width: nodeWidth, height: item.role === 'mobile' && !group ? Math.max(nodeWidth * 1.55, height + 32) : height };
 }
 
-function textLines(lines, x, y, size, color, extra = '') {
-  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-size="${size}" fill="${color}" ${extra}>${escape(line)}</text>`).join('');
+function textLines(lines, x, y, size, color, extra = '', lineHeight = size + 5) {
+  return lines.map((line, i) => `<text x="${x}" y="${y + i * lineHeight}" font-size="${size}" fill="${color}" ${extra}>${escape(line)}</text>`).join('');
 }
 
 function icon(type, x, y) {
@@ -92,7 +98,7 @@ export function elementShape(role, x, y, w, h, fill, stroke, dashed = false) {
     details = `<path d="M${x},${y + 16} C${x},${y + 37.3333333333} ${x + w},${y + 37.3333333333} ${x + w},${y + 16}" fill="none" stroke="${stroke}"/>`;
   } else if (role === 'queue') {
     shell = `<path d="M${x + 14},${y} H${x + w - 14} C${x + w + 4.6666666667},${y} ${x + w + 4.6666666667},${y + h} ${x + w - 14},${y + h} H${x + 14} C${x - 4.6666666667},${y + h} ${x - 4.6666666667},${y} ${x + 14},${y} Z" ${attrs}/>`;
-    details = `<path d="M${x + 14},${y} C${x + 32.6666666667},${y} ${x + 32.6666666667},${y + h} ${x + 14},${y + h}" fill="none" stroke="${stroke}"/><path d="M${x + 40},${y + 12}v12m8-12v12m8-12v12" fill="none" stroke="${stroke}" stroke-width="3"/>`;
+    details = `<path d="M${x + 14},${y} C${x + 32.6666666667},${y} ${x + 32.6666666667},${y + h} ${x + 14},${y + h}" fill="none" stroke="${stroke}"/><path d="M${x + 9},${y + h / 2 - 10}v20m5-20v20m5-20v20" fill="none" stroke="${stroke}" stroke-width="2"/>`;
   } else {
     const radius = role === 'mobile' ? 26 : role === 'web' ? 3 : role === 'group' ? 4 : 9;
     shell = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" ${attrs}/>`;
@@ -120,7 +126,7 @@ export async function layout(model) {
     const data = { ...item, type, typeLabel };
     data.content = blocks(data, type === 'node');
     metadata.set(item.id, data);
-    return { id: item.id, width: WIDTH, height: data.content.height };
+    return { id: item.id, width: data.content.width, height: data.content.height };
   };
   const env = make({ id: envId, name: model.environment }, 'node', 'Ambiente de implantação');
   env.children = [];
@@ -214,8 +220,10 @@ export async function render(model) {
       // Cover only the text area, keeping the connection visible alongside the header.
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
       foreground.push(icon(item.role ?? item.type, x + inset, y + 15 + item.content.topInset));
-      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(logo(key, x + inset + i * 38, y + item.content.height - 42 - (!group && item.role === 'mobile' ? 24 : 0)));
-      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section === item.content.sections[0] ? (group ? '#23745f' : stroke) : section.color));
+      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(!group && item.role === 'queue'
+        ? logo(key, x + node.width - 18 - (item.icons.length - i) * 30, y + 8, 24)
+        : logo(key, x + inset + i * 38, y + item.content.height - 42 - (!group && item.role === 'mobile' ? 24 : 0)));
+      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section === item.content.sections[0] ? (group ? '#23745f' : stroke) : section.color, '', section.size + (!group && item.role === 'queue' ? 3 : 5)));
     }
     for (const edge of node.edges ?? []) {
       // ELK keeps cross-hierarchy edges at root but coordinates in edge.container.

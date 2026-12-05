@@ -1,8 +1,25 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { render, wrap, arrowHead, elementShape, textWidth } from '../src/render.js';
+import { render, wrap, arrowHead, elementShape, textWidth, layout } from '../src/render.js';
 const near = (a, b) => Math.abs(a - b) < 0.1;
+test('component proportions follow role and expand safely for detailed content', async () => {
+  const model = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
+  const sizes = ({ metadata }) => new Map([...metadata].map(([id, data]) => [id, data.content]));
+  const base = sizes(await layout(model));
+  assert.ok(base.get('queue').width / base.get('queue').height > 3, 'queue is a slim horizontal channel');
+  assert.ok(base.get('mobile').height / base.get('mobile').width > 1.5, 'mobile remains portrait');
+  assert.ok(base.get('mobile').width < base.get('web').width, 'mobile narrower than web');
+  assert.ok(base.get('db').width < base.get('web').width, 'database narrower than web');
+  const detailed = structuredClone(model);
+  const queue = detailed.instances.find(item => item.id === 'queue');
+  queue.responsibility = 'Preserva pedidos confirmados e aguarda processamento com repetição controlada. '.repeat(3).trim();
+  queue.details = 'Inclui confirmações, prazo de retenção e tratamento de falhas.';
+  queue.icons = ['azure', 'rabbitmq', 'vue', 'postgresql'];
+  const expanded = sizes(await layout(detailed)).get('queue');
+  assert.ok(expanded.height > base.get('queue').height, 'content expands height rather than clipping');
+  assert.ok(expanded.sections.every(section => section.y + section.lines.length * (section.size + 3) < expanded.height));
+});
 test('semantic outlines replace the rectangular shell and retain status on the silhouette', () => {
   for (const role of ['database', 'queue']) {
     const svg = elementShape(role, 0, 0, 244, 220, '#fff', '#123', true);

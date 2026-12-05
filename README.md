@@ -10,6 +10,8 @@ O exemplo enriquecido inclui contexto de uso e tecnologias escolhidas explicitam
 
 O tema combina componentes técnicos com formas próprias e logos, cabeçalho enxuto, fonte proporcional, grupos em tons suaves e sombra discreta. Nomes e responsabilidades ficam visíveis; descrições adicionais são opcionais. As cores apoiam a hierarquia visual e os status também aparecem por escrito.
 
+As dimensões variam automaticamente por função e conteúdo: fila em faixa horizontal fina, mobile estreito e vertical, banco compacto e web mais larga. Na fila, função e tecnologia compartilham uma linha e os logos ficam no cabeçalho. Descrições maiores fazem a forma crescer, sem coordenadas ou tamanhos manuais no modelo.
+
 ## Instalar no Windows
 
 Pré-requisitos gratuitos: [Git](https://git-scm.com/downloads/win) e [Node.js 24 LTS ou superior com npm](https://nodejs.org/en/download). Este MVP foi validado no Windows x64 com Node 24.22.3. O instalador do Node deve disponibilizar `node` e `npm.cmd` no PowerShell; reabra o terminal após instalar.
