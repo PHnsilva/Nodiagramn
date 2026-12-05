@@ -4,7 +4,7 @@ Rodada de 2026-12-05 para a [issue #30](https://github.com/PHnsilva/nodiagranm/i
 
 ## Ambiente e procedimento
 
-Windows x64 10.0.26300, Node v24.22.3, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 processadores lógicos, 15.86 GiB de RAM. Dependências do lockfile existentes no checkout; nenhuma dependência npm nova. Nesta rodada não foi repetida a instalação limpa nem testado o instalador gráfico do Node. O procedimento de checkout e npm do README permanece aplicável. Fonte Noto Sans Mono e seis vetores Devicon são locais, com licença e fonte preservadas em assets/ e third_party/.
+Windows x64 10.0.26300, Node v24.22.3, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 processadores lógicos, 15.86 GiB de RAM. Dependências instaladas pelo lockfile. Acrescentada opentype.js 1.3.4 (MIT) para medir a fonte proporcional local; sem acesso remoto durante a renderização. As dependências foram instaladas com scripts desativados; nesta rodada não foi repetida a instalação limpa nem testado o instalador gráfico do Node. O procedimento de checkout e npm do README permanece aplicável. Fonte Noto Sans e seis vetores Devicon são locais, com licença e fonte preservadas em assets/ e third_party/.
 
 Comandos executados:
 
@@ -27,11 +27,11 @@ Os dez exemplos foram regenerados pela CLI da branch, incluindo o diagrama da pr
 - Exercita XML escapado, caminhos com espaços/acentos, códigos de saída, saída padrão, substituição atômica e preservação de PNG anterior, inclusive nas falhas dos novos campos.
 - Renderiza o exemplo enriquecido com APIs de rede Node bloqueadas. Essa guarda cobre HTTP/HTTPS, sockets, TLS, UDP e fetch; não é um firewall do sistema operacional. A inspeção de fonte também verifica ausência de chamadas de rede e processos externos no runtime.
 
-A correção dos contornos foi validada com a suíte completa e nova medição: banco usa cilindro sem caixa retangular por baixo; fila usa canal com tampa curva e marcadores de mensagens; web usa janela com barra de navegador; mobile usa dispositivo em proporção vertical, com margens para alto-falante e navegação. Os grupos usam borda simples contínua. Um teste específico impede o retorno da caixa retangular em banco e fila.
+A correção dos contornos foi validada com a suíte completa e nova medição: banco usa cilindro sem caixa retangular por baixo; fila usa canal com tampa curva e marcadores de mensagens; web usa janela com barra de navegador; mobile usa dispositivo em proporção vertical, com margens para alto-falante e navegação. Os grupos usam borda simples contínua. O tema usa fonte proporcional local medida pelo opentype.js, títulos com contraste e cores suaves por função, com sombra discreta. A auditoria npm da rodada não reportou vulnerabilidades conhecidas. Um teste específico impede o retorno da caixa retangular em banco e fila.
 
 ## Inspeção visual
 
-Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enriquecido em resolução original. Após a correção das silhuetas, os dez PNGs foram regenerados; foram inspecionados novamente os exemplos simples, denso e enriquecido horizontal/vertical em resolução original. As observações sobre redução a 900 px continuam sendo limites de leitura, sem garantia de legibilidade integral nessa largura.
+Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enriquecido em resolução original. Após a correção das silhuetas e atualização da tipografia, os dez PNGs foram regenerados; foram inspecionados novamente os exemplos simples, denso e enriquecido horizontal/vertical em resolução original. As observações sobre redução a 900 px continuam sendo limites de leitura, sem garantia de legibilidade integral nessa largura.
 
 | Exemplo | Resultado observado |
 | --- | --- |
@@ -51,15 +51,15 @@ Cinco processos Node novos por caso, sequenciais, com guarda de rede ativa. Temp
 
 | Modelo | Entrada UTF-8 | Mediana | Mín.–máx. | Pico RSS | PNG |
 | --- | ---: | ---: | --- | ---: | --- |
-| simples | 348 B | 1110 ms | 1010–1475 ms | 80.4 MiB | 44585 B · 558×860 |
-| implantacao | 1521 B | 1109 ms | 1042–2152 ms | 102.6 MiB | 149323 B · 2043×1347 |
-| denso | 5144 B | 1627 ms | 1383–2162 ms | 135.5 MiB | 335858 B · 3252×2051 |
-| tecnologias | 2371 B | 847 ms | 825–1294 ms | 109.1 MiB | 212735 B · 2438×1443 |
-| tecnologias-vertical | 2398 B | 907 ms | 805–943 ms | 105.5 MiB | 196549 B · 975×3051 |
-| cenarios/comercio | 1435 B | 795 ms | 760–1463 ms | 104.5 MiB | 147922 B · 2639×1095 |
-| cenarios/fila | 1517 B | 805 ms | 766–1240 ms | 103.1 MiB | 160488 B · 2054×1344 |
-| cenarios/sincronizacao | 1521 B | 1105 ms | 778–1411 ms | 102.1 MiB | 147029 B · 2495×1109 |
-| cenarios/contingencia | 1396 B | 1456 ms | 1065–1600 ms | 98.2 MiB | 133622 B · 1935×1154 |
+| simples | 348 B | 873 ms | 808–1596 ms | 102.9 MiB | 46145 B · 558×831 |
+| implantacao | 1521 B | 1086 ms | 918–1546 ms | 128.6 MiB | 149476 B · 1979×1319 |
+| denso | 5144 B | 1552 ms | 1456–1983 ms | 162.7 MiB | 329737 B · 3098×1908 |
+| tecnologias | 2371 B | 1121 ms | 1026–1512 ms | 144.9 MiB | 208448 B · 2373×1383 |
+| tecnologias-vertical | 2398 B | 1098 ms | 925–1226 ms | 138.6 MiB | 196101 B · 932×2903 |
+| cenarios/comercio | 1435 B | 936 ms | 901–1157 ms | 130.6 MiB | 144618 B · 2541×1092 |
+| cenarios/fila | 1517 B | 839 ms | 810–914 ms | 130.1 MiB | 152637 B · 1994×1230 |
+| cenarios/sincronizacao | 1521 B | 916 ms | 828–1154 ms | 130.8 MiB | 145084 B · 2387×1095 |
+| cenarios/contingencia | 1396 B | 933 ms | 814–1307 ms | 125.9 MiB | 131967 B · 1887×1122 |
 
 Amostras, métricas e SHA-256 completos em [benchmark.json](benchmark.json) e [benchmark-contextos.json](benchmark-contextos.json). O segundo contém também os dois exemplos enriquecidos. O script grava em work/benchmark/results.json; os relatórios versionados são cópias da rodada descrita. Não foi quantificada economia de tokens, nem se afirma melhoria de desempenho em relação a rodadas anteriores.
 

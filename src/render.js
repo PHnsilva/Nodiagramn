@@ -4,8 +4,11 @@ import ELK from 'elkjs/lib/elk.bundled.js';
 import { Resvg } from '@resvg/resvg-js';
 import { fileURLToPath } from 'node:url';
 import { validate, InputError } from './model.js';
+import opentype from 'opentype.js';
 
-const FONT = fileURLToPath(new URL('../assets/NotoSansMono-Regular.ttf', import.meta.url));
+const FONT = fileURLToPath(new URL('../assets/NotoSans-Regular.ttf', import.meta.url));
+const fontMetrics = opentype.loadSync(FONT);
+export const textWidth = (value, size = 14) => fontMetrics.getAdvanceWidth(value, size);
 const WIDTH = 244;
 const logos = new Map(Object.entries(technologyIcons).map(([key, value]) => [key, readFileSync(new URL('../assets/icons/' + value.file, import.meta.url), 'utf8')]));
 function logo(key, x, y, size = 28) {
@@ -21,21 +24,21 @@ function logo(key, x, y, size = 28) {
 const colors = { publicado: '#24654c', pendente: '#8b570d', proposto: '#63528d' };
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 
-// Noto Sans Mono advances every Latin glyph by 600/1000 em. Long tokens split too.
+// Measure the bundled font itself; proportional letters do not have a fixed advance.
 export function wrap(value, width, size = 14) {
   if (!value) return [];
-  const max = Math.max(1, Math.floor(width / (size * 0.6)));
   const lines = [];
   for (const paragraph of value.trim().split(/\n/u)) {
     let line = '';
     for (const word of paragraph.trim().split(/\s+/u)) {
-      let chars = [...word];
-      if (line && [...line].length + chars.length + 1 > max) { lines.push(line); line = ''; }
-      while (chars.length > max) { lines.push(chars.splice(0, max).join('')); }
-      const remainder = chars.join('');
-      if (remainder) line += (line ? ' ' : '') + remainder;
+      if (line && textWidth(line + ' ' + word, size) > width) { lines.push(line); line = ''; }
+      if (line) line += ' ';
+      for (const char of word) {
+        if (line && textWidth(line + char, size) > width) { lines.push(line); line = ''; }
+        line += char;
+      }
     }
-    if (line) lines.push(line);
+    if (line.trim()) lines.push(line.trim());
   }
   return lines;
 }
@@ -142,7 +145,7 @@ export async function layout(model) {
     const lines = [...wrap(rel.label, 180, 12), ...wrap(rel.technology, 180, 12), ...(rel.status ? [rel.status] : [])];
     return {
       id: `$edge${i}`, sources: [rel.from], targets: [rel.to],
-      labels: [{ text: lines.join('\n'), width: Math.max(...lines.map(line => [...line].length)) * 7.2 + 12, height: lines.length * 17 + 8 }]
+      labels: [{ text: lines.join('\n'), width: Math.max(...lines.map(line => textWidth(line, 12))) + 12, height: lines.length * 17 + 8 }]
     };
   });
   const elk = new ELK();
@@ -201,8 +204,10 @@ export async function render(model) {
     if (node.id !== '$root') {
       const item = metadata.get(node.id);
       const group = item.type === 'node';
-      const fill = group ? ['#f2f6fa', '#eaf2f5', '#f0eef8', '#edf5ef'][depth % 4] : item.type === 'external' ? '#fff6e8' : '#ffffff';
-      const stroke = item.status ? colors[item.status] : group ? '#afc1cd' : '#91a8b9';
+      const palette = { web: ['#f0f6ff', '#2879d8'], mobile: ['#f0faf6', '#23836b'], queue: ['#fff6e9', '#db861b'], database: ['#f6f2fc', '#8056af'] };
+      const fill = group ? ['#f4f8fb', '#f1f8f5', '#f3f5fa', '#f6f3fa'][depth % 4] : palette[item.role]?.[0] ?? (item.type === 'external' ? '#fff6e8' : '#ffffff');
+      const stroke = item.status ? colors[item.status] : group ? '#93afa7' : palette[item.role]?.[1] ?? '#6c8ba1';
+      if (!group) shapes.push(`<g transform="translate(3,4)" opacity="0.10">${elementShape(item.role, x, y, node.width, node.height, '#20364b', 'none')}</g>`);
       shapes.push(elementShape(group ? 'group' : item.role, x, y, node.width, node.height, fill, stroke, item.status === 'proposto' || item.type === 'external'));
       const foreground = group ? headers : shapes;
       const inset = !group && item.role === 'queue' ? 32 : 16;
@@ -210,7 +215,7 @@ export async function render(model) {
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
       foreground.push(icon(item.role ?? item.type, x + inset, y + 15 + item.content.topInset));
       for (const [i, key] of (item.icons ?? []).entries()) foreground.push(logo(key, x + inset + i * 38, y + item.content.height - 42 - (!group && item.role === 'mobile' ? 24 : 0)));
-      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section.color));
+      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section === item.content.sections[0] ? (group ? '#23745f' : stroke) : section.color));
     }
     for (const edge of node.edges ?? []) {
       // ELK keeps cross-hierarchy edges at root but coordinates in edge.container.
@@ -242,15 +247,16 @@ export async function render(model) {
   }).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <rect width="100%" height="100%" fill="#ffffff"/>
-    <g font-family="Noto Sans Mono">
-    ${textLines(['C4 · IMPLANTAÇÃO'], 16, 24, 12, '#526578')}
+    <rect width="100%" height="4" fill="#103c50"/>
+    <g font-family="Noto Sans">
+    ${textLines(['DIAGRAMA DE IMPLANTAÇÃO'], 16, 24, 12, '#2879d8')}
     ${textLines(titleLines, 16, 52, 20, '#20364b')}
     ${textLines(summaryLines, 16, 52 + titleLines.length * 25, 13, '#526578')}
     ${shapes.join('')}${arrows.join('')}${headers.join('')}${labels.join('')}
     ${legend.length ? textLines(['Legenda'], 16, legendY + 5, 11, '#526578') : ''}${legendSvg}
     ${textLines(footer, 16, height - 14 - (footer.length - 1) * 15, 10, '#526578')}
     </g></svg>`;
-  const png = new Resvg(svg, { font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Noto Sans Mono' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
+  const png = new Resvg(svg, { font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Noto Sans' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
   const warnings = width > 1350 ? ['Diagrama amplo: abra o PNG em resolução original para conferir os detalhes.'] : [];
   return { png, svg, graph, width, height, warnings };
 }

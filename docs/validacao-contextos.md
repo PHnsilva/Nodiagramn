@@ -27,10 +27,10 @@ node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cen
 
 | Modelo | Entrada | Mediana | Mín.–máx. | Pico RSS | PNG |
 | --- | ---: | ---: | --- | ---: | --- |
-| comercio | 1435 B | 795 ms | 760–1463 ms | 104.5 MiB | 147922 B · 2639×1095 |
-| fila | 1517 B | 805 ms | 766–1240 ms | 103.1 MiB | 160488 B · 2054×1344 |
-| sincronizacao | 1521 B | 1105 ms | 778–1411 ms | 102.1 MiB | 147029 B · 2495×1109 |
-| contingencia | 1396 B | 1456 ms | 1065–1600 ms | 98.2 MiB | 133622 B · 1935×1154 |
+| comercio | 1435 B | 936 ms | 901–1157 ms | 130.6 MiB | 144618 B · 2541×1092 |
+| fila | 1517 B | 839 ms | 810–914 ms | 130.1 MiB | 152637 B · 1994×1230 |
+| sincronizacao | 1521 B | 916 ms | 828–1154 ms | 130.8 MiB | 145084 B · 2387×1095 |
+| contingencia | 1396 B | 933 ms | 814–1307 ms | 125.9 MiB | 131967 B · 1887×1122 |
 
 Todos os cinco PNGs de cada caso tiveram o mesmo hash. Amostras e hashes completos em [benchmark-contextos.json](benchmark-contextos.json), incluindo os dois exemplos enriquecidos na mesma rodada. Cache de disco e carga do sistema não são isolados; não há comparação de melhoria com medições anteriores.
 

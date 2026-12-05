@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { render, wrap, arrowHead, elementShape } from '../src/render.js';
+import { render, wrap, arrowHead, elementShape, textWidth } from '../src/render.js';
 const near = (a, b) => Math.abs(a - b) < 0.1;
 test('semantic outlines replace the rectangular shell and retain status on the silhouette', () => {
   for (const role of ['database', 'queue']) {
@@ -19,8 +19,12 @@ test('arrow tips follow final segment in all four directions', () => {
   assert.equal(arrowHead([{ x: 20, y: 10 }, { x: 0, y: 10 }]), 'M7,6 L0,10 L7,14');
 });
 test('wrap preserves long tokens and accented text', () => {
-  assert.deepEqual(wrap('ação repetida', 42, 10), ['ação', 'repetid', 'a']);
-  assert.deepEqual(wrap('abcdefghijk', 30, 10), ['abcde', 'fghij', 'k']);
+  const accented = wrap('ação repetida', 42, 10);
+  assert.equal(accented.join(' '), 'ação repetida');
+  for (const line of accented) assert.ok(textWidth(line, 10) <= 42);
+  const token = wrap('abcdefghijkWWWWW', 30, 10);
+  assert.equal(token.join(''), 'abcdefghijkWWWWW');
+  for (const line of token) assert.ok(textWidth(line, 10) <= 30);
 });
 for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
   const model = JSON.parse(await readFile(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
