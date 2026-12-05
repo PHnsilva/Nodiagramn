@@ -1,10 +1,23 @@
+import { readFileSync } from 'node:fs';
+import { technologyIcons, roles } from './catalog.js';
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { Resvg } from '@resvg/resvg-js';
 import { fileURLToPath } from 'node:url';
 import { validate, InputError } from './model.js';
 
 const FONT = fileURLToPath(new URL('../assets/NotoSansMono-Regular.ttf', import.meta.url));
-const WIDTH = 276;
+const WIDTH = 244;
+const logos = new Map(Object.entries(technologyIcons).map(([key, value]) => [key, readFileSync(new URL('../assets/icons/' + value.file, import.meta.url), 'utf8')]));
+function logo(key, x, y, size = 28) {
+  // Namespace bundled gradient/clip IDs when the same icon appears again in a legend.
+  const prefix = `${key}-${x}-${y}-${size}-`;
+  const svg = logos.get(key).replace(/id="([^"]+)"/gu, (_, id) => `id="${prefix}${id}"`)
+    .replace(/url\(#([^)]+)\)/gu, (_, id) => `url(#${prefix}${id})`);
+  return svg.replace(/<svg\b[^>]*>/u, root => {
+    const viewBox = root.match(/viewBox="([^"]+)"/u)?.[1] ?? '0 0 128 128';
+    return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${viewBox}"><title>${technologyIcons[key].name}</title>`;
+  });
+}
 const colors = { publicado: '#24654c', pendente: '#8b570d', proposto: '#63528d' };
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 
@@ -31,7 +44,7 @@ function blocks(item, group = false) {
   const width = WIDTH - 32;
   const sections = [
     { lines: wrap(item.name, width - 28, 16), size: 16, color: '#20364b' },
-    { lines: wrap(item.typeLabel, width, 12), size: 12, color: '#526578' },
+    { lines: wrap(item.role ? roles[item.role] : item.typeLabel, width, 12), size: 12, color: '#526578' },
     { lines: wrap(item.technology, width, 12), size: 12, color: '#526578' },
     { lines: wrap(group ? item.description : item.responsibility, width, 14), size: 14, color: '#263e50' },
     { lines: wrap(item.details, width, 12), size: 12, color: '#526578' },
@@ -42,7 +55,7 @@ function blocks(item, group = false) {
     section.y = y;
     y += section.lines.length * (section.size + 5) + (i === 0 ? 4 : 3);
   });
-  return { sections, height: y + 12 };
+  return { sections, height: y + 12 + (item.icons?.length ? 36 : 0) };
 }
 
 function textLines(lines, x, y, size, color, extra = '') {
@@ -51,9 +64,25 @@ function textLines(lines, x, y, size, color, extra = '') {
 
 function icon(type, x, y) {
   const base = `fill="none" stroke="#526578" stroke-width="1.5"`;
+  const symbols = {
+    user: '<circle cx="9" cy="4" r="3"/><path d="M2 18v-5c0-6 14-6 14 0v5M5 18v-5M13 18v-5"/>',
+    web: '<rect x="1" y="2" width="17" height="14" rx="1"/><path d="M1 6h17M4 4h1M7 4h1"/>',
+    mobile: '<rect x="4" y="0" width="11" height="19" rx="2"/><path d="M7 3h5M8 16h3"/>',
+    queue: '<rect x="0" y="3" width="4" height="13"/><rect x="7" y="3" width="4" height="13"/><rect x="14" y="3" width="4" height="13"/>',
+    database: '<ellipse cx="9" cy="4" rx="8" ry="3"/><path d="M1 4v11c0 4 16 4 16 0V4M1 10c0 4 16 4 16 0"/>',
+    hosting: '<path d="M2 15h14c5 0 5-8 0-8C16-1 5-1 5 7c-7-1-7 8-3 8Z"/>'
+  };
+  if (symbols[type]) return `<g transform="translate(${x},${y})" ${base}>${symbols[type]}</g>`;
   if (type === 'external') return `<g transform="translate(${x},${y})" ${base}><circle cx="9" cy="9" r="8"/><path d="M1 9h16M9 1c-6 5-6 11 0 16M9 1c6 5 6 11 0 16"/></g>`;
   if (type === 'node') return `<g transform="translate(${x},${y})" ${base}><rect x="1" y="1" width="17" height="15" rx="2"/><path d="M4 5h10M4 9h10M4 13h3"/></g>`;
   return `<g transform="translate(${x},${y})" ${base}><rect x="1" y="1" width="17" height="15" rx="2"/><path d="M1 5h17"/></g>`;
+}
+
+function semanticDecoration(role, x, y, width, height, stroke) {
+  // Keep outlines inside the rectangle used by ELK for connection endpoints.
+  if (role === 'database') return `<path d="M${x},${y + 7} Q${x + width / 2},${y - 5} ${x + width},${y + 7} M${x},${y + height - 9} Q${x + width / 2},${y + height + 3} ${x + width},${y + height - 9}" fill="none" stroke="${stroke}"/>`;
+  if (role === 'queue') return `<path d="M${x + 5},${y + 8}v${height - 16}M${x + width - 5},${y + 8}v${height - 16}" stroke="${stroke}"/>`;
+  return '';
 }
 
 export function arrowHead(points) {
@@ -94,7 +123,7 @@ export async function layout(model) {
       'elk.nodeSize.minimum': `(${WIDTH + 40},${top + 30})`
     };
   }
-  const children = [env, ...(model.externals ?? []).map(item => make(item, 'external', 'Dependência externa'))];
+  const children = [...(model.people ?? []).map(item => make({ ...item, role: 'user' }, 'person', 'Pessoa')), env, ...(model.externals ?? []).map(item => make(item, 'external', 'Dependência externa'))];
   const edges = model.relationships.map((rel, i) => {
     const lines = [...wrap(rel.label, 180, 12), ...wrap(rel.technology, 180, 12), ...(rel.status ? [rel.status] : [])];
     return {
@@ -104,7 +133,7 @@ export async function layout(model) {
   });
   const elk = new ELK();
   const graph = await elk.layout({ id: '$root', children, edges, layoutOptions: {
-      'elk.algorithm': 'layered', 'elk.direction': 'DOWN', 'elk.edgeRouting': 'ORTHOGONAL',
+      'elk.algorithm': 'layered', 'elk.direction': model.direction === 'vertical' ? 'DOWN' : 'RIGHT', 'elk.edgeRouting': 'ORTHOGONAL',
       'elk.hierarchyHandling': 'INCLUDE_CHILDREN', 'elk.padding': '[top=16,left=16,bottom=16,right=16]',
       'elk.spacing.nodeNode': '36', 'elk.layered.spacing.nodeNodeBetweenLayers': '58',
       'elk.spacing.edgeNode': '22', 'elk.spacing.edgeLabel': '10',
@@ -132,10 +161,18 @@ export async function layout(model) {
 export async function render(model) {
   const { graph, metadata } = await layout(model);
   const titleLines = wrap(model.title, Math.max(graph.width, 340) - 32, 20);
-  const header = 46 + titleLines.length * 25;
+  const summaryLines = wrap(model.summary, Math.max(graph.width, 372) - 32, 13);
+  const header = 46 + titleLines.length * 25 + summaryLines.length * 18;
   const width = Math.ceil(Math.max(graph.width, 372));
-  const footer = wrap('nodiagranm 0.1.0 · relações dirigidas · status opcional em texto', width - 32, 10);
-  const height = Math.ceil(graph.height + header + 20 + footer.length * 15);
+  const footer = wrap('nodiagranm 0.2.0 · C4 implantação · setas indicam direção, não sequência', width - 32, 10);
+  const legend = [];
+  const genericNames = { node: 'Nó / ambiente', instance: 'Instância', external: 'Dependência externa' };
+  for (const role of new Set([...metadata.values()].map(item => item.role ?? item.type))) legend.push({ role, name: roles[role] ?? genericNames[role] });
+  for (const key of new Set([...model.nodes, ...model.instances, ...(model.externals ?? []), ...(model.people ?? [])].flatMap(item => item.icons ?? []))) legend.push({ key, name: technologyIcons[key].name });
+  for (const status of new Set([...model.nodes, ...model.instances, ...(model.externals ?? []), ...(model.people ?? []), ...model.relationships].map(item => item.status).filter(Boolean))) legend.push({ status, name: status });
+  const legendColumns = Math.max(1, Math.floor((width - 32) / 210));
+  const legendHeight = legend.length ? 30 + Math.ceil(legend.length / legendColumns) * 32 : 0;
+  const height = Math.ceil(graph.height + header + 20 + footer.length * 15 + legendHeight);
   if (width * height > 12_000_000 || width > 8000 || height > 12000) throw new InputError('Diagrama excede a área segura de PNG; divida por escopo.');
   const shapes = [], arrows = [], headers = [], labels = [];
   const origins = new Map();
@@ -156,7 +193,9 @@ export async function render(model) {
       const foreground = group ? headers : shapes;
       // Cover only the text area, keeping the connection visible alongside the header.
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
-      foreground.push(icon(item.type, x + 16, y + 15));
+      foreground.push(icon(item.role ?? item.type, x + 16, y + 15));
+      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(logo(key, x + 16 + i * 38, y + item.content.height - 42));
+      if (!group) foreground.push(semanticDecoration(item.role, x, y, node.width, node.height, stroke));
       for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? 42 : 16), y + section.y + section.size - 2, section.size, section.color));
     }
     for (const edge of node.edges ?? []) {
@@ -180,15 +219,24 @@ export async function render(model) {
     for (const child of node.children ?? []) draw(child, x, y, depth + 1);
   };
   draw(graph, 0, header);
+  const legendY = header + graph.height + 18;
+  const legendSvg = legend.map((entry, i) => {
+    const x = 16 + (i % legendColumns) * 210, y = legendY + 20 + Math.floor(i / legendColumns) * 32;
+    const statusSymbol = `<rect x="${x}" y="${y}" width="16" height="10" fill="none" stroke="${colors[entry.status]}" ${entry.status === 'proposto' ? 'stroke-dasharray="3 2"' : ''}/>`;
+    const symbol = entry.key ? logo(entry.key, x, y - 5, 22) : entry.role ? icon(entry.role, x, y - 3) : statusSymbol;
+    return symbol + textLines([entry.name], x + 30, y + 11, 11, '#526578');
+  }).join('');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <rect width="100%" height="100%" fill="#ffffff"/>
     <g font-family="Noto Sans Mono">
     ${textLines(['C4 · IMPLANTAÇÃO'], 16, 24, 12, '#526578')}
     ${textLines(titleLines, 16, 52, 20, '#20364b')}
+    ${textLines(summaryLines, 16, 52 + titleLines.length * 25, 13, '#526578')}
     ${shapes.join('')}${arrows.join('')}${headers.join('')}${labels.join('')}
+    ${legend.length ? textLines(['Legenda'], 16, legendY + 5, 11, '#526578') : ''}${legendSvg}
     ${textLines(footer, 16, height - 14 - (footer.length - 1) * 15, 10, '#526578')}
     </g></svg>`;
   const png = new Resvg(svg, { font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Noto Sans Mono' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
-  const warnings = width > 1350 ? ['Diagrama amplo: separe por escopo para facilitar leitura na largura de um PR.'] : [];
+  const warnings = width > 1350 ? ['Diagrama amplo: abra o PNG em resolução original para conferir os detalhes.'] : [];
   return { png, svg, graph, width, height, warnings };
 }

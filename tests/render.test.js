@@ -13,7 +13,7 @@ test('wrap preserves long tokens and accented text', () => {
   assert.deepEqual(wrap('ação repetida', 42, 10), ['ação', 'repetid', 'a']);
   assert.deepEqual(wrap('abcdefghijk', 30, 10), ['abcde', 'fghij', 'k']);
 });
-for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
+for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
   const model = JSON.parse(await readFile(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
   const first = await render(model), second = await render(model);
   assert.deepEqual(first.png, second.png);
@@ -52,9 +52,25 @@ for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'cenarios/co
     for (const label of edge.labels) assert.ok(Number.isFinite(label.x) && Number.isFinite(label.y));
     // Protect the SVG translation of edges whose ELK container differs from root.
     const p = edge.sections[0].startPoint;
-    const header = 46 + wrap(model.title, Math.max(first.graph.width, 340) - 32, 20).length * 25;
+    const header = 46 + wrap(model.title, Math.max(first.graph.width, 340) - 32, 20).length * 25 + wrap(model.summary, Math.max(first.graph.width, 372) - 32, 13).length * 18;
     assert.ok(first.svg.includes(`M${origin.x + p.x},${origin.y + p.y + header}`));
   }
+});
+test('horizontal default, vertical alternative, semantic symbols and closed local icon catalog', async () => {
+  const model = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
+  const horizontal = await render(model), vertical = await render({ ...model, direction: 'vertical' });
+  assert.ok(horizontal.graph.width > horizontal.graph.height);
+  assert.ok(vertical.graph.height > vertical.graph.width);
+  assert.notEqual(horizontal.width, vertical.width);
+  const person = horizontal.graph.children.find(child => child.id === 'reader');
+  assert.ok(person && !person.children, 'person belongs outside environment');
+  for (const label of ['Microsoft Azure', 'Vue.js', 'RabbitMQ', 'PostgreSQL', 'Ionic', 'Capacitor', 'Pessoa', 'Fila', 'Hospedagem', 'Legenda']) assert.ok(horizontal.svg.includes(label), label);
+  assert.ok(horizontal.svg.includes('azure-original'), 'real local Azure vector');
+  assert.ok(horizontal.svg.includes(model.summary));
+  const legacy = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));
+  legacy.instances[0].technology = 'Azure Vue RabbitMQ';
+  const plain = await render(legacy);
+  assert.ok(!plain.svg.includes('azure-original'), 'no technology inferred from prose');
 });
 test('XML metacharacters stay text; no SVG injection', async () => {
   const model = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));

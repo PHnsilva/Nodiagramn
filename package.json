@@ -1,6 +1,6 @@
 {
   "name": "@phnsilva/nodiagranm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Nodiagranm: CLI offline para diagramas C4 de implantação em PNG",
   "type": "module",

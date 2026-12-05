@@ -6,17 +6,17 @@ Modelo genérico da instalação implementada, gerado pela própria CLI a partir
 
 ## CLI independente
 
-Node.js 24+ com módulos JavaScript, sem etapa de compilação do projeto, servidor ou infraestrutura. `bin/nodiagranm.js` trata argumentos, arquivo e códigos de saída; `src/model.js` valida o contrato; `src/render.js` calcula o layout e a imagem. O comando roda diretamente no checkout. `private: true` evita publicação acidental no npm; a versão 0.1.0 identifica a implementação de desenvolvimento.
+Node.js 24+ com módulos JavaScript, sem etapa de compilação do projeto, servidor ou infraestrutura. `bin/nodiagranm.js` trata argumentos, arquivo e códigos de saída; `src/model.js` valida o contrato; `src/render.js` calcula o layout e a imagem. O comando roda diretamente no checkout. `private: true` evita publicação acidental no npm; a versão 0.2.0 identifica a implementação de desenvolvimento.
 
 O JSON contém somente conteúdo e relações. Não importa código nem depende dos sistemas ilustrados. `--check` carrega apenas o validador, sem precisar do renderizador. Em renderização, validação precede o layout e qualquer gravação.
 
 ## Layout e PNG
 
-ELK Layered organiza o grafo composto, incluindo relações entre níveis e rótulos. Direção vertical, espaçamentos fixos e semente fixa atendem a leitura de PRs sem desenhar coordenadas por exemplo. O motor fornece contêiner de referência para cada rota; o SVG converte os pontos para posições absolutas. Desvios inferiores a um pixel nas fronteiras compostas são alinhados ao eixo; trajetos realmente diagonais causam erro.
+ELK Layered organiza o grafo composto, incluindo relações entre níveis e rótulos. Direção horizontal por padrão, alternativa vertical por `direction`, espaçamentos fixos e semente fixa dispensam coordenadas por exemplo. A compatibilidade v1 preserva o conteúdo válido anterior; não promete a mesma disposição nem os mesmos bytes do PNG. O motor fornece contêiner de referência para cada rota; o SVG converte os pontos para posições absolutas. Desvios inferiores a um pixel nas fronteiras compostas são alinhados ao eixo; trajetos realmente diagonais causam erro.
 
-O SVG interno usa formas básicas e texto escapado, sem imagens ou URLs de entrada. A ponta de cada seta é desenhada a partir do último segmento, sem depender de suporte do renderizador à orientação de marcadores. Máscaras da área textual dos cabeçalhos protegem sua leitura. Elas podem causar uma interrupção visual no trecho que cruza o cabeçalho, sem alterar origem ou destino.
+O SVG interno usa formas básicas, texto escapado e apenas vetores do catálogo empacotado, sem imagens ou URLs de entrada. A ponta de cada seta é desenhada a partir do último segmento, sem depender de suporte do renderizador à orientação de marcadores. Máscaras da área textual dos cabeçalhos protegem sua leitura. Elas podem causar uma interrupção visual no trecho que cruza o cabeçalho, sem alterar origem ou destino.
 
-resvg converte o SVG em PNG em memória. Noto Sans Mono Regular incluída, sem fontes do sistema, usa avanço de 0,6 em para a quebra de texto latino. Fonte 14 para responsabilidades, 16 para nomes, 12 para metadados e rótulos; zoom de PNG 1,5. Ícones são formas originais genéricas. O tema não requer marcas de fornecedores.
+resvg converte o SVG em PNG em memória. Noto Sans Mono Regular incluída, sem fontes do sistema, usa avanço de 0,6 em para a quebra de texto latino. Fonte 14 para responsabilidades, 16 para nomes, 12 para metadados e rótulos; zoom de PNG 1,5. Símbolos semânticos originais distinguem pessoa, web, mobile, fila, banco e hospedagem. Os cartões mantêm nome e responsabilidade; banco e fila também recebem traços próprios. O campo opcional `icons` escolhe logos vetoriais locais do catálogo fechado em `src/catalog.js`, com fonte Devicon/MIT fixada por commit. A CLI não recebe caminho, SVG ou URL. IDs internos de gradientes são separados por ocorrência. Uma legenda automática identifica símbolos, tecnologias e status presentes, sem depender só de cor ou reconhecimento de marca.
 
 ELK e resvg evitam um motor próprio de layout/rasterização e a instalação de navegador/Graphviz. São somente duas dependências diretas e um binário opcional instalado no Windows x64. Os avisos e justificativas estão em `third_party/NOTICE.md`; o código dessas bibliotecas não foi modificado.
 
@@ -29,3 +29,9 @@ Limites de tamanho, profundidade, quantidade de elementos e área de imagem redu
 ## Evolução
 
 O contrato v1 descreve exclusivamente C4 de implantação, sem campo de notação. Antes de incluir atividades ou casos de uso, introduzir seleção explícita do tipo preservando a compatibilidade da entrada v1 existente. Reutilizar parser, saída atômica, fonte, tema e interface, mantendo validadores e regras de layout por notação. Não implementar editor de UML nem documentos longos neste PR.
+
+## Contexto e seleção da representação
+
+`people` acrescenta contexto fora do ambiente, sem declarar pessoas como instâncias de implantação. `summary` sintetiza a arquitetura declarada pelo autor. `role` é semântico e independente de `kind`; `icons` exige escolha explícita, nunca inferida de nomes ou descrições. O modelo pode combinar símbolos genéricos e tecnologias; logos não validam uma implantação real. Não foram adicionadas dependências npm ou acesso remoto ao runtime.
+
+A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo atende somente C4 de implantação neste incremento. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. Atividades #2 e casos de uso #3 continuam no backlog.
