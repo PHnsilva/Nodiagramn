@@ -4,7 +4,7 @@
 
 Ambiente: Windows x64 `10.0.26200`, Node `24.22.3`, npm `11.6.2`, Intel Core i3-10100F, 8 processadores lógicos, 15,86 GiB de RAM. Dependências instaladas do lockfile com `ci --ignore-scripts --no-audit --no-fund`: 3 pacotes na plataforma. O ambiente de execução fornecia Node, sem npm no PATH; a validação usou o npm oficial 11.6.2 extraído localmente, chamado pelo Node. Não foi instalado software global. O procedimento com `npm.cmd` documentado usa o mesmo comando do npm; o instalador gráfico do Node não foi exercitado.
 
-Comando da suíte: `node --test tests/*.test.js` (também executado pelo script `npm test`). Resultado final: **37 testes aprovados, zero falhas**. Abrange a CLI real e testes de validação e geometria:
+Comando da suíte: `node --test tests/*.test.js` (também executado pelo script `npm test`). Resultado ampliado: **41 testes aprovados, zero falhas**, incluindo os quatro [contextos adicionais](validacao-contextos.md). Abrange a CLI real e testes de validação e geometria:
 
 - Modelo válido e entradas incompletas, versão e campos desconhecidos, IDs duplicados, pais ausentes, ciclos de aninhamento, status/kind inválidos, relações inválidas, JSON malformado, texto e arquivo excessivos.
 - Caminhos com espaços e acentos, versão e ajuda, códigos de saída, saída padrão, substituição repetida, falha sem alterar PNG existente nem criar saída parcial, remoção do temporário em erro de gravação.

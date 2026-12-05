@@ -21,7 +21,7 @@ node .\bin\nodiagranm.js .\examples\implantacao.json -o .\examples\implantacao.p
 node --test tests/*.test.js
 ```
 
-Enquanto o PR do MVP estiver aberto, a implementação fica em `feat/1-c4-deployment`, ainda não na main; em um clone novo, use `git switch --track origin/feat/1-c4-deployment` após clonar, antes dos comandos de instalação.
+Para testar alterações de um PR antes do merge, selecione a branch correspondente após clonar e antes dos comandos de instalação.
 
 `npm.cmd ci --ignore-scripts` usa o arquivo de versões fixadas, instala só as dependências necessárias à plataforma e não executa scripts de instalação. A primeira instalação precisa de internet; rodar a CLI depois não precisa. Não é necessário instalar Graphviz, Python, compilador, editor de diagramas ou executar instalação global. As dependências e seus avisos estão em [third_party/NOTICE.md](third_party/NOTICE.md).
 
@@ -37,6 +37,16 @@ node .\bin\nodiagranm.js --help
 Sem `-o`, a saída fica junto da entrada, com extensão `.png`. A pasta de saída precisa existir. Sucesso informa `PNG: caminho`; o PNG anterior é substituído somente depois que o novo estiver pronto. Entrada inválida não cria nem altera a saída.
 
 O nome do comando declarado no pacote é `nodiagranm`; a forma recomendada neste MVP é `node .\bin\nodiagranm.js`, diretamente no checkout. Para chamar a ferramenta a partir de outro repositório, use o caminho completo desse arquivo com `node`.
+
+Opcionalmente, depois de instalar as dependências no checkout, disponibilize o comando em uma pasta do usuário, sem publicação no npm nem acesso à rede:
+
+```powershell
+$nodiagranmPrefix = Join-Path $env:LOCALAPPDATA 'Programs\Nodiagranm\bin'
+npm.cmd install --global --prefix $nodiagranmPrefix --ignore-scripts --offline .
+& (Join-Path $nodiagranmPrefix 'nodiagranm.cmd') --version
+```
+
+Esse comando cria um vínculo com o checkout; mantenha a pasta do repositório disponível. Adicione a pasta `bin` criada ao PATH do usuário para chamar `nodiagranm.cmd` em qualquer diretório. O Node também deve estar no PATH. A extensão `.cmd` permite executar no PowerShell sem alterar a política de scripts.
 
 ### Entrada mínima
 
@@ -87,9 +97,10 @@ Exemplo: `Erro: relationships[0].to: referência "api" ausente.` Se `node` ou `n
 ```powershell
 node --test tests/*.test.js
 node scripts/benchmark.js
+node scripts/benchmark.js cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
 ```
 
-O primeiro comando testa também a CLI real. O segundo executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md).
+O primeiro comando testa também a CLI real. O benchmark executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Sem argumentos usa os exemplos simples, principal e denso; com argumentos usa os modelos indicados de `examples/`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md), com [validação de contextos arquiteturais](docs/validacao-contextos.md).
 
 ## Escopo e continuidade
 

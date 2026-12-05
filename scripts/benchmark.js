@@ -1,17 +1,20 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { resolve, dirname } from 'node:path';
 import { createHash } from 'node:crypto';
 import { cpus, platform, release, totalmem } from 'node:os';
 import { pathToFileURL } from 'node:url';
 const hash = data => createHash('sha256').update(data).digest('hex');
 mkdirSync('work/benchmark', { recursive: true });
 const result = { node: process.version, platform: `${platform()} ${release()}`, cpu: cpus()[0]?.model, logicalCpus: cpus().length, systemMemoryGiB: totalmem() / 1024 ** 3, repetitions: 5, network: 'Node API guard', cases: [] };
-for (const name of ['simples', 'implantacao', 'denso']) {
+const cases = process.argv.slice(2);
+if (cases.some(name => !/^[a-z][a-z0-9/_-]*$/u.test(name))) throw new Error('Use nomes de exemplos, como cenarios/fila, sem extensão.');
+for (const name of cases.length ? cases : ['simples', 'implantacao', 'denso']) {
   const input = readFileSync(`examples/${name}.json`), model = JSON.parse(input);
   const samples = [], hashes = new Set();
   for (let i = 0; i < result.repetitions; i++) {
     const metrics = resolve('work/benchmark/metrics.json'), output = resolve(`work/benchmark/${name}.png`);
+    mkdirSync(dirname(output), { recursive: true });
     const start = performance.now();
     const run = spawnSync(process.execPath, ['--import', pathToFileURL(resolve('scripts/offline-guard.js')).href, '--import', pathToFileURL(resolve('scripts/metrics.js')).href, 'bin/nodiagranm.js', `examples/${name}.json`, '-o', output], { encoding: 'utf8', timeout: 30000, env: { ...process.env, NODIAGRANM_METRICS: metrics } });
     const elapsedMs = performance.now() - start;

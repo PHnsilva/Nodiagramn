@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "title": "Estação Verde · sincronização híbrida",
+  "environment": "Unidade e central · cenário sintético",
+  "nodes": [
+    { "id": "edge", "name": "Unidade remota", "technology": "Computador de campo" },
+    { "id": "central", "name": "Central", "technology": "Servidor privado" }
+  ],
+  "instances": [
+    { "id": "agent", "parent": "edge", "kind": "container", "name": "Coletor", "responsibility": "Recebe leituras e sincroniza lotes.", "details": "Continua coletando sem conexão.", "status": "publicado" },
+    { "id": "local", "parent": "edge", "kind": "container", "name": "Leituras locais", "responsibility": "Preserva lotes ainda não confirmados.", "technology": "SQLite", "status": "publicado" },
+    { "id": "api", "parent": "central", "kind": "container", "name": "Recepção central", "responsibility": "Valida lotes e confirma o recebimento.", "status": "publicado" },
+    { "id": "db", "parent": "central", "kind": "container", "name": "Histórico central", "responsibility": "Consolida as leituras das unidades.", "technology": "SQL", "status": "publicado" }
+  ],
+  "relationships": [
+    { "from": "agent", "to": "local", "label": "Grava e lê lotes", "technology": "SQL local" },
+    { "from": "agent", "to": "api", "label": "Envia lote", "technology": "HTTPS" },
+    { "from": "api", "to": "agent", "label": "Confirma lote", "technology": "Resposta HTTPS" },
+    { "from": "api", "to": "db", "label": "Persiste leituras", "technology": "SQL" }
+  ]
+}

@@ -13,7 +13,7 @@ test('wrap preserves long tokens and accented text', () => {
   assert.deepEqual(wrap('ação repetida', 42, 10), ['ação', 'repetid', 'a']);
   assert.deepEqual(wrap('abcdefghijk', 30, 10), ['abcde', 'fghij', 'k']);
 });
-for (const name of ['simples', 'implantacao', 'denso', 'cli-local']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
+for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
   const model = JSON.parse(await readFile(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
   const first = await render(model), second = await render(model);
   assert.deepEqual(first.png, second.png);
