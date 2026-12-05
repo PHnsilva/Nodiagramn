@@ -1,0 +1,19 @@
+{
+  "name": "@phnsilva/nodiagranm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Nodiagranm: CLI offline para diagramas C4 de implantação em PNG",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=24" },
+  "bin": { "nodiagranm": "bin/nodiagranm.js" },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "example": "node bin/nodiagranm.js examples/implantacao.json -o examples/implantacao.png",
+    "benchmark": "node scripts/benchmark.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "2.6.2",
+    "elkjs": "0.12.2"
+  }
+}

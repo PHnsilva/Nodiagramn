@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "title": "Observatório de jardins",
+  "environment": "Laboratório comunitário",
+  "nodes": [
+    {
+      "id": "campus",
+      "name": "Espaço comunitário",
+      "description": "Instalação inteiramente fictícia."
+    },
+    {
+      "id": "zone1",
+      "parent": "campus",
+      "name": "Estação 1",
+      "technology": "Computador local"
+    },
+    {
+      "id": "zone2",
+      "parent": "campus",
+      "name": "Estação 2",
+      "technology": "Computador local"
+    },
+    {
+      "id": "zone3",
+      "parent": "campus",
+      "name": "Estação 3",
+      "technology": "Computador local"
+    }
+  ],
+  "instances": [
+    {
+      "id": "service1_1",
+      "parent": "zone1",
+      "kind": "container",
+      "name": "Recepção",
+      "responsibility": "Recebe medições dos jardins.",
+      "status": "publicado"
+    },
+    {
+      "id": "service1_2",
+      "parent": "zone1",
+      "kind": "container",
+      "name": "Análise",
+      "responsibility": "Calcula indicadores de irrigação.",
+      "details": "Umidade, pressão e variação diária.",
+      "status": "publicado"
+    },
+    {
+      "id": "service1_3",
+      "parent": "zone1",
+      "kind": "container",
+      "name": "Histórico",
+      "responsibility": "Guarda leituras e decisões.",
+      "status": "publicado"
+    },
+    {
+      "id": "service1_4",
+      "parent": "zone1",
+      "kind": "container",
+      "name": "Relatório",
+      "responsibility": "Produz a visão da estação.",
+      "status": "publicado"
+    },
+    {
+      "id": "service2_1",
+      "parent": "zone2",
+      "kind": "container",
+      "name": "Recepção",
+      "responsibility": "Recebe medições dos jardins.",
+      "status": "publicado"
+    },
+    {
+      "id": "service2_2",
+      "parent": "zone2",
+      "kind": "container",
+      "name": "Análise",
+      "responsibility": "Calcula indicadores de irrigação.",
+      "details": "Umidade, pressão e variação diária.",
+      "status": "publicado"
+    },
+    {
+      "id": "service2_3",
+      "parent": "zone2",
+      "kind": "container",
+      "name": "Histórico",
+      "responsibility": "Guarda leituras e decisões.",
+      "status": "publicado"
+    },
+    {
+      "id": "service2_4",
+      "parent": "zone2",
+      "kind": "container",
+      "name": "Relatório",
+      "responsibility": "Produz a visão da estação.",
+      "status": "publicado"
+    },
+    {
+      "id": "service3_1",
+      "parent": "zone3",
+      "kind": "container",
+      "name": "Recepção",
+      "responsibility": "Recebe medições dos jardins.",
+      "status": "proposto"
+    },
+    {
+      "id": "service3_2",
+      "parent": "zone3",
+      "kind": "container",
+      "name": "Análise",
+      "responsibility": "Calcula indicadores de irrigação.",
+      "details": "Umidade, pressão e variação diária.",
+      "status": "proposto"
+    },
+    {
+      "id": "service3_3",
+      "parent": "zone3",
+      "kind": "container",
+      "name": "Histórico",
+      "responsibility": "Guarda leituras e decisões.",
+      "status": "proposto"
+    },
+    {
+      "id": "service3_4",
+      "parent": "zone3",
+      "kind": "container",
+      "name": "Relatório",
+      "responsibility": "Produz a visão da estação.",
+      "status": "proposto"
+    }
+  ],
+  "externals": [
+    {
+      "id": "weather",
+      "name": "Clima externo",
+      "responsibility": "Fornece previsões sintéticas.",
+      "status": "pendente"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "service1_1",
+      "to": "service1_2",
+      "label": "Normaliza leituras",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service1_2",
+      "to": "service1_3",
+      "label": "Registra análise",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service1_3",
+      "to": "service1_4",
+      "label": "Consulta histórico",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service2_1",
+      "to": "service2_2",
+      "label": "Normaliza leituras",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service2_2",
+      "to": "service2_3",
+      "label": "Registra análise",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service2_3",
+      "to": "service2_4",
+      "label": "Consulta histórico",
+      "technology": "JSON local"
+    },
+    {
+      "from": "service3_1",
+      "to": "service3_2",
+      "label": "Normaliza leituras",
+      "technology": "JSON local",
+      "status": "proposto"
+    },
+    {
+      "from": "service3_2",
+      "to": "service3_3",
+      "label": "Registra análise",
+      "technology": "JSON local",
+      "status": "proposto"
+    },
+    {
+      "from": "service3_3",
+      "to": "service3_4",
+      "label": "Consulta histórico",
+      "technology": "JSON local",
+      "status": "proposto"
+    },
+    {
+      "from": "service1_2",
+      "to": "weather",
+      "label": "Consulta previsão",
+      "technology": "HTTPS"
+    }
+  ]
+}

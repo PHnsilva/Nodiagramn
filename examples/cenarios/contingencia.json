@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Arquivo Aberto · contingência proposta",
+  "environment": "Serviço de consulta · cenário sintético",
+  "nodes": [
+    { "id": "site", "name": "Instalação principal", "technology": "Rede privada" },
+    { "id": "server", "parent": "site", "name": "Servidor de acesso", "technology": "Linux" },
+    { "id": "replica", "parent": "site", "name": "Servidor de reserva", "technology": "Linux", "status": "proposto" }
+  ],
+  "instances": [
+    { "id": "api", "parent": "server", "kind": "container", "name": "Consulta", "responsibility": "Responde buscas no acervo.", "status": "publicado" },
+    { "id": "primary", "parent": "server", "kind": "container", "name": "Acervo primário", "responsibility": "Atende consultas e recebe alterações.", "technology": "SQL", "status": "publicado" },
+    { "id": "standby", "parent": "replica", "kind": "container", "name": "Réplica", "responsibility": "Mantém cópia para contingência.", "technology": "SQL", "status": "proposto" }
+  ],
+  "relationships": [
+    { "from": "api", "to": "primary", "label": "Consulta acervo", "technology": "SQL" },
+    { "from": "primary", "to": "standby", "label": "Replica alterações", "technology": "Fluxo de log", "status": "proposto" },
+    { "from": "api", "to": "standby", "label": "Acessa após promoção", "technology": "SQL", "status": "proposto" }
+  ]
+}

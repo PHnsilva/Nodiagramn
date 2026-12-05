@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "title": "Loja Horizonte · três camadas",
+  "environment": "Produção · cenário sintético",
+  "nodes": [
+    { "id": "cloud", "name": "Ambiente hospedado", "technology": "Rede privada" },
+    { "id": "apps", "parent": "cloud", "name": "Servidor de aplicação", "technology": "Linux" },
+    { "id": "data", "parent": "cloud", "name": "Servidor de dados", "technology": "Linux" }
+  ],
+  "instances": [
+    { "id": "portal", "parent": "apps", "kind": "container", "name": "Loja web", "responsibility": "Exibe produtos e recebe pedidos.", "technology": "HTTP", "status": "publicado" },
+    { "id": "api", "parent": "apps", "kind": "container", "name": "API de pedidos", "responsibility": "Valida estoque e registra compras.", "technology": "JSON", "status": "publicado" },
+    { "id": "db", "parent": "data", "kind": "container", "name": "Pedidos", "responsibility": "Guarda produtos, pedidos e pagamentos.", "technology": "PostgreSQL", "status": "publicado" }
+  ],
+  "externals": [
+    { "id": "payment", "name": "Pagamento externo", "responsibility": "Autoriza cobranças fictícias." }
+  ],
+  "relationships": [
+    { "from": "portal", "to": "api", "label": "Envia pedido", "technology": "HTTPS" },
+    { "from": "api", "to": "db", "label": "Registra compra", "technology": "SQL" },
+    { "from": "api", "to": "payment", "label": "Solicita autorização", "technology": "HTTPS" }
+  ]
+}

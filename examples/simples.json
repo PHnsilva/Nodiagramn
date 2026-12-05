@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "title": "Agenda de bairro",
+  "environment": "Computador pessoal",
+  "nodes": [{ "id": "pc", "name": "Estação de trabalho", "technology": "Windows" }],
+  "instances": [{ "id": "agenda", "parent": "pc", "kind": "system", "name": "Agenda", "responsibility": "Organiza os eventos do bairro." }],
+  "relationships": []
+}

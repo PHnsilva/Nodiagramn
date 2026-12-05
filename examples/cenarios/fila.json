@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "title": "Ateliê Postal · tarefas por fila",
+  "environment": "Operação · cenário sintético",
+  "nodes": [
+    { "id": "host", "name": "Servidor de serviços", "technology": "Linux" },
+    { "id": "apps", "parent": "host", "name": "Processos", "technology": "Runtime local" },
+    { "id": "storage", "parent": "host", "name": "Persistência", "technology": "Volume local" }
+  ],
+  "instances": [
+    { "id": "api", "parent": "apps", "kind": "container", "name": "Recepção", "responsibility": "Aceita solicitações de envio.", "status": "publicado" },
+    { "id": "queue", "parent": "storage", "kind": "container", "name": "Fila de envios", "responsibility": "Mantém tarefas até a confirmação.", "technology": "Mensageria", "status": "publicado" },
+    { "id": "worker", "parent": "apps", "kind": "container", "name": "Entregador", "responsibility": "Retira tarefas e tenta a entrega.", "details": "Repetição controlada após falha.", "status": "proposto" }
+  ],
+  "externals": [
+    { "id": "mail", "name": "Correio externo", "responsibility": "Entrega as mensagens aos destinatários.", "status": "pendente" }
+  ],
+  "relationships": [
+    { "from": "api", "to": "queue", "label": "Publica tarefa", "technology": "AMQP" },
+    { "from": "worker", "to": "queue", "label": "Consome e confirma", "technology": "AMQP", "status": "proposto" },
+    { "from": "worker", "to": "mail", "label": "Solicita entrega", "technology": "SMTP", "status": "proposto" }
+  ]
+}

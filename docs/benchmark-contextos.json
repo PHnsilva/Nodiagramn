@@ -1,0 +1,239 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32 10.0.26200",
+  "cpu": "Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz",
+  "logicalCpus": 8,
+  "systemMemoryGiB": 15.856903076171875,
+  "repetitions": 5,
+  "network": "Node API guard",
+  "cases": [
+    {
+      "name": "cenarios/comercio",
+      "inputBytes": 1412,
+      "inputSha256": "d438c3b8aa602854cef4cbbed2afee28f5afe89ea82db4c8e466b508dbe334d8",
+      "nodes": 3,
+      "instances": 3,
+      "externals": 1,
+      "relationships": 3,
+      "medianMs": 462.7261,
+      "minMs": 450.2384,
+      "maxMs": 469.18139999999994,
+      "peakRssMiB": 95.4140625,
+      "deterministic": true,
+      "pngSha256": "2a40870f5a4cd3e8428d4490969915afc1e5e850200459b24b19118d72f32a91",
+      "samples": [
+        {
+          "elapsedMs": 462.7261,
+          "maxRssKiB": 97048,
+          "heapUsedBytesAtExit": 19062160,
+          "pngBytes": 138149,
+          "pngWidth": 804,
+          "pngHeight": 2327
+        },
+        {
+          "elapsedMs": 450.2384,
+          "maxRssKiB": 97704,
+          "heapUsedBytesAtExit": 19065408,
+          "pngBytes": 138149,
+          "pngWidth": 804,
+          "pngHeight": 2327
+        },
+        {
+          "elapsedMs": 461.0746999999999,
+          "maxRssKiB": 97104,
+          "heapUsedBytesAtExit": 19061808,
+          "pngBytes": 138149,
+          "pngWidth": 804,
+          "pngHeight": 2327
+        },
+        {
+          "elapsedMs": 466.5676000000001,
+          "maxRssKiB": 96976,
+          "heapUsedBytesAtExit": 19064144,
+          "pngBytes": 138149,
+          "pngWidth": 804,
+          "pngHeight": 2327
+        },
+        {
+          "elapsedMs": 469.18139999999994,
+          "maxRssKiB": 97140,
+          "heapUsedBytesAtExit": 19059144,
+          "pngBytes": 138149,
+          "pngWidth": 804,
+          "pngHeight": 2327
+        }
+      ]
+    },
+    {
+      "name": "cenarios/fila",
+      "inputBytes": 1494,
+      "inputSha256": "ef4ed508fb9a83e20580010f2edc7c5c1fa2ee10774ef4ded962b2a9a4e30da7",
+      "nodes": 3,
+      "instances": 3,
+      "externals": 1,
+      "relationships": 3,
+      "medianMs": 482.5174000000002,
+      "minMs": 475.77739999999994,
+      "maxMs": 650.5175999999997,
+      "peakRssMiB": 98.4140625,
+      "deterministic": true,
+      "pngSha256": "347b46b59fb1c6ea69dc74ef726c4a6a66778d122a256cf03a876454734fc904",
+      "samples": [
+        {
+          "elapsedMs": 650.5175999999997,
+          "maxRssKiB": 100332,
+          "heapUsedBytesAtExit": 19189880,
+          "pngBytes": 150456,
+          "pngWidth": 1086,
+          "pngHeight": 2147
+        },
+        {
+          "elapsedMs": 530.9270000000001,
+          "maxRssKiB": 100484,
+          "heapUsedBytesAtExit": 19182024,
+          "pngBytes": 150456,
+          "pngWidth": 1086,
+          "pngHeight": 2147
+        },
+        {
+          "elapsedMs": 482.5174000000002,
+          "maxRssKiB": 100776,
+          "heapUsedBytesAtExit": 19194728,
+          "pngBytes": 150456,
+          "pngWidth": 1086,
+          "pngHeight": 2147
+        },
+        {
+          "elapsedMs": 476.4078999999997,
+          "maxRssKiB": 100676,
+          "heapUsedBytesAtExit": 19187232,
+          "pngBytes": 150456,
+          "pngWidth": 1086,
+          "pngHeight": 2147
+        },
+        {
+          "elapsedMs": 475.77739999999994,
+          "maxRssKiB": 100724,
+          "heapUsedBytesAtExit": 19196072,
+          "pngBytes": 150456,
+          "pngWidth": 1086,
+          "pngHeight": 2147
+        }
+      ]
+    },
+    {
+      "name": "cenarios/sincronizacao",
+      "inputBytes": 1500,
+      "inputSha256": "64ac6ae0ae2f42846c325fb99ebfddf0e2300576ef479ea471b1972343514c5a",
+      "nodes": 2,
+      "instances": 4,
+      "externals": 0,
+      "relationships": 4,
+      "medianMs": 472.16280000000006,
+      "minMs": 458.2443000000003,
+      "maxMs": 510.58700000000044,
+      "peakRssMiB": 95.515625,
+      "deterministic": true,
+      "pngSha256": "7bbbe56b3bbcdb170f18bef48605ba8b3709f5e3363bad69eab9cee0110d6b5f",
+      "samples": [
+        {
+          "elapsedMs": 472.5582999999997,
+          "maxRssKiB": 97644,
+          "heapUsedBytesAtExit": 19025624,
+          "pngBytes": 139841,
+          "pngWidth": 948,
+          "pngHeight": 2061
+        },
+        {
+          "elapsedMs": 472.16280000000006,
+          "maxRssKiB": 97120,
+          "heapUsedBytesAtExit": 19022128,
+          "pngBytes": 139841,
+          "pngWidth": 948,
+          "pngHeight": 2061
+        },
+        {
+          "elapsedMs": 458.2443000000003,
+          "maxRssKiB": 97808,
+          "heapUsedBytesAtExit": 19020224,
+          "pngBytes": 139841,
+          "pngWidth": 948,
+          "pngHeight": 2061
+        },
+        {
+          "elapsedMs": 462.0779000000002,
+          "maxRssKiB": 97304,
+          "heapUsedBytesAtExit": 19020624,
+          "pngBytes": 139841,
+          "pngWidth": 948,
+          "pngHeight": 2061
+        },
+        {
+          "elapsedMs": 510.58700000000044,
+          "maxRssKiB": 97432,
+          "heapUsedBytesAtExit": 19030576,
+          "pngBytes": 139841,
+          "pngWidth": 948,
+          "pngHeight": 2061
+        }
+      ]
+    },
+    {
+      "name": "cenarios/contingencia",
+      "inputBytes": 1376,
+      "inputSha256": "1af00e68035676af99e714e027cdd2c9c945d114cbaa7b67c1da7277c33a8149",
+      "nodes": 3,
+      "instances": 3,
+      "externals": 0,
+      "relationships": 3,
+      "medianMs": 576.4096,
+      "minMs": 481.28060000000005,
+      "maxMs": 892.4596000000001,
+      "peakRssMiB": 91.40625,
+      "deterministic": true,
+      "pngSha256": "40a2f39349482355406be5266bd55c686da76858cd1f6736fecc65f46b5ce5c2",
+      "samples": [
+        {
+          "elapsedMs": 481.28060000000005,
+          "maxRssKiB": 93600,
+          "heapUsedBytesAtExit": 18916920,
+          "pngBytes": 124788,
+          "pngWidth": 780,
+          "pngHeight": 1896
+        },
+        {
+          "elapsedMs": 576.4096,
+          "maxRssKiB": 93428,
+          "heapUsedBytesAtExit": 18923048,
+          "pngBytes": 124788,
+          "pngWidth": 780,
+          "pngHeight": 1896
+        },
+        {
+          "elapsedMs": 639.0712000000003,
+          "maxRssKiB": 93592,
+          "heapUsedBytesAtExit": 18924416,
+          "pngBytes": 124788,
+          "pngWidth": 780,
+          "pngHeight": 1896
+        },
+        {
+          "elapsedMs": 534.6779000000006,
+          "maxRssKiB": 93368,
+          "heapUsedBytesAtExit": 18929280,
+          "pngBytes": 124788,
+          "pngWidth": 780,
+          "pngHeight": 1896
+        },
+        {
+          "elapsedMs": 892.4596000000001,
+          "maxRssKiB": 93232,
+          "heapUsedBytesAtExit": 18959512,
+          "pngBytes": 124788,
+          "pngWidth": 780,
+          "pngHeight": 1896
+        }
+      ]
+    }
+  ]
+}

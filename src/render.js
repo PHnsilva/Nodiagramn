@@ -1,0 +1,194 @@
+import ELK from 'elkjs/lib/elk.bundled.js';
+import { Resvg } from '@resvg/resvg-js';
+import { fileURLToPath } from 'node:url';
+import { validate, InputError } from './model.js';
+
+const FONT = fileURLToPath(new URL('../assets/NotoSansMono-Regular.ttf', import.meta.url));
+const WIDTH = 276;
+const colors = { publicado: '#24654c', pendente: '#8b570d', proposto: '#63528d' };
+const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
+
+// Noto Sans Mono advances every Latin glyph by 600/1000 em. Long tokens split too.
+export function wrap(value, width, size = 14) {
+  if (!value) return [];
+  const max = Math.max(1, Math.floor(width / (size * 0.6)));
+  const lines = [];
+  for (const paragraph of value.trim().split(/\n/u)) {
+    let line = '';
+    for (const word of paragraph.trim().split(/\s+/u)) {
+      let chars = [...word];
+      if (line && [...line].length + chars.length + 1 > max) { lines.push(line); line = ''; }
+      while (chars.length > max) { lines.push(chars.splice(0, max).join('')); }
+      const remainder = chars.join('');
+      if (remainder) line += (line ? ' ' : '') + remainder;
+    }
+    if (line) lines.push(line);
+  }
+  return lines;
+}
+
+function blocks(item, group = false) {
+  const width = WIDTH - 32;
+  const sections = [
+    { lines: wrap(item.name, width - 28, 16), size: 16, color: '#20364b' },
+    { lines: wrap(item.typeLabel, width, 12), size: 12, color: '#526578' },
+    { lines: wrap(item.technology, width, 12), size: 12, color: '#526578' },
+    { lines: wrap(group ? item.description : item.responsibility, width, 14), size: 14, color: '#263e50' },
+    { lines: wrap(item.details, width, 12), size: 12, color: '#526578' },
+    { lines: item.status ? [item.status] : [], size: 12, color: colors[item.status] }
+  ].filter(section => section.lines.length);
+  let y = 18;
+  sections.forEach((section, i) => {
+    section.y = y;
+    y += section.lines.length * (section.size + 5) + (i === 0 ? 4 : 3);
+  });
+  return { sections, height: y + 12 };
+}
+
+function textLines(lines, x, y, size, color, extra = '') {
+  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-size="${size}" fill="${color}" ${extra}>${escape(line)}</text>`).join('');
+}
+
+function icon(type, x, y) {
+  const base = `fill="none" stroke="#526578" stroke-width="1.5"`;
+  if (type === 'external') return `<g transform="translate(${x},${y})" ${base}><circle cx="9" cy="9" r="8"/><path d="M1 9h16M9 1c-6 5-6 11 0 16M9 1c6 5 6 11 0 16"/></g>`;
+  if (type === 'node') return `<g transform="translate(${x},${y})" ${base}><rect x="1" y="1" width="17" height="15" rx="2"/><path d="M4 5h10M4 9h10M4 13h3"/></g>`;
+  return `<g transform="translate(${x},${y})" ${base}><rect x="1" y="1" width="17" height="15" rx="2"/><path d="M1 5h17"/></g>`;
+}
+
+export function arrowHead(points) {
+  const end = points.at(-1);
+  const before = points.slice(0, -1).reverse().find(p => p.x !== end.x || p.y !== end.y);
+  if (!before) return '';
+  const length = Math.hypot(end.x - before.x, end.y - before.y);
+  const ux = (end.x - before.x) / length, uy = (end.y - before.y) / length;
+  return `M${end.x - ux * 7 - uy * 4},${end.y - uy * 7 + ux * 4} L${end.x},${end.y} L${end.x - ux * 7 + uy * 4},${end.y - uy * 7 - ux * 4}`;
+}
+
+export async function layout(model) {
+  validate(model);
+  const metadata = new Map();
+  const groups = new Map();
+  const envId = '$environment';
+  const make = (item, type, typeLabel) => {
+    const data = { ...item, type, typeLabel };
+    data.content = blocks(data, type === 'node');
+    metadata.set(item.id, data);
+    return { id: item.id, width: WIDTH, height: data.content.height };
+  };
+  const env = make({ id: envId, name: model.environment }, 'node', 'Ambiente de implantação');
+  env.children = [];
+  groups.set(env.id, env);
+  for (const item of model.nodes) {
+    const group = make(item, 'node', 'Nó de implantação');
+    group.children = [];
+    groups.set(item.id, group);
+  }
+  for (const item of model.nodes) groups.get(item.parent ?? envId).children.push(groups.get(item.id));
+  for (const item of model.instances) groups.get(item.parent).children.push(make(item, 'instance', item.kind === 'system' ? 'Instância de sistema' : 'Instância de contêiner'));
+  for (const [id, group] of groups) {
+    const top = metadata.get(id).content.height;
+    group.layoutOptions = {
+      'elk.padding': `[top=${top},left=20,bottom=20,right=20]`,
+      'elk.nodeSize.constraints': 'MINIMUM_SIZE',
+      'elk.nodeSize.minimum': `(${WIDTH + 40},${top + 30})`
+    };
+  }
+  const children = [env, ...(model.externals ?? []).map(item => make(item, 'external', 'Dependência externa'))];
+  const edges = model.relationships.map((rel, i) => {
+    const lines = [...wrap(rel.label, 180, 12), ...wrap(rel.technology, 180, 12), ...(rel.status ? [rel.status] : [])];
+    return {
+      id: `$edge${i}`, sources: [rel.from], targets: [rel.to],
+      labels: [{ text: lines.join('\n'), width: Math.max(...lines.map(line => [...line].length)) * 7.2 + 12, height: lines.length * 17 + 8 }]
+    };
+  });
+  const elk = new ELK();
+  const graph = await elk.layout({ id: '$root', children, edges, layoutOptions: {
+      'elk.algorithm': 'layered', 'elk.direction': 'DOWN', 'elk.edgeRouting': 'ORTHOGONAL',
+      'elk.hierarchyHandling': 'INCLUDE_CHILDREN', 'elk.padding': '[top=16,left=16,bottom=16,right=16]',
+      'elk.spacing.nodeNode': '36', 'elk.layered.spacing.nodeNodeBetweenLayers': '58',
+      'elk.spacing.edgeNode': '22', 'elk.spacing.edgeLabel': '10',
+      'elk.layered.nodePlacement.strategy': 'NETWORK_SIMPLEX',
+      'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+      'elk.randomSeed': '1'
+    } });
+  const normalize = node => {
+    for (const edge of node.edges ?? []) for (const section of edge.sections ?? []) {
+      const points = [section.startPoint, ...(section.bendPoints ?? []), section.endPoint];
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1], point = points[i];
+        // ELK compound routing can introduce subpixel drift at hierarchy boundaries.
+        if (Math.abs(point.x - prev.x) < 1) point.x = prev.x;
+        else if (Math.abs(point.y - prev.y) < 1) point.y = prev.y;
+        else throw new Error('Layout não produziu rota ortogonal; simplifique as relações deste escopo.');
+      }
+    }
+    for (const child of node.children ?? []) normalize(child);
+  };
+  normalize(graph);
+  return { graph, metadata };
+}
+
+export async function render(model) {
+  const { graph, metadata } = await layout(model);
+  const titleLines = wrap(model.title, Math.max(graph.width, 340) - 32, 20);
+  const header = 46 + titleLines.length * 25;
+  const width = Math.ceil(Math.max(graph.width, 372));
+  const footer = wrap('nodiagranm 0.1.0 · relações dirigidas · status opcional em texto', width - 32, 10);
+  const height = Math.ceil(graph.height + header + 20 + footer.length * 15);
+  if (width * height > 12_000_000 || width > 8000 || height > 12000) throw new InputError('Diagrama excede a área segura de PNG; divida por escopo.');
+  const shapes = [], arrows = [], headers = [], labels = [];
+  const origins = new Map();
+  const locate = (node, ox, oy) => {
+    const origin = { x: ox + (node.x ?? 0), y: oy + (node.y ?? 0) };
+    origins.set(node.id, origin);
+    for (const child of node.children ?? []) locate(child, origin.x, origin.y);
+  };
+  locate(graph, 0, header);
+  const draw = (node, ox, oy, depth = 0) => {
+    const x = ox + (node.x ?? 0), y = oy + (node.y ?? 0);
+    if (node.id !== '$root') {
+      const item = metadata.get(node.id);
+      const group = item.type === 'node';
+      const fill = group ? ['#f2f6fa', '#eaf2f5', '#f0eef8', '#edf5ef'][depth % 4] : item.type === 'external' ? '#fff6e8' : '#ffffff';
+      const stroke = item.status ? colors[item.status] : group ? '#afc1cd' : '#91a8b9';
+      shapes.push(`<rect x="${x}" y="${y}" width="${node.width}" height="${node.height}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="1.3" ${item.status === 'proposto' || item.type === 'external' ? 'stroke-dasharray="6 4"' : ''}/>`);
+      const foreground = group ? headers : shapes;
+      // Cover only the text area, keeping the connection visible alongside the header.
+      if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
+      foreground.push(icon(item.type, x + 16, y + 15));
+      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? 42 : 16), y + section.y + section.size - 2, section.size, section.color));
+    }
+    for (const edge of node.edges ?? []) {
+      // ELK keeps cross-hierarchy edges at root but coordinates in edge.container.
+      const origin = origins.get(edge.container ?? node.id);
+      const rel = model.relationships[Number(edge.id.slice(5))];
+      const color = colors[rel.status] ?? '#5a7081';
+      const edges = edge.sections ?? [];
+      edges.forEach((section, i) => {
+        const points = [section.startPoint, ...(section.bendPoints ?? []), section.endPoint];
+        const absolute = points.map(point => ({ x: origin.x + point.x, y: origin.y + point.y }));
+        arrows.push(`<path d="${absolute.map((point, j) => `${j ? 'L' : 'M'}${point.x},${point.y}`).join(' ')}" fill="none" stroke="${color}" stroke-width="1.5" ${rel.status === 'proposto' ? 'stroke-dasharray="5 4"' : ''}/>`);
+        if (i === edges.length - 1) arrows.push(`<path data-arrow="${edge.id}" d="${arrowHead(absolute)}" fill="none" stroke="${color}" stroke-width="1.5"/>`);
+      });
+      for (const label of edge.labels ?? []) {
+        const lx = origin.x + label.x, ly = origin.y + label.y;
+        labels.push(`<rect x="${lx}" y="${ly}" width="${label.width}" height="${label.height}" rx="4" fill="#ffffff" fill-opacity="0.96"/>`);
+        labels.push(textLines(label.text.split('\n'), lx + 6, ly + 16, 12, color));
+      }
+    }
+    for (const child of node.children ?? []) draw(child, x, y, depth + 1);
+  };
+  draw(graph, 0, header);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+    <rect width="100%" height="100%" fill="#ffffff"/>
+    <g font-family="Noto Sans Mono">
+    ${textLines(['C4 · IMPLANTAÇÃO'], 16, 24, 12, '#526578')}
+    ${textLines(titleLines, 16, 52, 20, '#20364b')}
+    ${shapes.join('')}${arrows.join('')}${headers.join('')}${labels.join('')}
+    ${textLines(footer, 16, height - 14 - (footer.length - 1) * 15, 10, '#526578')}
+    </g></svg>`;
+  const png = new Resvg(svg, { font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Noto Sans Mono' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
+  const warnings = width > 1350 ? ['Diagrama amplo: separe por escopo para facilitar leitura na largura de um PR.'] : [];
+  return { png, svg, graph, width, height, warnings };
+}
