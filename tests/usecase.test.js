@@ -98,8 +98,8 @@ test('usecase configures outline/avatar/stick independently from color and reser
 
   assert.match(visual.svg, /font-weight="600"/u);
   assert.match(visual.svg, /font-size="20"/u);
-  assert.match(visual.svg, /data-icon="approve"/u);
-  for (const item of source.useCases) {
+  assert.match(visual.svg, /data-system-caption="identity"/u);
+  for (const item of source.useCases.filter(c => c.icon)) {
     const box = visual.boxes.get(item.id);
     for (const line of box.lines) assert.ok(box.width / 2 + 20 - umlWidth(line, 20) / 2 >= 36 + 22 + 8, 'icon/text gap');
   }

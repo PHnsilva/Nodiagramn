@@ -1,8 +1,9 @@
 import { common, object, text, list, id, fail } from './uml-model.js';
 import { validateIcon } from './uml-style.js';
+import { validateSystems, validateSystemReference } from './uml-systems.js';
 
 export function validateUseCase(model) {
-  common(model, ['system', 'actors', 'useCases', 'relationships']);
+  common(model, ['system', 'actors', 'useCases', 'relationships', 'systems']);
   if (model.diagram !== 'usecase') fail('diagram: use usecase.');
   if (model.direction !== undefined && model.direction !== 'vertical') fail('direction: casos de uso usam vertical; omita o campo ou use vertical.');
   text(model.system, 'system', true, 100);
@@ -10,11 +11,13 @@ export function validateUseCase(model) {
   list(model.useCases, 'useCases', 1, 60);
   list(model.relationships, 'relationships', 1, 160);
   const ids = new Set(), actors = new Set(), cases = new Set();
+  const systems = validateSystems(model.systems, ids);
   for (const [key, set] of [['actors', actors], ['useCases', cases]]) model[key].forEach((item, i) => {
     const path = `${key}[${i}]`;
-    object(item, path, key === 'useCases' ? ['id', 'name', 'icon'] : ['id', 'name']);
+    object(item, path, key === 'useCases' ? ['id', 'name', 'icon', 'system'] : ['id', 'name']);
     id(item.id, `${path}.id`, ids); text(item.name, `${path}.name`, true, 100); set.add(item.id);
     if (key === 'useCases') validateIcon(item.icon, `${path}.icon`);
+    if (key === 'useCases') validateSystemReference(item, path, systems);
   });
   const keys = new Set();
   model.relationships.forEach((rel, i) => {
@@ -44,6 +47,6 @@ export function validateUseCase(model) {
     visiting.delete(key); done.add(key);
   };
   for (const key of cases) visit(key);
-  for (const key of ids) if (!model.relationships.some(r => r.from === key || r.to === key)) fail(`${key}: elemento sem relação.`);
+  for (const key of [...actors, ...cases]) if (!model.relationships.some(r => r.from === key || r.to === key)) fail(`${key}: elemento sem relação.`);
   return model;
 }

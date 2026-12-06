@@ -1,5 +1,6 @@
 import { umlWrap } from './uml-type.js';
 import { label } from './uml-render.js';
+import { systemCaption } from './uml-system-mark.js';
 
 function tracks(links, interval) {
   const used = [];
@@ -33,9 +34,11 @@ export function useCaseLayout(model, style) {
   const relations = model.relationships.map(r => r.type === 'association' && !actorIds.has(r.from) ? { ...r, from: r.to, to: r.from } : { ...r });
   const systemTitle = umlWrap(model.system, style.icons ? 264 : 300, 18), header = 26 + systemTitle.length * 23;
   let y = header + 30;
+  const systems = new Map((model.systems ?? []).map(s => [s.id, s]));
   const cases = orderCases(model).map(c => {
-    const lines = umlWrap(c.name, style.icons ? 184 : 216, 20), height = Math.max(116, lines.length * 40 + 44);
-    const node = { ...c, type: 'usecase', width: 280, height, x: 30, y, lines };
+    const lines = umlWrap(c.name, style.icons && c.icon ? 184 : 216, 20), caption = systemCaption(systems.get(c.system), 188, style.icons);
+    const height = Math.max(116, lines.length * 40 + 44) + (caption?.height ?? 0);
+    const node = { ...c, type: 'usecase', width: 280, height, x: 30, y, lines, caption };
     y += height + 48; return node;
   });
   const byId = new Map(cases.map(c => [c.id, c]));

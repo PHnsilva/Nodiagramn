@@ -48,3 +48,5 @@ Os casos são organizados em coluna vertical, agrupando componentes relacionados
 O avatar é um recurso ilustrativo original da ferramenta, não o símbolo normativo de boneco palito. Para uma apresentação UML convencional, selecione `classic` com `actorStyle: "stick"`. Vetores, gradientes e fonte estão incluídos na instalação; não há geração remota. Compare o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png).
 
 A tipografia usa Inter 4.1: seminegrito 600 nos casos (20 unidades) e atores (18), regular 400 no apoio, sem fonte do sistema. Elipses são planas, sem sombra deslocada. A fonte é medida no mesmo arquivo/peso usado no desenho. Ícones continuam explícitos e sem inferência de provedor.
+
+`systems` e `useCases[].system` identificam explicitamente o sistema/tecnologia de apoio, com o mesmo contrato de atividades. Essa indicação não redefine o limite funcional nem torna um caso externo automaticamente. Marcas Microsoft exigem nome do produto junto ao logo e uso documental conforme third_party/.

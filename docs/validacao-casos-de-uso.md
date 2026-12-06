@@ -4,7 +4,7 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3, i3-10100F e 15,86 GiB de RAM. M
 
 ## Critérios e testes
 
-`node --test tests/*.test.js`: **117 testes aprovados, zero falhas**, incluindo os 90 anteriores e 27 de casos de uso. A suíte cobre contrato sem mutação, regressões C4/atividades, entradas inválidas, associações simétricas, include cíclico, extend entre tipos incompatíveis, nomes longos, escape XML, PNG determinístico, contenção dos casos e atores fora da borda.
+`node --test tests/*.test.js`: **119 testes aprovados, zero falhas**, incluindo os 92 anteriores e 27 de casos de uso. A suíte cobre contrato sem mutação, regressões C4/atividades, entradas inválidas, associações simétricas, include cíclico, extend entre tipos incompatíveis, nomes longos, escape XML, PNG determinístico, contenção dos casos e atores fora da borda.
 
 Testes geométricos verificam extremidades na elipse, conexão no contorno da figura ou na mão do palito, ortogonalidade, direção das dependências e ausência de seta nas associações. O caso denso verifica uma única coluna de casos, canais que não atravessam corpos e rótulos de dependência sem sobreposição entre si. Os presets e sobrescritas de ícones/atores são exercitados independentemente da semântica. Associações invertidas geram bytes idênticos. A CLI real roda com APIs de rede bloqueadas, aceita caminhos com espaços e acentos e preserva o PNG anterior quando a referência é inválida. A guarda não é um firewall do sistema operacional.
 
@@ -12,7 +12,7 @@ Testes geométricos verificam extremidades na elipse, conexão no contorno da fi
 | --- | --- |
 | Atores, sistema, casos, association/include/extend | `usecase.js`, `usecase-render.js` e contrato em `casos-de-uso.md`. |
 | Exemplo solicitar/aprovar/recusar | `examples/casos-de-uso.json` e PNG correspondente. |
-| Inválido e regressão | 117 testes, incluindo referência ausente, ciclo e tipos incompatíveis; modelos anteriores preservados. |
+| Inválido e regressão | 119 testes, incluindo referência ausente, ciclo e tipos incompatíveis; modelos anteriores preservados. |
 | Inspeção e desempenho | Seções abaixo e amostras JSON versionadas. |
 | Instalação e execução | README com comando normal, `--check`, teste e dependências; smoke com comando instalado fora do checkout. |
 
@@ -53,3 +53,5 @@ O comando instalado por usuário executou `--check` e gerou ambos os exemplos UM
 Implementa somente o subconjunto documentado de UML: sem generalização, pontos de extensão nomeados, execução de tokens ou validação semântica de requisitos. PNGs precisam de revisão pelo autor. Exemplos públicos são sintéticos, sem dados corporativos ou caminhos pessoais. Este PR depende do PR de atividades #32, que depende da versão visual #31; merges seguem decisão explícita de Pedro.
 
 A tipografia UML usa Inter 4.1 original, regular 400 e seminegrito 600: casos em 20 unidades, atores em 18 e relações em 14. Os mesmos arquivos e pesos são medidos e desenhados. A figura outline é vazada, sem rosto ou gradiente, com traço de 3,2 unidades. O teste de configuração verifica ausência de gradiente/sombra no padrão e mantém avatar/stick como alternativas explícitas. Licença OFL integral incluída.
+
+Sistemas/tecnologias de apoio podem ser referenciados por `system`, com catálogo `systems` e faixa de logo/nome reservada. Essa anotação não move automaticamente o caso para fora do limite do sistema; quem determina o escopo funcional continua sendo o autor. O exemplo inclui autenticação Microsoft Entra ID separada de solicitar permissão. Modelos sem sistema não ganham um ícone genérico automaticamente.

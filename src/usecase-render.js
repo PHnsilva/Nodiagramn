@@ -2,6 +2,7 @@ import { validateUseCase } from './usecase.js';
 import { positions, text, paths, image } from './uml-render.js';
 import { presentation, palette, glyph } from './uml-style.js';
 import { useCaseLayout } from './usecase-layout.js';
+import { systemMark } from './uml-system-mark.js';
 
 function actorFigure(n, style, color) {
   const cx=n.x+n.width/2, y=n.y;
@@ -23,7 +24,8 @@ export async function renderUseCase(model) {
   }
   for(const c of cases) {
     const n=boxes.get(c.id),cx=n.x+n.width/2,cy=n.y+n.height/2,[fill,stroke]=palette(c.icon??'action',style);
-    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${style.icons?glyph(c.icon??'action',n.x+36,cy-11,stroke):''}${text(n.lines,cx+(style.icons?20:0),cy-(n.lines.length-1)*25/2+7,20,true,true)}</g>`);
+    const marked=style.icons&&Boolean(c.icon), titleCy=cy-(n.caption?.height??0)/2;
+    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${marked?glyph(c.icon,n.x+36,titleCy-11,stroke):''}${text(n.lines,cx+(marked?20:0),titleCy-(n.lines.length-1)*25/2+7,20,true,true)}${systemMark(n.caption,n.x+46,n.y+n.height-(n.caption?.height??0)-24,stroke,c.id)}</g>`);
   }
   const routed=paths(graph,boxes,data,relations);
   const title=`<rect x="${b.x+1}" y="${b.y+1}" width="${b.width-2}" height="${header}" fill="${style.theme==='classic'?'#f0f2f4':'#dfeafb'}"/>${style.icons?glyph('action',b.x+16,b.y+14,'#326cbb'):''}${text(systemTitle,b.x+(style.icons?50:16),b.y+31,18,true)}`;
