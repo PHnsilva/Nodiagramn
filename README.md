@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
@@ -142,3 +142,17 @@ Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decis
 O pacote está marcado `private: true` e `UNLICENSED`: a licença do código próprio está **pendente de decisão de Pedro**. A publicação deste PR não é uma release nem concede uma licença geral de reutilização. Fonte e dependências mantêm as próprias licenças. Os exemplos são originais e inteiramente sintéticos; sua licença de redistribuição também aguarda essa decisão, sem copiar material corporativo. Merge e publicação de versões ficam a cargo de Pedro.
 
 Leia [escopo e critérios](docs/escopo.md), [decisões arquiteturais](docs/arquitetura.md) e [validação](docs/validacao.md). A sequência de novas notações está no backlog de issues.
+
+## UML de atividades
+
+Use `diagram: "activity"` para ações, raias de responsabilidade, decisões com guardas, merge, fork/join e início/fim. A ausência de `diagram` continua selecionando C4; `diagram: "deployment"` é equivalente. O layout permanece horizontal por padrão.
+
+```powershell
+node .\bin\nodiagranm.js .\examples\atividades.json --check
+node .\bin\nodiagranm.js .\examples\atividades.json -o .\examples\atividades.png
+node --test tests/*.test.js
+```
+
+<img src="examples/atividades.png" width="1000" alt="Aprovação com recusa e provisionamento/auditoria em paralelo, separados por raias" />
+
+Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md). Não é um simulador de processos. A revisão de regras de negócio continua com o autor.

@@ -32,7 +32,7 @@ Limites de tamanho, profundidade, quantidade de elementos e área de imagem redu
 
 ## Evolução
 
-O contrato v1 descreve exclusivamente C4 de implantação, sem campo de notação. Antes de incluir atividades ou casos de uso, introduzir seleção explícita do tipo preservando a compatibilidade da entrada v1 existente. Reutilizar parser, saída atômica, fonte, tema e interface, mantendo validadores e regras de layout por notação. Não implementar editor de UML nem documentos longos neste PR.
+O contrato v1 aceita `diagram` explícito: `deployment` ou `activity`; sem esse campo preserva C4. `src/diagram.js` despacha validação e renderização; `activity.js` e `uml-model.js` verificam o subconjunto de atividades. `uml-render.js` usa ELK/resvg e as mesmas métricas tipográficas do C4, sem novas dependências. Partições de responsabilidade são grupos retangulares, dimensionados automaticamente. Decisões/merge têm pontas ajustadas à fronteira do losango, mantendo rotas ortogonais. Parser, escrita atômica e códigos de saída são compartilhados. Não há editor ou simulação de execução.
 
 ## Contexto e seleção da representação
 
@@ -40,4 +40,4 @@ O texto usa Source Sans 3 Semibold (600) e Bold (700), com métricas e contornos
 
 `people` acrescenta contexto fora do ambiente, sem declarar pessoas como instâncias de implantação. `summary` sintetiza a arquitetura declarada pelo autor. `role` é semântico e independente de `kind`; `icons` exige escolha explícita, nunca inferida de nomes ou descrições. O modelo pode combinar símbolos genéricos e tecnologias; logos não validam uma implantação real. O runtime continua offline; opentype.js mede somente a fonte empacotada.
 
-A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo atende somente C4 de implantação neste incremento. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. Atividades #2 e casos de uso #3 continuam no backlog.
+A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e o subconjunto UML de atividades documentado. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. A issue #2 acrescenta atividades; casos de uso seguem em #3.

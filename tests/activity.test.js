@@ -1,0 +1,93 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { mkdtemp, readFile, writeFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { validate, render } from '../src/diagram.js';
+import { InputError } from '../src/model.js';
+import { textWidth } from '../src/render.js';
+const model = () => JSON.parse(readFileSync('examples/atividades.json', 'utf8'));
+
+test('activity validates without mutation and keeps deployment v1 and explicit selector', () => {
+  const source = model(), before = structuredClone(source);
+  assert.equal(validate(source), source); assert.deepEqual(source, before);
+  const deployment = JSON.parse(readFileSync('examples/simples.json'));
+  validate(deployment); validate({ ...deployment, diagram: 'deployment' });
+  assert.throws(() => validate({ ...deployment, diagram: 'unknown' }), InputError);
+});
+
+const invalid = [
+  ['version', m => m.version = 2], ['lanes', m => m.lanes = null],
+  ['ID duplicado', m => m.nodes[1].id = m.nodes[0].id],
+  ['raia', m => m.nodes[1].lane = 'missing'], ['campo desconhecido', m => m.nodes[1].x = 12],
+  ['referência', m => m.flows[0].to = 'missing'], ['fluxo duplicado', m => m.flows.push(m.flows[0])],
+  ['initial', m => m.nodes[0].type = 'final'],
+  ['guarda', m => delete m.flows.find(f => f.guard).guard],
+  ['guarda distinta', m => m.flows.filter(f => f.guard).forEach(f => f.guard = 'igual')],
+  ['fork', m => m.flows.find(f => f.from === 'fork').guard = 'maybe'],
+  ['entradas/saídas', m => m.flows = m.flows.filter(f => f.from !== 'audit')],
+  ['sem nome', m => m.nodes[0].name = 'Nome não desenhado'],
+  ['sem caminho', m => { m.nodes.push({ id: 'lost1', type: 'action', name: 'A', lane: 'platform' }, { id: 'lost2', type: 'action', name: 'B', lane: 'platform' }); m.flows.push({ from: 'lost1', to: 'lost2' }, { from: 'lost2', to: 'lost1' }); }],
+  ['array', m => m.nodes = Array.from({ length: 81 }, () => m.nodes[0])]
+];
+for (const [message, mutate] of invalid) test(`activity rejects ${message}`, () => {
+  const source = model(); mutate(source);
+  assert.throws(() => validate(source), error => error instanceof InputError && error.message.includes(message));
+});
+
+test('activity allows retry cycles and no lanes; validates empty lanes and control degrees', () => {
+  const source = { version: 1, diagram: 'activity', title: 'Reprocessamento', nodes: [
+    { id: 's', type: 'initial' }, { id: 'm', type: 'merge' }, { id: 'a', type: 'action', name: 'Processar' },
+    { id: 'd', type: 'decision', name: 'Concluído?' }, { id: 'f', type: 'final' }
+  ], flows: [{ from: 's', to: 'm' }, { from: 'm', to: 'a' }, { from: 'a', to: 'd' }, { from: 'd', to: 'm', guard: 'tentar novamente' }, { from: 'd', to: 'f', guard: 'concluído' }] };
+  validate(source);
+  const main = model(); main.lanes.push({ id: 'empty', name: 'Vazia' });
+  assert.throws(() => validate(main), /raia vazia/u);
+});
+
+for (const direction of ['horizontal', 'vertical']) test(`activity geometry, real shapes and deterministic PNG: ${direction}`, async () => {
+  const source = { ...model(), direction };
+  const first = await render(source), second = await render(source);
+  assert.deepEqual(first.png, second.png);
+  assert.match(first.svg, /data-type="fork"/u); assert.match(first.svg, /data-type="join"/u);
+  assert.match(first.svg, /\[aprovado\]/u); assert.match(first.svg, /data-lane="review"/u);
+  for (const n of source.nodes) {
+    const box = first.boxes.get(n.id), lane = first.boxes.get(n.lane);
+    assert.ok(box.x >= lane.x && box.y >= lane.y && box.x + box.width <= lane.x + lane.width + 0.1 && box.y + box.height <= lane.y + lane.height + 0.1, n.id);
+    for (const line of box.lines) assert.ok(textWidth(line, 14, 700) <= box.width * (n.type === 'decision' ? 0.55 : 1) - 10);
+  }
+  for (const route of first.routes) for (let i = 1; i < route.points.length; i++) {
+    const a = route.points[i - 1], b = route.points[i];
+    assert.ok(Math.abs(a.x - b.x) < 0.1 || Math.abs(a.y - b.y) < 0.1);
+  }
+  // The decision's line endpoints lie on the diamond, not its rectangular box.
+  const diamond = first.boxes.get('decide');
+  for (const route of first.routes.filter(r => r.from === 'decide' || r.to === 'decide')) {
+    const point = route.from === 'decide' ? route.points[0] : route.points.at(-1);
+    const equation = Math.abs(point.x - diamond.x - diamond.width / 2) / (diamond.width / 2) + Math.abs(point.y - diamond.y - diamond.height / 2) / (diamond.height / 2);
+    assert.ok(Math.abs(equation - 1) < 0.01);
+  }
+});
+
+test('activity CLI offline, UTF-8 paths, check, unknown notation and atomic failure', async () => {
+  const dir = await mkdtemp(join(tmpdir(), 'nodiagranm-atividade-'));
+  const cli = resolve('bin/nodiagranm.js');
+  const run = (...args) => spawnSync(process.execPath, ['--import', pathToFileURL(resolve('scripts/offline-guard.js')).href, cli, ...args], { encoding: 'utf8', timeout: 30000 });
+  try {
+    const input = join(dir, 'aprovação de acesso.json'), output = join(dir, 'resultado.png');
+    await writeFile(input, JSON.stringify(model()));
+    assert.equal(run(input, '--check').status, 0);
+    const result = run(input, '-o', output); assert.equal(result.status, 0, result.stderr);
+    const before = await readFile(output);
+    assert.equal(before.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    for (const change of [m => delete m.flows.find(f => f.guard).guard, m => m.diagram = 'typo']) {
+      const invalid = model(); change(invalid); await writeFile(input, JSON.stringify(invalid));
+      const result = run(input, '-o', output);
+      assert.equal(result.status, 2); assert.doesNotMatch(result.stderr, /at main|file:\/\//u);
+      assert.deepEqual(await readFile(output), before);
+    }
+  } finally { await rm(dir, { recursive: true, force: true }); }
+});

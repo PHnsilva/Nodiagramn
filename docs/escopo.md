@@ -46,3 +46,7 @@ Execução usa CPU/disco locais e componentes gratuitos; não requer cartão, as
 UML de atividades vem em #2 e casos de uso em #3. Outras notações têm issues próprias. Documentos longos em PDF com Markdown editável estão em #28; não exigem gerador de PDF neste MVP. Editor visual, coordenadas manuais, renderização remota e validação semântica de fatos não fazem parte do escopo.
 
 A seleção de diagramas é orientada pelas perguntas e decisões de cada projeto, usando o mínimo suficiente; não há contagem obrigatória nem exigência de gerar todas as notações disponíveis. A validação estrutural não verifica correspondência entre `role`, ícone, stack declarada e infraestrutura real: essa conferência semântica permanece com o autor.
+
+## Incremento UML de atividades — issue #2
+
+O contrato opcional `diagram: "activity"` acrescenta ações, partições de responsabilidade, decisões com guardas, merge, fork/join e início/fim da atividade. Fonte, CLI, saída PNG e dependências são compartilhadas. Critérios, regras e limites em [atividades.md](atividades.md); medições e inspeção em [validacao-atividades.md](validacao-atividades.md). O escopo histórico do MVP acima permanece como registro da entrega #1.

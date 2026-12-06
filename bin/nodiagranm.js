@@ -2,9 +2,10 @@
 import { readFile, stat, writeFile, rename, unlink } from 'node:fs/promises';
 import { dirname, basename, resolve, extname, relative } from 'node:path';
 import { randomUUID } from 'node:crypto';
-import { InputError, validate } from '../src/model.js';
+import { InputError } from '../src/model.js';
+import { validate } from '../src/diagram.js';
 
-const help = `nodiagranm 0.2.0 — C4 de implantação offline
+const help = `nodiagranm 0.2.0 — C4 de implantação e UML de atividades offline
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
   -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
   --check       Somente validar a estrutura da entrada
@@ -41,7 +42,7 @@ async function main(args) {
   const outputPath = resolve(output ?? inputPath.replace(/\.[^./\\]+$/u, '') + '.png');
   if (extname(outputPath).toLowerCase() !== '.png') throw new InputError('A saída deve ter extensão .png.');
   if (outputPath.toLowerCase() === inputPath.toLowerCase()) throw new InputError('Entrada e saída devem ter caminhos diferentes.');
-  const { render } = await import('../src/render.js');
+  const { render } = await import('../src/diagram.js');
   const { png, warnings } = await render(model);
   const temp = resolve(dirname(outputPath), `.${basename(outputPath)}.${randomUUID()}.tmp`);
   try {

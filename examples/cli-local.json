@@ -3,17 +3,60 @@
   "title": "Nodiagranm · execução local",
   "environment": "Computador do autor",
   "nodes": [
-    { "id": "computer", "name": "Estação de trabalho", "technology": "Windows x64 (validado)" },
-    { "id": "runtime", "parent": "computer", "name": "Runtime JavaScript", "technology": "Node.js 24+" },
-    { "id": "files", "parent": "computer", "name": "Sistema de arquivos", "technology": "Disco local" }
+    {
+      "id": "computer",
+      "name": "Estação de trabalho",
+      "technology": "Windows x64 (validado)"
+    },
+    {
+      "id": "runtime",
+      "parent": "computer",
+      "name": "Runtime JavaScript",
+      "technology": "Node.js 24+"
+    },
+    {
+      "id": "files",
+      "parent": "computer",
+      "name": "Sistema de arquivos",
+      "technology": "Disco local"
+    }
   ],
   "instances": [
-    { "id": "cli", "parent": "runtime", "kind": "system", "name": "Nodiagranm", "responsibility": "Valida o modelo e gera a imagem.", "details": "ELK, resvg e fonte incluídos na instalação." },
-    { "id": "input", "parent": "files", "kind": "container", "name": "Modelos", "responsibility": "Descrevem a implantação.", "technology": "Arquivos JSON" },
-    { "id": "output", "parent": "files", "kind": "container", "name": "Diagramas", "responsibility": "Documentam o sistema ilustrado.", "technology": "Arquivos PNG" }
+    {
+      "id": "cli",
+      "parent": "runtime",
+      "kind": "system",
+      "name": "Nodiagranm",
+      "responsibility": "Valida o modelo e gera a imagem.",
+      "details": "ELK, resvg e fonte incluídos na instalação."
+    },
+    {
+      "id": "input",
+      "parent": "files",
+      "kind": "container",
+      "name": "Modelos",
+      "responsibility": "Descrevem implantação ou atividades.",
+      "technology": "Arquivos JSON"
+    },
+    {
+      "id": "output",
+      "parent": "files",
+      "kind": "container",
+      "name": "Diagramas",
+      "responsibility": "Documentam o sistema ilustrado.",
+      "technology": "Arquivos PNG"
+    }
   ],
   "relationships": [
-    { "from": "cli", "to": "input", "label": "Lê o conteúdo" },
-    { "from": "cli", "to": "output", "label": "Grava a imagem" }
+    {
+      "from": "cli",
+      "to": "input",
+      "label": "Lê o conteúdo"
+    },
+    {
+      "from": "cli",
+      "to": "output",
+      "label": "Grava a imagem"
+    }
   ]
 }

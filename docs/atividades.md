@@ -1,0 +1,39 @@
+# UML de atividades
+
+Implementa a [issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2), como subconjunto de [UML 2.5.1 da OMG](https://www.omg.org/spec/UML/2.5.1): ações e fluxo de controle, partições, decisões/merge, fork/join, início e fim da atividade. Não implementa object flows, pins, sinais, regiões de exceção, subatividades ou execução de tokens.
+
+```json
+{
+  "version": 1,
+  "diagram": "activity",
+  "title": "Registrar solicitação",
+  "nodes": [
+    { "id": "start", "type": "initial" },
+    { "id": "register", "type": "action", "name": "Registrar pedido" },
+    { "id": "end", "type": "final" }
+  ],
+  "flows": [
+    { "from": "start", "to": "register" },
+    { "from": "register", "to": "end" }
+  ]
+}
+```
+
+| Campo | Regra |
+| --- | --- |
+| `version`, `diagram`, `title` | `1`, `activity`, título até 100 caracteres. |
+| `summary`, `direction` | Resumo opcional até 300; horizontal padrão ou vertical. |
+| `lanes` | Opcional, até 12 objetos `{id, name}`. Cada raia deve conter pelo menos um nó. Se fornecidas, todos os nós devem indicar `lane`. |
+| `nodes` | De 3 a 80 objetos `{id, type, name?, lane?}`; ID único também entre raias. |
+| `type` | `initial`, `final`, `action`, `decision`, `merge`, `fork`, `join`. |
+| `name` | Obrigatório para ação e decisão, até 100; demais controles não recebem nome. Use `label` no fluxo para explicações. |
+| `flows` | De 2 a 160 objetos `{from, to, guard?, label?}`; referências somente a nós. Textos opcionais até 100. |
+| `guard` | Texto sem colchetes, exibido como `[texto]`. Cada saída de decisão exige guarda distinta. Não interpreta expressões. |
+
+Um único início e ao menos um fim. Inicial tem zero entradas/uma saída; final tem uma ou mais entradas/zero saídas; ação tem uma ou mais entradas/uma saída; decisão tem uma entrada/duas ou mais saídas; merge e join têm duas ou mais entradas/uma saída; fork tem uma entrada/duas ou mais saídas, sem guardas. Use merge para alternativas e join para sincronizar caminhos paralelos.
+
+Todos os nós precisam ser alcançáveis do início e ter caminho até um fim. Ciclos de retrabalho são permitidos; autorreferências e fluxos duplicados são rejeitados. Essa análise é estrutural: não prova exclusividade/completude de guardas, terminação de ciclos, ausência de deadlock nem correspondência entre fork e join. Um final encerra a atividade inteira, não apenas um ramo.
+
+As raias são partições retangulares de responsabilidade, com cabeçalho e agrupamento automático; podem ter dimensões diferentes. Não há alinhamento manual ou grade de raias de largura uniforme. Exceções de negócio são caminhos explícitos com guardas, como a recusa do [exemplo de aprovação](../examples/atividades.json); não são exception handlers UML.
+
+IDs usam letra inicial e até 64 caracteres alfanuméricos, `_` ou `-`. Campos desconhecidos, nomes vazios, controles e referências ausentes geram código 2. Limites de arquivo e imagem, códigos de saída e preservação do PNG são os mesmos do README. Fonte local seminegrita/negrita; cores suaves e símbolos UML sem logos de infraestrutura. Nenhuma dependência ou custo de serviço foi acrescentado.
