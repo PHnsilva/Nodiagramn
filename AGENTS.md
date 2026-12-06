@@ -14,3 +14,4 @@
 - Registre decisões e instruções de retomada no repositório. Este AGENTS.md é local ao projeto; não altere o arquivo global do perfil.
 
 - UML tem apresentação por modelo: `presentation.theme` (expressive/classic), `icons` e, em casos de uso, `actorStyle` (outline/avatar/stick). Atividades usa vertical por padrão, com horizontal explícito; casos de uso usa coluna vertical. Preserve independência entre conteúdo, tema e estilo do ator, além do C4 aprovado. Não use os ícones para inferir fatos.
+- Finalidades e recomendações são globais às notações: reutilize `src/purpose.js` e o despacho de `src/diagram.js` em futuras implementações. Leia `docs/finalidades.md`. Prefira `--no-config` nos benchmarks e validações reproduzíveis; nunca grave preferências pessoais nos exemplos. Alternativas de agrupamento exigem membros explícitos, sem inferência arquitetural.

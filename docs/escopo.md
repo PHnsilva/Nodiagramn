@@ -56,3 +56,5 @@ O contrato opcional `diagram: "activity"` acrescenta ações, partições de res
 `diagram: "usecase"` acrescenta atores fora de um limite do sistema, elipses de casos, associações sem direção, include e extend. Contrato em [casos-de-uso.md](casos-de-uso.md), critérios e resultados em [validacao-casos-de-uso.md](validacao-casos-de-uso.md). Sem generalização, narrativa detalhada de UC ou simulação. A implantação e o fluxo de atividades continuam disponíveis e são selecionados conforme a necessidade.
 
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](agrupamentos.md).
+
+A issue #37 acrescenta [finalidade e agrupamento globais](finalidades.md): quatro finalidades, catálogo completo com recomendações, menu/JSON, sobrescrita por modelo/execução e alternativas com membros explícitos. A escolha fora da recomendação é permitida. O recurso atende as três notações atuais; as futuras devem reutilizar o mesmo contrato. Não inclui editor gráfico nem o fluxo incremental da issue #36.

@@ -16,7 +16,7 @@ for (const name of cases.length ? cases : ['simples', 'implantacao', 'denso']) {
     const metrics = resolve('work/benchmark/metrics.json'), output = resolve(`work/benchmark/${name}.png`);
     mkdirSync(dirname(output), { recursive: true });
     const start = performance.now();
-    const run = spawnSync(process.execPath, ['--import', pathToFileURL(resolve('scripts/offline-guard.js')).href, '--import', pathToFileURL(resolve('scripts/metrics.js')).href, 'bin/nodiagranm.js', `examples/${name}.json`, '-o', output], { encoding: 'utf8', timeout: 30000, env: { ...process.env, NODIAGRANM_METRICS: metrics } });
+    const run = spawnSync(process.execPath, ['--import', pathToFileURL(resolve('scripts/offline-guard.js')).href, '--import', pathToFileURL(resolve('scripts/metrics.js')).href, 'bin/nodiagranm.js', `examples/${name}.json`, '--no-config', '-o', output], { encoding: 'utf8', timeout: 30000, env: { ...process.env, NODIAGRANM_METRICS: metrics } });
     const elapsedMs = performance.now() - start;
     if (run.status !== 0) throw new Error(run.stderr || 'Falha no benchmark.');
     const png = readFileSync(output);
