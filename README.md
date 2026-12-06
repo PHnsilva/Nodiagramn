@@ -160,3 +160,5 @@ Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md).
 ### Temas UML
 
 Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visual, ou `presentation: { "theme": "classic" }` para o padrão sóbrio. Ícones e tema são configuráveis; veja [o contrato](docs/atividades.md#apresentação-configurável). As atividades passam a ser verticais por padrão. O C4 preserva seu visual e orientação horizontal anteriores.
+
+A tipografia UML usa Source Sans 3 Black, peso 900, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.

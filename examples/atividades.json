@@ -28,7 +28,7 @@
       "type": "action",
       "name": "Solicitar acesso",
       "lane": "person",
-      "icon": "request"
+      "icon": "access"
     },
     {
       "id": "analyse",

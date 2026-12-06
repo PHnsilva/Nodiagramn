@@ -1,20 +1,22 @@
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { Resvg } from '@resvg/resvg-js';
 import { fileURLToPath } from 'node:url';
-import { wrap, textWidth, arrowHead } from './render.js';
+import { wrap, arrowHead } from './render.js';
 import { InputError } from './model.js';
 import { validateActivity } from './activity.js';
+import { blackFont, umlWidth, umlWrap } from './uml-type.js';
 import { presentation, palette, laneColors, glyph } from './uml-style.js';
 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 const fonts = ['SourceSans3-Semibold.ttf', 'SourceSans3-Bold.ttf'].map(name => fileURLToPath(new URL('../assets/' + name, import.meta.url)));
+fonts.push(blackFont);
 export function text(lines, x, y, size = 14, bold = false, center = false) {
-  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-family="${bold ? 'Source Sans 3' : 'Source Sans 3 Semibold'}" font-weight="${bold ? 700 : 600}" font-size="${size}" fill="#20364b"${center ? ' text-anchor="middle"' : ''}>${escape(line)}</text>`).join('');
+  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-family="${bold ? 'Source Sans 3 Black' : 'Source Sans 3 Semibold'}" font-weight="${bold ? 900 : 600}" font-size="${size}" fill="#20364b"${center ? ' text-anchor="middle"' : ''}>${escape(line)}</text>`).join('');
 }
 export function label(value) {
   if (!value) return [];
-  const lines = wrap(value, 150, 12);
-  return [{ text: lines.join('\n'), width: Math.max(...lines.map(line => textWidth(line, 12))) + 12, height: lines.length * 17 + 10 }];
+  const lines = umlWrap(value, 180, 14);
+  return [{ text: lines.join('\n'), width: Math.max(...lines.map(line => umlWidth(line, 14))) + 12, height: lines.length * 19 + 12 }];
 }
 export async function layoutGraph(children, edges, direction) {
   const graph = await new ELK().layout({ id: '$root', children, edges, layoutOptions: {
@@ -71,7 +73,7 @@ export function paths(graph, boxes, data, relations) {
       }
       for (const entry of edge.labels ?? []) {
         const x = origin.x + entry.x, y = origin.y + entry.y;
-        labels.push(`<rect x="${x}" y="${y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), x + 6, y + 17, 12)}`);
+        labels.push(`<rect x="${x}" y="${y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), x + 6, y + 19, 14, true)}`);
       }
     }
     for (const child of node.children ?? []) visit(child);
@@ -81,11 +83,11 @@ export function paths(graph, boxes, data, relations) {
 }
 export function image(model, graph, body, caption, footer) {
   const width = Math.ceil(Math.max(500, graph.width + 32));
-  const title = wrap(model.title, width - 32, 20, 700), summary = wrap(model.summary, width - 32, 13);
-  const top = 60 + title.length * 25 + summary.length * 18;
+  const title = umlWrap(model.title, width - 32, 24), summary = wrap(model.summary, width - 32, 14);
+  const top = 70 + title.length * 29 + summary.length * 19;
   const foot = wrap(footer, width - 32, 11), height = Math.ceil(top + graph.height + 30 + foot.length * 16);
   if (width * height > 12000000 || height > 12000 || width > 8000) throw new InputError('Diagrama excede a área máxima; divida o escopo.');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="white"/><rect width="100%" height="4" fill="#103c50"/>${text([caption], 16, 26, 12)}${text(title, 16, 56, 20, true)}${text(summary, 16, 56 + title.length * 25, 13)}<g transform="translate(16,${top})">${body}</g>${text(foot, 16, top + graph.height + 25, 11)}</svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="white"/><rect width="100%" height="4" fill="#103c50"/>${text([caption], 16, 28, 14, true)}${text(title, 16, 60, 24, true)}${text(summary, 16, 60 + title.length * 29, 14)}<g transform="translate(16,${top})">${body}</g>${text(foot, 16, top + graph.height + 25, 11)}</svg>`;
   const png = new Resvg(svg, { font: { fontFiles: fonts, loadSystemFonts: false, defaultFontFamily: 'Source Sans 3 Semibold' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
   return { png, svg, graph, width, height, warnings: width > 1350 ? ['Diagrama amplo: abra o PNG em resolução original para conferir os detalhes.'] : [] };
 }
@@ -94,21 +96,21 @@ export async function renderActivity(model) {
   const style = presentation(model), direction = model.direction ?? 'vertical';
   const data = new Map(model.nodes.map(n => [n.id, n]));
   const make = node => {
-    const lines = wrap(node.name, node.type === 'decision' ? 100 : style.icons ? 156 : 180, 14, 700);
+    const lines = umlWrap(node.name, node.type === 'decision' ? 120 : style.icons ? 184 : 212);
     let width = 28, height = 28;
-    if (node.type === 'action') { width = 212; height = Math.max(58, lines.length * 19 + 26); }
-    if (node.type === 'decision') { width = 200; height = Math.max(112, lines.length * 38 + 24); }
+    if (node.type === 'action') { width = 244; height = Math.max(70, lines.length * 23 + 30); }
+    if (node.type === 'decision') { width = 224; height = Math.max(128, lines.length * 46 + 32); }
     if (node.type === 'merge') width = height = 32;
     if (['fork', 'join'].includes(node.type)) { width = direction === 'vertical' ? 90 : 8; height = direction === 'vertical' ? 8 : 90; }
     return { id: node.id, width, height, lines };
   };
   let children = model.nodes.map(make);
   if (model.lanes?.length) children = model.lanes.map(lane => {
-    const top = 38 + wrap(lane.name, 210, 15, 700).length * 20;
+    const top = 38 + umlWrap(lane.name, 244, 17).length * 22;
     return { id: lane.id, children: model.nodes.filter(n => n.lane === lane.id).map(make), layoutOptions: {
       'elk.padding': `[top=${top},left=24,bottom=24,right=24]`,
       // ELK applies this minimum in its internal RIGHT-oriented coordinates.
-      'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},244)` : `(244,${top + 52})`
+      'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})`
     } };
   });
   const edges = model.flows.map((f, i) => ({ id: `$e${i}`, sources: [f.from], targets: [f.to], labels: label([f.guard ? `[${f.guard}]` : '', f.label].filter(Boolean).join('\n')) }));
@@ -116,9 +118,9 @@ export async function renderActivity(model) {
   const background = [], shapes = [], headers = [];
   for (const [index, lane] of (model.lanes ?? []).entries()) {
     const [fill, headerFill, border] = style.theme === 'classic' ? ['#ffffff', '#f0f2f4', '#96a3af'] : laneColors[index % laneColors.length];
-    const b = boxes.get(lane.id), lines = wrap(lane.name, 210, 15, 700), headerHeight = 18 + lines.length * 20;
+    const b = boxes.get(lane.id), lines = umlWrap(lane.name, 244, 17), headerHeight = 22 + lines.length * 22;
     background.push(`<g data-lane="${lane.id}"><rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="${fill}" stroke="${border}"/><path d="M${b.x},${b.y + headerHeight} H${b.x + b.width}" stroke="${border}"/></g>`);
-    headers.push(`<rect x="${b.x + 1}" y="${b.y + 1}" width="${b.width - 2}" height="${headerHeight - 1}" fill="${headerFill}"/>${text(lines, b.x + 14, b.y + 24, 15, true)}`);
+    headers.push(`<rect x="${b.x + 1}" y="${b.y + 1}" width="${b.width - 2}" height="${headerHeight - 1}" fill="${headerFill}"/>${text(lines, b.x + 14, b.y + 26, 17, true)}`);
   }
   for (const n of model.nodes) {
     const b = boxes.get(n.id), cx = b.x + b.width / 2, cy = b.y + b.height / 2;
@@ -132,7 +134,7 @@ export async function renderActivity(model) {
     else shape = `<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="14" ${shapeStyle}/>`;
     const lines = b.lines ?? [];
     const marked = n.type === 'action' && style.icons;
-    shapes.push(`<g data-node="${n.id}" data-type="${n.type}">${shape}${marked ? glyph(n.icon ?? 'action', b.x + 14, cy - 11, stroke) : ''}${text(lines, cx + (marked ? 14 : 0), cy - (lines.length - 1) * 19 / 2 + 5, 14, true, true)}</g>`);
+    shapes.push(`<g data-node="${n.id}" data-type="${n.type}">${shape}${marked ? glyph(n.icon ?? 'action', b.x + 14, cy - 11, stroke) : ''}${text(lines, cx + (marked ? 14 : 0), cy - (lines.length - 1) * 23 / 2 + 6, 18, true, true)}</g>`);
   }
   const routes = paths(graph, boxes, data, model.flows);
   return { ...image(model, graph, background.join('') + routes.strokes + shapes.join('') + headers.join('') + routes.labels, 'UML · DIAGRAMA DE ATIVIDADES', 'Nodiagranm · círculo cheio: início · alvo: fim da atividade · losango: decisão/merge · barra: fork/join · [texto]: guarda'), boxes, routes: routes.routes };
