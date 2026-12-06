@@ -39,6 +39,9 @@ export function positions(graph) {
 // Project a rectangular ELK endpoint onto the actual ellipse/diamond boundary,
 // preserving the axis of the adjacent segment.
 export function boundary(point, neighbor, box, type) {
+  // ELK places EAST ports on the actor's layout box. Extend the first segment
+  // to the stick figure's hand, keeping it away from the name below the feet.
+  if (type === 'actor') return { x: box.x + box.width / 2 + 22, y: box.y + 38 };
   if (!['decision', 'merge', 'usecase'].includes(type)) return point;
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2, rx = box.width / 2, ry = box.height / 2;
   if (Math.abs(point.x - neighbor.x) < 1) {

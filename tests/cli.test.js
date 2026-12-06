@@ -58,7 +58,7 @@ test('spaces, accents, repeated output, default name and atomic failure', async 
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 test('runtime source does not request network or execute external processes', () => {
-  for (const path of ['bin/nodiagranm.js', 'src/model.js', 'src/render.js', 'src/catalog.js', 'src/diagram.js', 'src/activity.js', 'src/uml-model.js', 'src/uml-render.js']) {
+  for (const path of ['bin/nodiagranm.js', 'src/model.js', 'src/render.js', 'src/catalog.js', 'src/diagram.js', 'src/activity.js', 'src/uml-model.js', 'src/uml-render.js', 'src/usecase.js', 'src/usecase-render.js']) {
     assert.doesNotMatch(readFileSync(path, 'utf8'), /\bfetch\s*\(|node:(?:https?|net|child_process)|https?:\/\/(?!www\.w3\.org)/u);
   }
 });

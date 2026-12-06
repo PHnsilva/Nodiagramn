@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
@@ -133,9 +133,9 @@ O primeiro comando testa também a CLI real. O benchmark executa cinco processos
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **UML de casos de uso** ([issue #3](https://github.com/PHnsilva/Nodiagranm/issues/3)), **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
-Planejado: [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+Planejado: demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
@@ -156,3 +156,17 @@ node --test tests/*.test.js
 <img src="examples/atividades.png" width="1000" alt="Aprovação com recusa e provisionamento/auditoria em paralelo, separados por raias" />
 
 Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md). Não é um simulador de processos. A revisão de regras de negócio continua com o autor.
+
+## UML de casos de uso
+
+Use `diagram: "usecase"` com atores, nome do sistema, casos e relações `association`, `include` ou `extend`. Associações não têm seta; include aponta para o caso incluído e extend para o caso base. Esta notação descreve objetivos e participantes, sem ordem de execução.
+
+```powershell
+node .\bin\nodiagranm.js .\examples\casos-de-uso.json --check
+node .\bin\nodiagranm.js .\examples\casos-de-uso.json -o .\examples\casos-de-uso.png
+node --test tests/*.test.js
+```
+
+<img src="examples/casos-de-uso.png" width="1000" alt="Solicitante e revisor fora do sistema; casos solicitar, aprovar e recusar com include e extend" />
+
+Entrada mínima, regras e limites em [docs/casos-de-uso.md](docs/casos-de-uso.md); resultados em [docs/validacao-casos-de-uso.md](docs/validacao-casos-de-uso.md). Escolha a notação pela pergunta: implantação para execução e tecnologias; casos de uso para objetivos e participantes; atividades para fluxos e decisões. Não é necessário gerar todos os tipos para cada sistema.

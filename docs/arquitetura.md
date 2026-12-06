@@ -32,7 +32,7 @@ Limites de tamanho, profundidade, quantidade de elementos e área de imagem redu
 
 ## Evolução
 
-O contrato v1 aceita `diagram` explícito: `deployment` ou `activity`; sem esse campo preserva C4. `src/diagram.js` despacha validação e renderização; `activity.js` e `uml-model.js` verificam o subconjunto de atividades. `uml-render.js` usa ELK/resvg e as mesmas métricas tipográficas do C4, sem novas dependências. Partições de responsabilidade são grupos retangulares, dimensionados automaticamente. Decisões/merge têm pontas ajustadas à fronteira do losango, mantendo rotas ortogonais. Parser, escrita atômica e códigos de saída são compartilhados. Não há editor ou simulação de execução.
+O contrato v1 aceita `diagram` explícito: `deployment`, `activity` ou `usecase`; sem esse campo preserva C4. `src/diagram.js` despacha validação e renderização; `activity.js` e `uml-model.js` verificam o subconjunto de atividades. `uml-render.js` usa ELK/resvg e as mesmas métricas tipográficas do C4, sem novas dependências. Partições de responsabilidade são grupos retangulares, dimensionados automaticamente. Decisões/merge têm pontas ajustadas à fronteira do losango, mantendo rotas ortogonais. Parser, escrita atômica e códigos de saída são compartilhados. Não há editor ou simulação de execução.
 
 ## Contexto e seleção da representação
 
@@ -40,4 +40,8 @@ O texto usa Source Sans 3 Semibold (600) e Bold (700), com métricas e contornos
 
 `people` acrescenta contexto fora do ambiente, sem declarar pessoas como instâncias de implantação. `summary` sintetiza a arquitetura declarada pelo autor. `role` é semântico e independente de `kind`; `icons` exige escolha explícita, nunca inferida de nomes ou descrições. O modelo pode combinar símbolos genéricos e tecnologias; logos não validam uma implantação real. O runtime continua offline; opentype.js mede somente a fonte empacotada.
 
-A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e o subconjunto UML de atividades documentado. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. A issue #2 acrescenta atividades; casos de uso seguem em #3.
+A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e os subconjuntos UML de atividades e casos de uso documentados. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. As issues #2 e #3 acrescentam os subconjuntos de atividades e casos de uso.
+
+## Casos de uso
+
+`usecase.js` valida atores, casos e relações; `usecase-render.js` reaproveita o layout/rasterização UML. Atores ficam fora de um único limite do sistema. Associações são normalizadas somente para layout, sempre sem seta; include e extend conservam direção semântica e usam linha tracejada com ponta aberta. A extremidade é projetada na elipse, não no retângulo que a contém. Portas fixas na altura do braço mantêm as associações afastadas do nome do ator; o trecho inicial é estendido até a mão real, pois ELK posiciona portas na caixa de layout. A fonte e o estilo aprovado do C4 permanecem intactos. Nenhuma nova dependência.

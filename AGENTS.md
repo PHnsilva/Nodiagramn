@@ -1,6 +1,6 @@
 # Nodiagranm — instruções do projeto
 
-- Consulte README.md, docs/escopo.md, docs/arquitetura.md, docs/validacao.md e a issue completa antes de implementar. A issue #1 cobre o MVP C4 de implantação; #30 amplia sua apresentação na versão de desenvolvimento 0.2.0.
+- Consulte README.md, docs/escopo.md, docs/arquitetura.md, os contratos/relatórios de cada notação em docs/ e a issue completa antes de implementar. A issue #1 cobre o MVP C4 de implantação; #30 amplia sua apresentação na versão de desenvolvimento 0.2.0.
 - Trabalhe em uma branch e um PR por issue. Preserve alterações existentes. Nunca envie para main, faça merge ou publique versões sem autorização explícita de Pedro.
 - A CLI é independente e funciona offline após a instalação. Não introduza servidor, infraestrutura, telemetria, API remota ou dependência dos sistemas ilustrados. Não gere cobranças.
 - A entrada descreve fatos, grupos e relações. Mantenha o layout automático; não adicione coordenadas por projeto nem ajustes manuais para exemplos específicos.
