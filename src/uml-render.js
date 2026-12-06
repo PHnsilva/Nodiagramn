@@ -5,6 +5,7 @@ import { InputError } from './model.js';
 import { validateActivity } from './activity.js';
 import { umlFont, regularFont, umlWidth, umlWrap } from './uml-type.js';
 import { presentation, palette, laneColors, glyph } from './uml-style.js';
+import { groupLabel } from './groups.js';
 import { systemCaption, systemMark } from './uml-system-mark.js';
 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
@@ -107,23 +108,27 @@ export async function renderActivity(model) {
     if (['fork', 'join'].includes(node.type)) { width = direction === 'vertical' ? 90 : 8; height = direction === 'vertical' ? 8 : 90; }
     return { id: node.id, width, height, lines, caption };
   };
-  let children = model.nodes.map(make);
-  if (model.lanes?.length) children = model.lanes.map(lane => {
-    const top = 38 + umlWrap(lane.name, 244, 17).length * 22;
-    return { id: lane.id, children: model.nodes.filter(n => n.lane === lane.id).map(make), layoutOptions: {
-      'elk.padding': `[top=${top},left=24,bottom=24,right=24]`,
-      // ELK applies this minimum in its internal RIGHT-oriented coordinates.
-      'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})`
-    } };
-  });
+  const partitions = [];
+  const partition = (id, name, items, logical, note = '') => {
+    const lines = umlWrap(name, 244, 17), info = umlWrap(note, 244, 12, false);
+    const top = 38 + lines.length * 22 + info.length * 17;
+    partitions.push({ id, lines, info, logical, headerHeight: 22 + lines.length * 22 + info.length * 17 });
+    return { id, children: items, layoutOptions: { 'elk.padding': `[top=${top},left=24,bottom=24,right=24]`, 'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})` } };
+  };
+  const laneNodes = (nodes, suffix = '') => model.lanes?.length ? model.lanes.filter(lane => nodes.some(n => n.lane === lane.id)).map(lane => partition(suffix ? '$lane-' + suffix + '-' + lane.id : lane.id, lane.name, nodes.filter(n => n.lane === lane.id).map(make), false)) : nodes.map(make);
+  let children;
+  if (model.groups?.length) {
+    children = model.groups.map(g => partition(g.id, g.name, laneNodes(model.nodes.filter(n => n.group === g.id), g.id), true, [groupLabel(g), g.status, g.description].filter(Boolean).join(' · ')));
+    children.push(...laneNodes(model.nodes.filter(n => !n.group), 'ungrouped'));
+  } else children = laneNodes(model.nodes);
   const edges = model.flows.map((f, i) => ({ id: `$e${i}`, sources: [f.from], targets: [f.to], labels: label([f.guard ? `[${f.guard}]` : '', f.label].filter(Boolean).join('\n')) }));
   const graph = await layoutGraph(children, edges, direction), boxes = positions(graph);
   const background = [], shapes = [], headers = [];
-  for (const [index, lane] of (model.lanes ?? []).entries()) {
-    const [fill, headerFill, border] = style.theme === 'classic' ? ['#ffffff', '#f0f2f4', '#96a3af'] : laneColors[index % laneColors.length];
-    const b = boxes.get(lane.id), lines = umlWrap(lane.name, 244, 17), headerHeight = 22 + lines.length * 22;
-    background.push(`<g data-lane="${lane.id}"><rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="${fill}" stroke="${border}"/><path d="M${b.x},${b.y + headerHeight} H${b.x + b.width}" stroke="${border}"/></g>`);
-    headers.push(`<rect x="${b.x + 1}" y="${b.y + 1}" width="${b.width - 2}" height="${headerHeight - 1}" fill="${headerFill}"/>${text(lines, b.x + 14, b.y + 26, 17, true)}`);
+  for (const [index, part] of [...partitions].sort((a,b) => Number(b.logical)-Number(a.logical)).entries()) {
+    const [fill, headerFill, border] = style.theme === 'classic' ? ['#fff', '#f0f2f4', '#96a3af'] : part.logical ? ['#fafbfd', '#e8edf4', '#637b95'] : laneColors[index % laneColors.length];
+    const b = boxes.get(part.id), headerHeight = part.headerHeight;
+    background.push(`<g ${part.logical ? 'data-logical-group' : 'data-lane'}="${part.id}"><rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="${fill}" stroke="${border}" stroke-width="${part.logical ? 1.8 : 1}"/></g>`);
+    headers.push(`<rect x="${b.x + 1}" y="${b.y + 1}" width="${b.width - 2}" height="${headerHeight - 1}" fill="${headerFill}"/>${text(part.lines, b.x + 14, b.y + 26, 17, true)}${text(part.info, b.x + 14, b.y + 26 + part.lines.length * 22, 12)}`);
   }
   for (const n of model.nodes) {
     const b = boxes.get(n.id), cx = b.x + b.width / 2, cy = b.y + b.height / 2;

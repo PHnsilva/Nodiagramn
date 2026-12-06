@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "title": "Aurora · serviços e processos de negócio",
+  "environment": "Ambiente sintético",
+  "groups": [
+    {
+      "id": "lending",
+      "name": "Empréstimo",
+      "kind": "business-process"
+    },
+    {
+      "id": "messages",
+      "name": "Comunicação",
+      "kind": "business-process"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "appHost",
+      "name": "Servidor de aplicações"
+    },
+    {
+      "id": "dataHost",
+      "name": "Servidor de dados"
+    }
+  ],
+  "instances": [
+    {
+      "id": "web",
+      "parent": "appHost",
+      "kind": "container",
+      "role": "web",
+      "name": "Portal",
+      "responsibility": "Recebe pedidos de empréstimo.",
+      "group": "lending"
+    },
+    {
+      "id": "api",
+      "parent": "appHost",
+      "kind": "container",
+      "name": "API",
+      "responsibility": "Valida regras de empréstimo.",
+      "group": "lending"
+    },
+    {
+      "id": "sender",
+      "parent": "appHost",
+      "kind": "container",
+      "name": "Notificador",
+      "responsibility": "Entrega confirmações.",
+      "group": "messages"
+    },
+    {
+      "id": "db",
+      "parent": "dataHost",
+      "kind": "container",
+      "role": "database",
+      "name": "Catálogo",
+      "responsibility": "Persiste exemplares e empréstimos.",
+      "group": "lending"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "web",
+      "to": "api",
+      "label": "Solicita empréstimo",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "api",
+      "to": "db",
+      "label": "Consulta e persiste",
+      "technology": "SQL"
+    },
+    {
+      "from": "api",
+      "to": "sender",
+      "label": "Solicita confirmação"
+    }
+  ]
+}

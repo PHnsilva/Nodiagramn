@@ -56,3 +56,5 @@ A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidad
 ## Sistemas responsáveis e tecnologias explícitas
 
 `systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` escolhe `entra`, `azure`, `vue`, `postgresql`, `rabbitmq`, `ionic` ou `capacitor`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
+
+Agrupamentos por módulo, processo ou camada: [contrato e recomendações](agrupamentos.md).

@@ -1,6 +1,7 @@
 import { umlWrap } from './uml-type.js';
 import { label } from './uml-render.js';
 import { systemCaption } from './uml-system-mark.js';
+import { groupLabel } from './groups.js';
 
 function tracks(links, interval) {
   const used = [];
@@ -35,12 +36,23 @@ export function useCaseLayout(model, style) {
   const systemTitle = umlWrap(model.system, style.icons ? 264 : 300, 18), header = 26 + systemTitle.length * 23;
   let y = header + 30;
   const systems = new Map((model.systems ?? []).map(s => [s.id, s]));
-  const cases = orderCases(model).map(c => {
-    const lines = umlWrap(c.name, style.icons && c.icon ? 184 : 216, 20), caption = systemCaption(systems.get(c.system), 188, style.icons);
-    const height = Math.max(116, lines.length * 40 + 44) + (caption?.height ?? 0);
-    const node = { ...c, type: 'usecase', width: 280, height, x: 30, y, lines, caption };
-    y += height + 48; return node;
-  });
+  const ordered = orderCases(model), cases = [], regions = [];
+  const clusters = [...(model.groups ?? []).map(group => ({ group, items: ordered.filter(c => c.group === group.id) })), { items: ordered.filter(c => !c.group) }];
+  for (const { group, items } of clusters) {
+    if (!items.length) continue;
+    const start = y;
+    const heading = group ? umlWrap(group.name, 244, 17) : [];
+    const note = group ? umlWrap([groupLabel(group), group.status, group.description].filter(Boolean).join(' · '), 264, 12, false) : [];
+    const top = group ? 24 + heading.length * 22 + note.length * 17 : 0;
+    y += top;
+    for (const c of items) {
+      const lines = umlWrap(c.name, style.icons && c.icon ? 184 : 216, 20), caption = systemCaption(systems.get(c.system), 188, style.icons);
+      const height = Math.max(116, lines.length * 40 + 44) + (caption?.height ?? 0);
+      cases.push({ ...c, type: 'usecase', width: 280, height, x: 30, y, lines, caption });
+      y += height + 48;
+    }
+    if (group) { regions.push({ id: group.id, group, heading, note, x: 12, y: start, width: 316, height: y - 48 + 24 - start, headerHeight: top }); y += 12; }
+  }
   const byId = new Map(cases.map(c => [c.id, c]));
   const cy = id => 24 + byId.get(id).y + byId.get(id).height / 2;
   let actorBottom = 0;
@@ -61,7 +73,7 @@ export function useCaseLayout(model, style) {
   const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
   const railWidth = Math.max(90, ...[...labels.values()].map(l => l.width)) + 30;
   const systemX = 220 + 48 + associationTracks * 18, caseRight = systemX + 310;
-  const systemWidth = 340 + dependencyTracks * railWidth;
+  const systemWidth = (regions.length ? 352 : 340) + dependencyTracks * railWidth;
   const edges = relations.map((r, i) => {
     let points, edgeLabels = [];
     if (r.type === 'association') {
@@ -79,7 +91,7 @@ export function useCaseLayout(model, style) {
     return { id: `$e${i}`, sources: [r.from], targets: [r.to], container: '$root', labels: edgeLabels,
       sections: [{ startPoint: points[0], bendPoints: points.slice(1, -1), endPoint: points.at(-1) }] };
   });
-  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: cases };
+  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: [...regions, ...cases] };
   const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom) + 24, children: [...actors, system], edges };
-  return { graph, relations, systemTitle, header, actors, cases };
+  return { graph, relations, systemTitle, header, actors, cases, regions };
 }

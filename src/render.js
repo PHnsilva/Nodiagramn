@@ -1,3 +1,4 @@
+import { groupLabel } from './groups.js';
 import { readFileSync } from 'node:fs';
 import { technologyIcons, roles } from './catalog.js';
 import ELK from 'elkjs/lib/elk.bundled.js';
@@ -103,6 +104,7 @@ function textLines(lines, x, y, size, color, extra = '', lineHeight = size + 5, 
 }
 
 function icon(type, x, y) {
+  if (type === 'logical-group') return `<rect x="${x}" y="${y}" width="18" height="16" fill="none" stroke="#637b95" stroke-dasharray="3 2"/>`;
   const base = `fill="none" stroke="#526578" stroke-width="1.5"`;
   const symbols = {
     user: '<circle cx="9" cy="4" r="3"/><path d="M2 18v-5c0-6 14-6 14 0v5M5 18v-5M13 18v-5"/>',
@@ -153,7 +155,7 @@ export async function layout(model) {
   const envId = '$environment';
   const make = (item, type, typeLabel) => {
     const data = { ...item, type, typeLabel };
-    data.content = blocks(data, type === 'node');
+    data.content = blocks(data, type === 'node' || type === 'logical-group');
     metadata.set(item.id, data);
     return { id: item.id, width: data.content.width, height: data.content.height };
   };
@@ -166,7 +168,20 @@ export async function layout(model) {
     groups.set(item.id, group);
   }
   for (const item of model.nodes) groups.get(item.parent ?? envId).children.push(groups.get(item.id));
-  for (const item of model.instances) groups.get(item.parent).children.push(make(item, 'instance', item.kind === 'system' ? 'Instância de sistema' : 'Instância de contêiner'));
+  const logical = new Map();
+  for (const item of model.instances) {
+    let parent = groups.get(item.parent);
+    if (item.group) {
+      const key = '$logical-' + item.parent + '-' + item.group;
+      if (!logical.has(key)) {
+        const def = model.groups.find(g => g.id === item.group);
+        const box = make({ ...def, id: key, logicalGroup: def.id }, 'logical-group', 'Agrupamento lógico · ' + groupLabel(def));
+        box.children = []; logical.set(key, box); groups.set(key, box); parent.children.push(box);
+      }
+      parent = logical.get(key);
+    }
+    parent.children.push(make(item, 'instance', item.kind === 'system' ? 'Instância de sistema' : 'Instância de contêiner'));
+  }
   for (const [id, group] of groups) {
     const top = metadata.get(id).content.height;
     group.layoutOptions = {
@@ -218,7 +233,7 @@ export async function render(model) {
   const width = Math.ceil(Math.max(graph.width, 372));
   const footer = wrap('nodiagranm 0.2.0 · C4 implantação · setas indicam direção, não sequência', width - 32, 10);
   const legend = [];
-  const genericNames = { node: 'Nó / ambiente', instance: 'Instância', external: 'Dependência externa' };
+  const genericNames = { node: 'Nó / ambiente', instance: 'Instância', external: 'Dependência externa', 'logical-group': 'Grupo lógico (tracejado)' };
   for (const role of new Set([...metadata.values()].map(item => item.role ?? item.type))) legend.push({ role, name: roles[role] ?? genericNames[role] });
   for (const key of new Set([...model.nodes, ...model.instances, ...(model.externals ?? []), ...(model.people ?? [])].flatMap(item => item.icons ?? []))) legend.push({ key, name: technologyIcons[key].name });
   for (const status of new Set([...model.nodes, ...model.instances, ...(model.externals ?? []), ...(model.people ?? []), ...model.relationships].map(item => item.status).filter(Boolean))) legend.push({ status, name: status });
@@ -238,18 +253,18 @@ export async function render(model) {
     const x = ox + (node.x ?? 0), y = oy + (node.y ?? 0);
     if (node.id !== '$root') {
       const item = metadata.get(node.id);
-      const group = item.type === 'node';
+      const group = item.type === 'node' || item.type === 'logical-group';
       const palette = { web: ['#f0f6ff', '#2879d8'], mobile: ['#f0faf6', '#23836b'], queue: ['#fff6e9', '#db861b'], database: ['#f6f2fc', '#8056af'] };
       const fill = group ? ['#f4f8fb', '#f1f8f5', '#f3f5fa', '#f6f3fa'][depth % 4] : palette[item.role]?.[0] ?? (item.type === 'external' ? '#fff6e8' : '#ffffff');
       const stroke = item.status ? colors[item.status] : group ? '#93afa7' : palette[item.role]?.[1] ?? '#6c8ba1';
       if (!group) shapes.push(`<g data-depth="extrusion" transform="translate(5,6)">${elementShape(item.role, x, y, node.width, node.height, '#c8d4df', '#8296a8')}</g>`);
-      shapes.push(elementShape(group ? 'group' : item.role, x, y, node.width, node.height, fill, stroke, item.status === 'proposto' || item.type === 'external'));
+      shapes.push(elementShape(group ? 'group' : item.role, x, y, node.width, node.height, fill, stroke, item.status === 'proposto' || item.type === 'external' || item.type === 'logical-group'));
       const foreground = group ? headers : shapes;
       const inset = !group && item.role === 'queue' ? 32 : 16;
       // Cover only the text area, keeping the connection visible alongside the header.
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
       const mark = item.content.headerIcon;
-      foreground.push(mark.key
+      if (item.type !== 'logical-group') foreground.push(mark.key
         ? logo(mark.key, x + mark.x, y + mark.y, mark.width)
         : icon(item.role ?? item.type, x + mark.x, y + mark.y));
       for (const badge of item.content.badges) {
