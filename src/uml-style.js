@@ -13,11 +13,11 @@ export function presentation(model) {
     for (const key of Object.keys(value)) if (!['theme', 'icons', 'actorStyle'].includes(key)) throw new InputError(`presentation.${key}: campo desconhecido.`);
     if (value.theme !== undefined && !['classic', 'expressive'].includes(value.theme)) throw new InputError('presentation.theme: use classic ou expressive.');
     if (value.icons !== undefined && typeof value.icons !== 'boolean') throw new InputError('presentation.icons: use true ou false.');
-    if (value.actorStyle !== undefined && !['avatar', 'stick'].includes(value.actorStyle)) throw new InputError('presentation.actorStyle: use avatar ou stick.');
+    if (value.actorStyle !== undefined && !['outline', 'avatar', 'stick'].includes(value.actorStyle)) throw new InputError('presentation.actorStyle: use outline, avatar ou stick.');
     if (value.actorStyle !== undefined && model.diagram !== 'usecase') throw new InputError('presentation.actorStyle: disponível somente em casos de uso.');
   }
   const theme = value?.theme ?? 'expressive';
-  return { theme, icons: value?.icons ?? theme === 'expressive', actorStyle: value?.actorStyle ?? (theme === 'classic' ? 'stick' : 'avatar') };
+  return { theme, icons: value?.icons ?? theme === 'expressive', actorStyle: value?.actorStyle ?? (theme === 'classic' ? 'stick' : 'outline') };
 }
 export function validateIcon(value, path) {
   if (value !== undefined && !iconNames.includes(value)) throw new InputError(`${path}: use ${iconNames.join(', ')}.`);

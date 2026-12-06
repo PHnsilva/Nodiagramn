@@ -16,52 +16,52 @@
       "instances": 0,
       "externals": 0,
       "relationships": 13,
-      "medianMs": 1136.4752,
-      "minMs": 1061.9827000000005,
-      "maxMs": 1906.2818000000002,
-      "peakRssMiB": 146.3125,
+      "medianMs": 1304.2640000000001,
+      "minMs": 950.9453000000003,
+      "maxMs": 2127.7376,
+      "peakRssMiB": 168.859375,
       "deterministic": true,
-      "pngSha256": "6bcaa4aec0c3817b155c6c0f6df1168ad687fd9615069f2da5cff97c56b4673b",
+      "pngSha256": "a18f92bcbe3c42dde7e5f7fa60029f18ad57fa90c2b4baa38a8426f5c69e74a9",
       "samples": [
         {
-          "elapsedMs": 1136.4752,
-          "maxRssKiB": 149824,
-          "heapUsedBytesAtExit": 43749720,
-          "pngBytes": 112879,
+          "elapsedMs": 2127.7376,
+          "maxRssKiB": 171764,
+          "heapUsedBytesAtExit": 60111568,
+          "pngBytes": 118524,
           "pngWidth": 1154,
-          "pngHeight": 2021
+          "pngHeight": 2030
         },
         {
-          "elapsedMs": 1906.2818000000002,
-          "maxRssKiB": 149216,
-          "heapUsedBytesAtExit": 39946360,
-          "pngBytes": 112879,
+          "elapsedMs": 1884.8820000000005,
+          "maxRssKiB": 172912,
+          "heapUsedBytesAtExit": 57508416,
+          "pngBytes": 118524,
           "pngWidth": 1154,
-          "pngHeight": 2021
+          "pngHeight": 2030
         },
         {
-          "elapsedMs": 1061.9827000000005,
-          "maxRssKiB": 149656,
-          "heapUsedBytesAtExit": 43800360,
-          "pngBytes": 112879,
+          "elapsedMs": 1304.2640000000001,
+          "maxRssKiB": 171452,
+          "heapUsedBytesAtExit": 61268856,
+          "pngBytes": 118524,
           "pngWidth": 1154,
-          "pngHeight": 2021
+          "pngHeight": 2030
         },
         {
-          "elapsedMs": 1134.7974000000004,
-          "maxRssKiB": 149072,
-          "heapUsedBytesAtExit": 42910016,
-          "pngBytes": 112879,
+          "elapsedMs": 950.9453000000003,
+          "maxRssKiB": 172756,
+          "heapUsedBytesAtExit": 62671960,
+          "pngBytes": 118524,
           "pngWidth": 1154,
-          "pngHeight": 2021
+          "pngHeight": 2030
         },
         {
-          "elapsedMs": 1559.6174,
-          "maxRssKiB": 149324,
-          "heapUsedBytesAtExit": 43744904,
-          "pngBytes": 112879,
+          "elapsedMs": 1001.1581999999999,
+          "maxRssKiB": 172252,
+          "heapUsedBytesAtExit": 57594656,
+          "pngBytes": 118524,
           "pngWidth": 1154,
-          "pngHeight": 2021
+          "pngHeight": 2030
         }
       ]
     },
@@ -74,50 +74,50 @@
       "instances": 0,
       "externals": 0,
       "relationships": 13,
-      "medianMs": 1400.4467999999997,
-      "minMs": 1219.6617000000006,
-      "maxMs": 1947.061600000001,
-      "peakRssMiB": 150.6640625,
+      "medianMs": 1016.786900000001,
+      "minMs": 965.6151000000009,
+      "maxMs": 1385.8294000000005,
+      "peakRssMiB": 170.04296875,
       "deterministic": true,
-      "pngSha256": "61159b33d285453a3236c7f0e045dcc0183626a8e194254ee3852e7075f89e49",
+      "pngSha256": "dd7844749058662c0a1f81deec82531aa869bf1bb2a91f98d49223639f18bb47",
       "samples": [
         {
-          "elapsedMs": 1400.4467999999997,
-          "maxRssKiB": 148868,
-          "heapUsedBytesAtExit": 42472936,
-          "pngBytes": 107470,
+          "elapsedMs": 1385.8294000000005,
+          "maxRssKiB": 173924,
+          "heapUsedBytesAtExit": 57752128,
+          "pngBytes": 112506,
           "pngWidth": 1154,
           "pngHeight": 2021
         },
         {
-          "elapsedMs": 1835.976700000001,
-          "maxRssKiB": 154280,
-          "heapUsedBytesAtExit": 60907104,
-          "pngBytes": 107470,
+          "elapsedMs": 1143.855599999999,
+          "maxRssKiB": 172352,
+          "heapUsedBytesAtExit": 59948848,
+          "pngBytes": 112506,
           "pngWidth": 1154,
           "pngHeight": 2021
         },
         {
-          "elapsedMs": 1262.3115000000016,
-          "maxRssKiB": 148688,
-          "heapUsedBytesAtExit": 52022568,
-          "pngBytes": 107470,
+          "elapsedMs": 1015.5776999999998,
+          "maxRssKiB": 172036,
+          "heapUsedBytesAtExit": 61602584,
+          "pngBytes": 112506,
           "pngWidth": 1154,
           "pngHeight": 2021
         },
         {
-          "elapsedMs": 1947.061600000001,
-          "maxRssKiB": 149004,
-          "heapUsedBytesAtExit": 43715928,
-          "pngBytes": 107470,
+          "elapsedMs": 1016.786900000001,
+          "maxRssKiB": 173212,
+          "heapUsedBytesAtExit": 63021224,
+          "pngBytes": 112506,
           "pngWidth": 1154,
           "pngHeight": 2021
         },
         {
-          "elapsedMs": 1219.6617000000006,
-          "maxRssKiB": 149908,
-          "heapUsedBytesAtExit": 39922192,
-          "pngBytes": 107470,
+          "elapsedMs": 965.6151000000009,
+          "maxRssKiB": 174124,
+          "heapUsedBytesAtExit": 57712904,
+          "pngBytes": 112506,
           "pngWidth": 1154,
           "pngHeight": 2021
         }

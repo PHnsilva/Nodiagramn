@@ -34,7 +34,7 @@ test('activity defaults to vertical and keeps themes independent of business con
   const result = await render(source);
   assert.ok(result.height > result.width);
   assert.match(result.svg, /data-icon="access"/u);
-  assert.match(result.svg, /font-weight="900"/u);
+  assert.match(result.svg, /font-weight="600"/u);
   assert.match(result.svg, /font-size="18"/u);
   const classic = await render({ ...source, presentation: { theme: 'classic' } });
   assert.doesNotMatch(classic.svg, /data-icon=/u);
