@@ -22,9 +22,9 @@ Implementa a [issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2), como s
 | Campo | Regra |
 | --- | --- |
 | `version`, `diagram`, `title` | `1`, `activity`, título até 100 caracteres. |
-| `summary`, `direction` | Resumo opcional até 300; horizontal padrão ou vertical. |
+| `summary`, `direction` | Resumo opcional até 300; vertical padrão ou horizontal. |
 | `lanes` | Opcional, até 12 objetos `{id, name}`. Cada raia deve conter pelo menos um nó. Se fornecidas, todos os nós devem indicar `lane`. |
-| `nodes` | De 3 a 80 objetos `{id, type, name?, lane?}`; ID único também entre raias. |
+| `nodes` | De 3 a 80 objetos `{id, type, name?, lane?, icon?}`; ID único também entre raias. |
 | `type` | `initial`, `final`, `action`, `decision`, `merge`, `fork`, `join`. |
 | `name` | Obrigatório para ação e decisão, até 100; demais controles não recebem nome. Use `label` no fluxo para explicações. |
 | `flows` | De 2 a 160 objetos `{from, to, guard?, label?}`; referências somente a nós. Textos opcionais até 100. |
@@ -37,3 +37,13 @@ Todos os nós precisam ser alcançáveis do início e ter caminho até um fim. C
 As raias são partições retangulares de responsabilidade, com cabeçalho e agrupamento automático; podem ter dimensões diferentes. Não há alinhamento manual ou grade de raias de largura uniforme. Exceções de negócio são caminhos explícitos com guardas, como a recusa do [exemplo de aprovação](../examples/atividades.json); não são exception handlers UML.
 
 IDs usam letra inicial e até 64 caracteres alfanuméricos, `_` ou `-`. Campos desconhecidos, nomes vazios, controles e referências ausentes geram código 2. Limites de arquivo e imagem, códigos de saída e preservação do PNG são os mesmos do README. Fonte local seminegrita/negrita; cores suaves e símbolos UML sem logos de infraestrutura. Nenhuma dependência ou custo de serviço foi acrescentado.
+
+## Apresentação configurável
+
+```json
+"presentation": { "theme": "expressive", "icons": true }
+```
+
+`expressive` é o padrão: cores por função e partição, com ícones locais. `classic` usa a apresentação UML sóbria, sem ícones por padrão. `icons: true/false` pode ser escolhido em qualquer tema. O campo opcional `icon` da ação escolhe `action`, `request`, `review`, `approve`, `reject`, `notify`, `audit`, `provision` ou `data`. Não há inferência a partir dos nomes; as cores decorativas acompanham o significado declarado do ícone. Texto, tipos e guardas continuam definindo a semântica. A região do ícone é reservada antes da quebra de texto. Os vetores são originais e incluídos no código, sem novas dependências.
+
+Sem `direction`, atividades usa vertical. `direction: "horizontal"` continua disponível explicitamente, independentemente do tema. As opções de apresentação pertencem somente às notações UML; C4 mantém seu contrato e visual anteriores.

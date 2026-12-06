@@ -45,3 +45,8 @@ A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com
 ## Casos de uso
 
 `usecase.js` valida atores, casos e relações; `usecase-render.js` reaproveita o layout/rasterização UML. Atores ficam fora de um único limite do sistema. Associações são normalizadas somente para layout, sempre sem seta; include e extend conservam direção semântica e usam linha tracejada com ponta aberta. A extremidade é projetada na elipse, não no retângulo que a contém. Portas fixas na altura do braço mantêm as associações afastadas do nome do ator; o trecho inicial é estendido até a mão real, pois ELK posiciona portas na caixa de layout. A fonte e o estilo aprovado do C4 permanecem intactos. Nenhuma nova dependência.
+
+## Preferências de apresentação UML
+
+`presentation` seleciona o preset `expressive` (cores e ícones) ou `classic` (sóbrio). `icons` sobrescreve o padrão do tema. `uml-style.js` valida as preferências e contém paletas e vetores originais; ações recebem ícones explícitos e espaço próprio antes da composição do texto. Atividades usa vertical na ausência de `direction`; a alternativa horizontal permanece. Nenhuma dessas preferências modifica os validadores do fluxo ou o C4.
+

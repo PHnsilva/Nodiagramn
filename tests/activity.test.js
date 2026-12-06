@@ -19,6 +19,32 @@ test('activity validates without mutation and keeps deployment v1 and explicit s
   assert.throws(() => validate({ ...deployment, diagram: 'unknown' }), InputError);
 });
 
+test('activity presentation rejects invalid presets, booleans and icon paths', () => {
+  for (const presentation of [null, [], { theme: 'unknown' }, { icons: 'yes' }, { color: 'red' }, { actorStyle: 'avatar' }]) {
+    assert.throws(() => validate({ ...model(), presentation }), InputError);
+  }
+  const source = model(); source.nodes.find(n => n.type === 'action').icon = '../custom.svg';
+  assert.throws(() => validate(source), /icon/u);
+  source.nodes[0].icon = 'request';
+  assert.throws(() => validate(source), /icon/u);
+});
+
+test('activity defaults to vertical and keeps themes independent of business content', async () => {
+  const source = model(); delete source.direction;
+  const result = await render(source);
+  assert.ok(result.height > result.width);
+  assert.match(result.svg, /data-icon="request"/u);
+  const classic = await render({ ...source, presentation: { theme: 'classic' } });
+  assert.doesNotMatch(classic.svg, /data-icon=/u);
+  const hidden = await render({ ...source, presentation: { theme: 'expressive', icons: false } });
+  assert.doesNotMatch(hidden.svg, /data-icon=/u);
+  assert.deepEqual(result.routes.map(r => [r.from, r.to]), classic.routes.map(r => [r.from, r.to]));
+  for (const node of source.nodes.filter(n => n.type === 'action')) {
+    const box = result.boxes.get(node.id);
+    for (const line of box.lines) assert.ok(box.width / 2 + 14 - textWidth(line, 14, 700) / 2 > 14 + 22 + 3, 'icon/text gap');
+  }
+});
+
 const invalid = [
   ['version', m => m.version = 2], ['lanes', m => m.lanes = null],
   ['ID duplicado', m => m.nodes[1].id = m.nodes[0].id],

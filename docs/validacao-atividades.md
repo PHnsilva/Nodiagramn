@@ -4,11 +4,11 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3, i3-10100F e 15,86 GiB de RAM. V
 
 ## Testes e inspeção
 
-`node --test tests/*.test.js`: **88 testes aprovados, zero falhas**. Inclui os 67 testes anteriores e 21 novos: entrada sem mutação, seletor explícito/legado, referências, limites, guardas, graus de controle, ciclos de retrabalho, raias, repetibilidade nas duas orientações, pontas nos losangos, ortogonalidade, contenção, cabeçalho de raia com controle pequeno, CLI offline e preservação da saída em falhas. Um caso inválido sem guarda de decisão retorna código 2 e mantém o PNG anterior.
+`node --test tests/*.test.js`: **90 testes aprovados, zero falhas**. Inclui os 67 testes anteriores e 23 novos: entrada sem mutação, seletor explícito/legado, referências, limites, guardas, graus de controle, ciclos de retrabalho, raias, repetibilidade nas duas orientações, pontas nos losangos, ortogonalidade, contenção, cabeçalho de raia com controle pequeno, CLI offline e preservação da saída em falhas. Um caso inválido sem guarda de decisão retorna código 2 e mantém o PNG anterior.
 
-O [exemplo sintético](../examples/atividades.png) mostra solicitar acesso, analisar, aprovar/recusar, provisionar e auditar em paralelo, sincronizar, confirmar e terminar. A recusa é uma exceção de negócio explícita; não implementa região de exception handler. Foram inspecionadas as imagens horizontal (2679×684) e vertical (1034×1887): nomes, guardas, ações e controles sem cortes ou sobreposição de texto observada. Partições de responsabilidade têm dimensões automáticas distintas. O horizontal mantém fluxo da esquerda para a direita; a alternativa vertical demanda rolagem.
+O [exemplo sintético](../examples/atividades.png) agora usa vertical por padrão, com raias em tons distintos, decisão âmbar e ícones explícitos nas ações. O [preset clássico](../examples/atividades-classico.png) preserva a alternativa sóbria. Foram conferidos os dois PNGs e a alternativa horizontal: sem cortes ou sobreposição entre ícones e nomes observados. A região dos ícones é reservada antes da quebra de texto. Não implementa regiões de exception handler.
 
-Na largura de 900 px, o horizontal reduz os detalhes; abrir o original é necessário. Não foi acrescentada promessa de ausência universal de colisões, deadlock ou erros de negócio. Grafos arbitrários podem exigir recorte por escopo. O subconjunto e as restrições estão em [atividades.md](atividades.md).
+A apresentação vertical reduz a necessidade de ampliação, mas exige rolagem; abrir o original ainda é necessário para detalhes. Não foi acrescentada promessa de ausência universal de colisões, deadlock ou erros de negócio. Grafos arbitrários podem exigir recorte por escopo. O subconjunto e as restrições estão em [atividades.md](atividades.md).
 
 ## Desempenho e reprodução
 
@@ -34,3 +34,5 @@ Cinco processos novos por caso, com APIs de rede Node bloqueadas, incluindo inic
 Amostras e hashes em [benchmark-atividades.json](benchmark-atividades.json) e [benchmark-regressao-atividades.json](benchmark-regressao-atividades.json). Os PNGs C4 desses três casos preservaram os hashes da rodada anterior. O diagrama da própria CLI foi atualizado para descrever os modelos de implantação/atividades.
 
 O comando instalado por usuário também gerou o exemplo com sucesso. Não se repetiu uma instalação limpa: o vínculo instalado usa este checkout com as dependências já disponíveis. Conteúdo público sintético, sem dados corporativos, caminhos pessoais ou serviços externos. Código próprio UNLICENSED. O PR depende da versão visual #31; merge continua separado da implementação.
+
+A revisão de apresentação acrescentou testes para presets inválidos, catálogo fechado de ícones, alternância de tema sem mudar relações, orientação vertical padrão e reserva de espaço entre ícone e texto. Raias pequenas respeitam a largura mínima também na orientação vertical. Os dois temas são reproduzíveis sem serviços externos; vetores originais no código próprio.
