@@ -1,17 +1,15 @@
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { Resvg } from '@resvg/resvg-js';
-import { fileURLToPath } from 'node:url';
-import { wrap, arrowHead } from './render.js';
+import { arrowHead } from './render.js';
 import { InputError } from './model.js';
 import { validateActivity } from './activity.js';
-import { blackFont, umlWidth, umlWrap } from './uml-type.js';
+import { umlFont, regularFont, umlWidth, umlWrap } from './uml-type.js';
 import { presentation, palette, laneColors, glyph } from './uml-style.js';
 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
-const fonts = ['SourceSans3-Semibold.ttf', 'SourceSans3-Bold.ttf'].map(name => fileURLToPath(new URL('../assets/' + name, import.meta.url)));
-fonts.push(blackFont);
+const fonts = [umlFont, regularFont];
 export function text(lines, x, y, size = 14, bold = false, center = false) {
-  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-family="${bold ? 'Source Sans 3 Black' : 'Source Sans 3 Semibold'}" font-weight="${bold ? 900 : 600}" font-size="${size}" fill="#20364b"${center ? ' text-anchor="middle"' : ''}>${escape(line)}</text>`).join('');
+  return lines.map((line, i) => `<text x="${x}" y="${y + i * (size + 5)}" font-family="${bold ? 'Inter SemiBold' : 'Inter'}" font-weight="${bold ? 600 : 400}" font-size="${size}" fill="#20364b"${center ? ' text-anchor="middle"' : ''}>${escape(line)}</text>`).join('');
 }
 export function label(value) {
   if (!value) return [];
@@ -84,12 +82,12 @@ export function paths(graph, boxes, data, relations) {
 }
 export function image(model, graph, body, caption, footer) {
   const width = Math.ceil(Math.max(500, graph.width + 32));
-  const title = umlWrap(model.title, width - 32, 24), summary = wrap(model.summary, width - 32, 14);
+  const title = umlWrap(model.title, width - 32, 24), summary = umlWrap(model.summary, width - 32, 14, false);
   const top = 70 + title.length * 29 + summary.length * 19;
-  const foot = wrap(footer, width - 32, 11), height = Math.ceil(top + graph.height + 30 + foot.length * 16);
+  const foot = umlWrap(footer, width - 32, 11, false), height = Math.ceil(top + graph.height + 30 + foot.length * 16);
   if (width * height > 12000000 || height > 12000 || width > 8000) throw new InputError('Diagrama excede a área máxima; divida o escopo.');
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="white"/><rect width="100%" height="4" fill="#103c50"/>${text([caption], 16, 28, 14, true)}${text(title, 16, 60, 24, true)}${text(summary, 16, 60 + title.length * 29, 14)}<g transform="translate(16,${top})">${body}</g>${text(foot, 16, top + graph.height + 25, 11)}</svg>`;
-  const png = new Resvg(svg, { font: { fontFiles: fonts, loadSystemFonts: false, defaultFontFamily: 'Source Sans 3 Semibold' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
+  const png = new Resvg(svg, { font: { fontFiles: fonts, loadSystemFonts: false, defaultFontFamily: 'Inter' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
   return { png, svg, graph, width, height, warnings: width > 1350 ? ['Diagrama amplo: abra o PNG em resolução original para conferir os detalhes.'] : [] };
 }
 export async function renderActivity(model) {

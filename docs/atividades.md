@@ -48,4 +48,4 @@ IDs usam letra inicial e até 64 caracteres alfanuméricos, `_` ou `-`. Campos d
 
 Sem `direction`, atividades usa vertical. `direction: "horizontal"` continua disponível explicitamente, independentemente do tema. As opções de apresentação pertencem somente às notações UML; C4 mantém seu contrato e visual anteriores.
 
-A tipografia UML usa Source Sans 3 Black, peso 900, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+A tipografia UML usa Inter SemiBold, peso 600, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
