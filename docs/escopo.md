@@ -50,3 +50,7 @@ A seleção de diagramas é orientada pelas perguntas e decisões de cada projet
 ## Incremento UML de atividades — issue #2
 
 O contrato opcional `diagram: "activity"` acrescenta ações, partições de responsabilidade, decisões com guardas, merge, fork/join e início/fim da atividade. Fonte, CLI, saída PNG e dependências são compartilhadas. Critérios, regras e limites em [atividades.md](atividades.md); medições e inspeção em [validacao-atividades.md](validacao-atividades.md). O escopo histórico do MVP acima permanece como registro da entrega #1.
+
+## Incremento UML de casos de uso — issue #3
+
+`diagram: "usecase"` acrescenta atores fora de um limite do sistema, elipses de casos, associações sem direção, include e extend. Contrato em [casos-de-uso.md](casos-de-uso.md), critérios e resultados em [validacao-casos-de-uso.md](validacao-casos-de-uso.md). Sem generalização, narrativa detalhada de UC ou simulação. A implantação e o fluxo de atividades continuam disponíveis e são selecionados conforme a necessidade.

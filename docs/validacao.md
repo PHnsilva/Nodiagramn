@@ -70,3 +70,5 @@ Amostras, métricas e SHA-256 completos em [benchmark.json](benchmark.json) e [b
 Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenciais, dados corporativos ou material enviado a geradores. Logos obtidos diretamente do repositório oficial Devicon, por commit fixo, sob MIT; fonte OFL e licenças de dependências preservadas. Marcas identificam tecnologias declaradas, sem afirmar afiliação. Execução inteiramente local, sem API, serviço remoto, infraestrutura ou cobrança por diagrama. Escolha de licença própria e publicação de release continuam pendentes.
 
 A entrega de UML de atividades tem registro próprio em [validacao-atividades.md](validacao-atividades.md), incluindo regressão dos PNGs C4 e medição local.
+
+A entrega de casos de uso e a regressão combinada das três notações estão em [validacao-casos-de-uso.md](validacao-casos-de-uso.md).
