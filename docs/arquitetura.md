@@ -52,5 +52,3 @@ A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com
 
 
 A tipografia UML usa Source Sans 3 Black, peso 900, com ações e atores em 18 unidades, casos em 20 e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
-
-
