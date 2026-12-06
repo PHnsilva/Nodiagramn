@@ -1,4 +1,5 @@
 import { technologyIcons } from './catalog.js';
+import { validateGroups, validateMembership } from './groups.js';
 export class InputError extends Error {}
 
 const statuses = ['publicado', 'pendente', 'proposto'];
@@ -22,7 +23,7 @@ function status(item, path) {
 
 /** Validate content only. Business facts and evidence remain the author's responsibility. */
 export function validate(model) {
-  object(model, 'entrada', ['version', 'title', 'environment', 'nodes', 'instances', 'externals', 'relationships', 'direction', 'summary', 'people']);
+  object(model, 'entrada', ['version', 'title', 'environment', 'nodes', 'instances', 'externals', 'relationships', 'direction', 'summary', 'people', 'groups']);
   if (model.version !== 1) fail('version: use 1.');
   text(model.title, 'title', true, 100);
   text(model.environment, 'environment', true, 80);
@@ -38,7 +39,7 @@ export function validate(model) {
     items.forEach((item, i) => {
       const path = `${category}[${i}]`;
       const common = ['id', 'name', 'technology', 'status', 'role', 'icons'];
-      const allowed = category === 'nodes' ? [...common, 'parent', 'description'] : [...common, 'responsibility', 'details', ...(category === 'instances' ? ['parent', 'kind'] : [])];
+      const allowed = category === 'nodes' ? [...common, 'parent', 'description'] : [...common, 'responsibility', 'details', ...(category === 'instances' ? ['parent', 'kind', 'group'] : [])];
       object(item, path, allowed);
       if (typeof item.id !== 'string' || !/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/u.test(item.id)) fail(`${path}.id: use letra inicial, letras, números, _ ou - (até 64).`);
       if (ids.has(item.id)) fail(`${path}.id: ID duplicado "${item.id}".`);
@@ -67,6 +68,7 @@ export function validate(model) {
     });
   }
   if (ids.size > 80) fail('entrada: limite de 80 elementos; divida o diagrama por escopo.');
+  validateMembership(model.instances, validateGroups(model.groups, new Set(ids.keys()), fail), fail);
   for (const { item, category } of ids.values()) {
     if (item.parent !== undefined && ids.get(item.parent)?.category !== 'nodes') fail(`${item.id}.parent: nó de implantação "${item.parent}" ausente ou inválido.`);
     if (category === 'nodes') {
