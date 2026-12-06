@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
@@ -133,12 +133,36 @@ O primeiro comando testa também a CLI real. O benchmark executa cinco processos
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
-Planejado, sem implementação neste MVP: [UML de atividades #2](https://github.com/PHnsilva/nodiagranm/issues/2), depois [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+Planejado: [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
 O pacote está marcado `private: true` e `UNLICENSED`: a licença do código próprio está **pendente de decisão de Pedro**. A publicação deste PR não é uma release nem concede uma licença geral de reutilização. Fonte e dependências mantêm as próprias licenças. Os exemplos são originais e inteiramente sintéticos; sua licença de redistribuição também aguarda essa decisão, sem copiar material corporativo. Merge e publicação de versões ficam a cargo de Pedro.
 
 Leia [escopo e critérios](docs/escopo.md), [decisões arquiteturais](docs/arquitetura.md) e [validação](docs/validacao.md). A sequência de novas notações está no backlog de issues.
+
+## UML de atividades
+
+Use `diagram: "activity"` para ações, raias de responsabilidade, decisões com guardas, merge, fork/join e início/fim. A ausência de `diagram` continua selecionando C4; `diagram: "deployment"` é equivalente. Atividades usa layout vertical por padrão; `direction: "horizontal"` é uma alternativa explícita.
+
+```powershell
+node .\bin\nodiagranm.js .\examples\atividades.json --check
+node .\bin\nodiagranm.js .\examples\atividades.json -o .\examples\atividades.png
+node --test tests/*.test.js
+```
+
+<img src="examples/atividades.png" width="1000" alt="Aprovação com recusa e provisionamento/auditoria em paralelo, separados por raias" />
+
+Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md). Não é um simulador de processos. A revisão de regras de negócio continua com o autor.
+
+### Temas UML
+
+Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visual, ou `presentation: { "theme": "classic" }` para o padrão sóbrio. Ícones e tema são configuráveis; veja [o contrato](docs/atividades.md#apresentação-configurável). As atividades passam a ser verticais por padrão. O C4 preserva seu visual e orientação horizontal anteriores.
+
+A tipografia UML usa Inter SemiBold, peso 600, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+
+## Sistemas responsáveis e tecnologias explícitas
+
+`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` escolhe `entra`, `azure`, `vue`, `postgresql`, `rabbitmq`, `ionic` ou `capacitor`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.

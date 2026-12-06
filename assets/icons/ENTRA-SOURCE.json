@@ -1,0 +1,10 @@
+{
+  "source": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
+  "package": "https://download.microsoft.com/download/3/1/a/31a56038-856a-4489-88e4-ee5a1c4352be/Microsoft%20Entra%20architecture%20icons%20-%20Oct%202023.zip",
+  "entry": "Microsoft Entra architecture icons - Oct 2023/Microsoft Entra color icons SVG/Microsoft Entra ID color icon.svg",
+  "retrieved": "2026-12-06",
+  "iconSha256": "efd9f54562bfb78bf3c77aecdd5fc31b61fce8a1cec78c4370b41fc470e54eda",
+  "packageSha256": "4e07536706a2d092e6524e5417e2c861333fdbdb41c36f78d44dfa07ccc5eedc",
+  "terms": "third_party/MICROSOFT-ICON-TERMS.docx",
+  "permittedUse": "Architectural diagrams, training materials or documentation; Microsoft reserves other rights."
+}

@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "diagram": "activity",
+  "title": "Biblioteca Aurora · aprovação de acesso",
+  "summary": "Exemplo sintético: Microsoft Entra ID autentica e concede acesso; Portal Aurora analisa; serviços declarados auditam e notificam.",
+  "lanes": [
+    {
+      "id": "person",
+      "name": "Solicitante"
+    },
+    {
+      "id": "review",
+      "name": "Revisor"
+    },
+    {
+      "id": "platform",
+      "name": "Plataforma"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "initial",
+      "lane": "person"
+    },
+    {
+      "id": "authenticate",
+      "type": "action",
+      "name": "Autenticar solicitante",
+      "lane": "person",
+      "system": "identity"
+    },
+    {
+      "id": "request",
+      "type": "action",
+      "name": "Solicitar acesso",
+      "lane": "person",
+      "system": "portal"
+    },
+    {
+      "id": "analyse",
+      "type": "action",
+      "name": "Analisar solicitação",
+      "lane": "review",
+      "system": "portal"
+    },
+    {
+      "id": "decide",
+      "type": "decision",
+      "name": "Acesso aprovado?",
+      "lane": "review"
+    },
+    {
+      "id": "refuse",
+      "type": "action",
+      "name": "Comunicar recusa",
+      "lane": "platform",
+      "icon": "reject",
+      "system": "notifications"
+    },
+    {
+      "id": "fork",
+      "type": "fork",
+      "lane": "platform"
+    },
+    {
+      "id": "provision",
+      "type": "action",
+      "name": "Provisionar acesso",
+      "lane": "platform",
+      "system": "identity"
+    },
+    {
+      "id": "audit",
+      "type": "action",
+      "name": "Registrar auditoria",
+      "lane": "platform",
+      "system": "auditService"
+    },
+    {
+      "id": "join",
+      "type": "join",
+      "lane": "platform"
+    },
+    {
+      "id": "notify",
+      "type": "action",
+      "name": "Confirmar aprovação",
+      "lane": "platform",
+      "system": "notifications"
+    },
+    {
+      "id": "merge",
+      "type": "merge",
+      "lane": "platform"
+    },
+    {
+      "id": "finish",
+      "type": "final",
+      "lane": "platform"
+    }
+  ],
+  "flows": [
+    {
+      "from": "authenticate",
+      "to": "request"
+    },
+    {
+      "from": "start",
+      "to": "authenticate"
+    },
+    {
+      "from": "request",
+      "to": "analyse"
+    },
+    {
+      "from": "analyse",
+      "to": "decide"
+    },
+    {
+      "from": "decide",
+      "to": "refuse",
+      "guard": "recusado"
+    },
+    {
+      "from": "decide",
+      "to": "fork",
+      "guard": "aprovado"
+    },
+    {
+      "from": "fork",
+      "to": "provision"
+    },
+    {
+      "from": "fork",
+      "to": "audit"
+    },
+    {
+      "from": "provision",
+      "to": "join"
+    },
+    {
+      "from": "audit",
+      "to": "join"
+    },
+    {
+      "from": "join",
+      "to": "notify"
+    },
+    {
+      "from": "notify",
+      "to": "merge"
+    },
+    {
+      "from": "refuse",
+      "to": "merge"
+    },
+    {
+      "from": "merge",
+      "to": "finish"
+    }
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "classic"
+  },
+  "systems": [
+    {
+      "id": "identity",
+      "name": "Microsoft Entra ID",
+      "icon": "entra",
+      "external": true
+    },
+    {
+      "id": "portal",
+      "name": "Portal Aurora",
+      "mark": "AU"
+    },
+    {
+      "id": "auditService",
+      "name": "Auditoria Aurora · PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "id": "notifications",
+      "name": "Notificações Aurora",
+      "mark": "NA",
+      "external": true
+    }
+  ]
+}
