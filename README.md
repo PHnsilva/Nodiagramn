@@ -160,7 +160,7 @@ Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md).
 
 ## UML de casos de uso
 
-Use `diagram: "usecase"` com atores, nome do sistema, casos e relações `association`, `include` ou `extend`. Associações não têm seta; include aponta para o caso incluído e extend para o caso base. Esta notação descreve objetivos e participantes, sem ordem de execução.
+Use `diagram: "usecase"` com atores, nome do sistema, casos e relações `association`, `include` ou `extend`. Associações não têm seta; include aponta para o caso incluído e extend para o caso base. Esta notação usa composição vertical, com atores à esquerda, e descreve objetivos e participantes, sem ordem de execução.
 
 ```powershell
 node .\bin\nodiagranm.js .\examples\casos-de-uso.json --check
@@ -176,3 +176,5 @@ Entrada mínima, regras e limites em [docs/casos-de-uso.md](docs/casos-de-uso.md
 
 Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visual, ou `presentation: { "theme": "classic" }` para o padrão sóbrio. Ícones e tema são configuráveis; veja [o contrato](docs/atividades.md#apresentação-configurável). As atividades passam a ser verticais por padrão. O C4 preserva seu visual e orientação horizontal anteriores.
 
+
+Para escolher os atores por modelo, use `presentation: { "theme": "expressive", "icons": true, "actorStyle": "avatar" }`. `avatar` desenha o boneco com volume; `stick` desenha o boneco palito. O estilo do ator é independente do tema: pode usar cores com palitos ou tema clássico com avatar. Os presets completos estão em [atividades-classico.json](examples/atividades-classico.json) e [casos-de-uso-classico.json](examples/casos-de-uso-classico.json). Somente opções do catálogo local são aceitas; não é necessário instalar fontes ou baixar imagens.

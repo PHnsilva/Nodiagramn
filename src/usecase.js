@@ -1,8 +1,10 @@
 import { common, object, text, list, id, fail } from './uml-model.js';
+import { validateIcon } from './uml-style.js';
 
 export function validateUseCase(model) {
   common(model, ['system', 'actors', 'useCases', 'relationships']);
   if (model.diagram !== 'usecase') fail('diagram: use usecase.');
+  if (model.direction !== undefined && model.direction !== 'vertical') fail('direction: casos de uso usam vertical; omita o campo ou use vertical.');
   text(model.system, 'system', true, 100);
   list(model.actors, 'actors', 1, 20);
   list(model.useCases, 'useCases', 1, 60);
@@ -10,8 +12,9 @@ export function validateUseCase(model) {
   const ids = new Set(), actors = new Set(), cases = new Set();
   for (const [key, set] of [['actors', actors], ['useCases', cases]]) model[key].forEach((item, i) => {
     const path = `${key}[${i}]`;
-    object(item, path, ['id', 'name']);
+    object(item, path, key === 'useCases' ? ['id', 'name', 'icon'] : ['id', 'name']);
     id(item.id, `${path}.id`, ids); text(item.name, `${path}.name`, true, 100); set.add(item.id);
+    if (key === 'useCases') validateIcon(item.icon, `${path}.icon`);
   });
   const keys = new Set();
   model.relationships.forEach((rel, i) => {

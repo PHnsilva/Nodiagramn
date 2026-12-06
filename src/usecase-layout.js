@@ -1,0 +1,82 @@
+import { wrap } from './render.js';
+import { label } from './uml-render.js';
+
+function tracks(links, interval) {
+  const used = [];
+  for (const link of links) {
+    const [a, b] = interval(link), range = [Math.min(a, b), Math.max(a, b)];
+    let track = used.findIndex(ranges => ranges.every(([lo, hi]) => range[1] + 8 < lo || range[0] > hi + 8));
+    if (track < 0) { track = used.length; used.push([]); }
+    used[track].push(range); link.track = track;
+  }
+  return used.length;
+}
+
+// Order connected use cases together. This is only visual ordering: no sequence
+// edge is introduced in the UML model or drawn in the PNG.
+function orderCases(model) {
+  const seen = new Set(), ordered = [];
+  const visit = id => {
+    if (seen.has(id)) return;
+    seen.add(id); ordered.push(model.useCases.find(c => c.id === id));
+    for (const rel of model.relationships.filter(r => r.type !== 'association')) {
+      if (rel.from === id) visit(rel.to);
+      if (rel.to === id) visit(rel.from);
+    }
+  };
+  for (const c of model.useCases) visit(c.id);
+  return ordered;
+}
+
+export function useCaseLayout(model, style) {
+  const actorIds = new Set(model.actors.map(a => a.id));
+  const relations = model.relationships.map(r => r.type === 'association' && !actorIds.has(r.from) ? { ...r, from: r.to, to: r.from } : { ...r });
+  const systemTitle = wrap(model.system, style.icons ? 244 : 280, 16, 700), header = 24 + systemTitle.length * 21;
+  let y = header + 30;
+  const cases = orderCases(model).map(c => {
+    const lines = wrap(c.name, style.icons ? 156 : 180, 14, 700), height = Math.max(96, lines.length * 32 + 36);
+    const node = { ...c, type: 'usecase', width: 260, height, x: 30, y, lines };
+    y += height + 48; return node;
+  });
+  const byId = new Map(cases.map(c => [c.id, c]));
+  const cy = id => 24 + byId.get(id).y + byId.get(id).height / 2;
+  let actorBottom = 0;
+  const actors = model.actors.map((a, index) => {
+    const linked = relations.filter(r => r.type === 'association' && r.from === a.id);
+    const lines = wrap(a.name, 140, 14, 700);
+    return { ...a, index, type: 'actor', width: 176, height: 160 + lines.length * 19, x: 24,
+      desiredY: linked.reduce((sum, r) => sum + cy(r.to), 0) / linked.length - 90, lines, anchor: { x: 122, y: 90 } };
+  });
+  for (const a of [...actors].sort((a, b) => a.desiredY - b.desiredY || a.index - b.index)) {
+    a.y = Math.max(24, a.desiredY, actorBottom + 24); actorBottom = a.y + a.height;
+  }
+  const actorMap = new Map(actors.map(a => [a.id, a]));
+  const associations = relations.filter(r => r.type === 'association');
+  const associationTracks = tracks(associations, r => [actorMap.get(r.from).y + 90, cy(r.to)]);
+  const dependencies = relations.filter(r => r.type !== 'association');
+  const dependencyTracks = tracks(dependencies, r => [cy(r.from), cy(r.to)]);
+  const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
+  const railWidth = Math.max(90, ...[...labels.values()].map(l => l.width)) + 30;
+  const systemX = 200 + 48 + associationTracks * 18, caseRight = systemX + 290;
+  const systemWidth = 320 + dependencyTracks * railWidth;
+  const edges = relations.map((r, i) => {
+    let points, edgeLabels = [];
+    if (r.type === 'association') {
+      const a = actorMap.get(r.from), start = { x: a.x + a.anchor.x, y: a.y + a.anchor.y }, rail = 218 + r.track * 18;
+      points = [start, { x: rail, y: start.y }, { x: rail, y: cy(r.to) }, { x: systemX + 30, y: cy(r.to) }];
+      r.color = style.theme === 'classic' ? '#42566a' : ['#326cbb', '#a46a14', '#27734c', '#7750a5'][a.index % 4];
+    } else {
+      const rail = caseRight + 24 + r.track * railWidth, entry = labels.get(r);
+      points = [{ x: caseRight, y: cy(r.from) }, { x: rail, y: cy(r.from) }, { x: rail, y: cy(r.to) }, { x: caseRight, y: cy(r.to) }];
+      edgeLabels = [{ ...entry, x: rail + 8, y: (cy(r.from) + cy(r.to)) / 2 - entry.height / 2 }];
+      r.color = style.theme === 'classic' ? '#42566a' : r.type === 'include' ? '#247d68' : '#7750a5';
+    }
+    // Remove consecutive duplicates while retaining a final non-zero segment.
+    points = points.filter((p, j) => !j || p.x !== points[j - 1].x || p.y !== points[j - 1].y);
+    return { id: `$e${i}`, sources: [r.from], targets: [r.to], container: '$root', labels: edgeLabels,
+      sections: [{ startPoint: points[0], bendPoints: points.slice(1, -1), endPoint: points.at(-1) }] };
+  });
+  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: cases };
+  const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom) + 24, children: [...actors, system], edges };
+  return { graph, relations, systemTitle, header, actors, cases };
+}

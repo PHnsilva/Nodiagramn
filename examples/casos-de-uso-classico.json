@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Biblioteca Aurora · acesso ao acervo",
+  "system": "Portal de acesso",
+  "summary": "Solicitante pede acesso; revisor aprova ou recusa. Notificação integra os dois resultados. Exemplo sintético.",
+  "actors": [
+    {
+      "id": "requester",
+      "name": "Solicitante"
+    },
+    {
+      "id": "reviewer",
+      "name": "Revisor"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "request",
+      "name": "Solicitar acesso",
+      "icon": "request"
+    },
+    {
+      "id": "approve",
+      "name": "Aprovar acesso",
+      "icon": "approve"
+    },
+    {
+      "id": "refuse",
+      "name": "Recusar acesso",
+      "icon": "reject"
+    },
+    {
+      "id": "validate",
+      "name": "Validar dados",
+      "icon": "review"
+    },
+    {
+      "id": "notify",
+      "name": "Notificar resultado",
+      "icon": "notify"
+    },
+    {
+      "id": "justify",
+      "name": "Informar justificativa",
+      "icon": "audit"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "association",
+      "from": "requester",
+      "to": "request"
+    },
+    {
+      "type": "association",
+      "from": "reviewer",
+      "to": "approve"
+    },
+    {
+      "type": "association",
+      "from": "reviewer",
+      "to": "refuse"
+    },
+    {
+      "type": "include",
+      "from": "request",
+      "to": "validate"
+    },
+    {
+      "type": "include",
+      "from": "approve",
+      "to": "notify"
+    },
+    {
+      "type": "include",
+      "from": "refuse",
+      "to": "notify"
+    },
+    {
+      "type": "extend",
+      "from": "justify",
+      "to": "request",
+      "condition": "pedido excepcional"
+    }
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "classic",
+    "actorStyle": "stick"
+  }
+}

@@ -17,27 +17,33 @@
   "useCases": [
     {
       "id": "request",
-      "name": "Solicitar acesso"
+      "name": "Solicitar acesso",
+      "icon": "request"
     },
     {
       "id": "approve",
-      "name": "Aprovar acesso"
+      "name": "Aprovar acesso",
+      "icon": "approve"
     },
     {
       "id": "refuse",
-      "name": "Recusar acesso"
+      "name": "Recusar acesso",
+      "icon": "reject"
     },
     {
       "id": "validate",
-      "name": "Validar dados"
+      "name": "Validar dados",
+      "icon": "review"
     },
     {
       "id": "notify",
-      "name": "Notificar resultado"
+      "name": "Notificar resultado",
+      "icon": "notify"
     },
     {
       "id": "justify",
-      "name": "Informar justificativa"
+      "name": "Informar justificativa",
+      "icon": "audit"
     }
   ],
   "relationships": [
@@ -77,5 +83,11 @@
       "to": "request",
       "condition": "pedido excepcional"
     }
-  ]
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "expressive",
+    "icons": true,
+    "actorStyle": "avatar"
+  }
 }

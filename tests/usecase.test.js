@@ -16,7 +16,7 @@ test('usecase accepts explicit notation without mutation and keeps activity/depl
   for (const path of ['examples/atividades.json', 'examples/simples.json']) validate(JSON.parse(readFileSync(path)));
 });
 const invalid = [
-  ['version', m => m.version = 0], ['system', m => m.system = ''], ['array', m => m.actors = null],
+  ['vertical', m => m.direction = 'horizontal'], ['icon', m => m.useCases[0].icon = '../custom.svg'], ['version', m => m.version = 0], ['system', m => m.system = ''], ['array', m => m.actors = null],
   ['ID duplicado', m => m.useCases[0].id = m.actors[0].id],
   ['campo desconhecido', m => m.useCases[0].x = 50],
   ['name', m => m.actors[0].name = 'A'.repeat(101)],
@@ -38,7 +38,7 @@ for (const [message, mutate] of invalid) test(`usecase rejects ${message}`, () =
   assert.throws(() => validate(source), error => error instanceof InputError && error.message.includes(message));
 });
 
-for (const direction of ['horizontal', 'vertical']) test(`usecase boundary, actor connections, dependency directions and PNG: ${direction}`, async () => {
+for (const direction of ['vertical', undefined]) test(`usecase boundary, actor connections, dependency directions and PNG: ${direction}`, async () => {
   const source = { ...model(), direction }, result = await render(source), second = await render(source);
   assert.deepEqual(result.png, second.png);
   assert.match(result.svg, /data-system="boundary"/u);
@@ -59,8 +59,8 @@ for (const direction of ['horizontal', 'vertical']) test(`usecase boundary, acto
     assert.ok(route, JSON.stringify(relation));
     if (relation.type === 'association') {
       const actor = result.boxes.get(relation.from), start = route.points[0];
-      assert.ok(Math.abs(start.x - actor.x - actor.width / 2 - 22) < 0.1);
-      assert.ok(Math.abs(start.y - actor.y - 38) < 0.1);
+      assert.ok(Math.abs(start.x - actor.x - actor.anchor.x) < 0.1);
+      assert.ok(Math.abs(start.y - actor.y - actor.anchor.y) < 0.1);
     }
     const ellipse = result.boxes.get(relation.to), end = route.points.at(-1);
     const equation = ((end.x - ellipse.x - ellipse.width / 2) / (ellipse.width / 2)) ** 2 + ((end.y - ellipse.y - ellipse.height / 2) / (ellipse.height / 2)) ** 2;
@@ -82,6 +82,45 @@ test('usecase long names and XML remain escaped and inside ellipses', async () =
   for (const c of source.useCases) {
     const box = result.boxes.get(c.id); assert.ok(box.lines.length > 1);
     assert.ok(box.height > 88);
+  }
+});
+
+test('usecase configures avatar/stick independently from color and reserves icon space', async () => {
+  const source = model(), visual = await render(source);
+  assert.ok(visual.height > visual.width);
+  assert.match(visual.svg, /data-actor-style="avatar"/u);
+  assert.match(visual.svg, /radialGradient/u);
+  assert.match(visual.svg, /data-icon="approve"/u);
+  for (const presentation of [{ theme: 'classic' }, { theme: 'expressive', actorStyle: 'stick', icons: false }, { theme: 'classic', actorStyle: 'avatar', icons: true }]) {
+    const result = await render({ ...source, presentation });
+    assert.match(result.svg, new RegExp(`data-actor-style="${presentation.actorStyle ?? 'stick'}"`, 'u'));
+    assert.deepEqual(result.routes.map(r => [r.from, r.to]), visual.routes.map(r => [r.from, r.to]));
+    if (presentation.icons === false || presentation.theme === 'classic' && presentation.icons !== true) assert.doesNotMatch(result.svg, /data-icon=/u);
+    for (const actor of source.actors) assert.ok(result.svg.includes(`>${actor.name}</text>`));
+  }
+  for (const presentation of [null, { actorStyle: 'unknown' }, { theme: 'unknown' }, { icons: 'true' }, { font: 'custom' }]) assert.throws(() => validate({ ...source, presentation }), InputError);
+});
+
+test('usecase automatic vertical columns avoid bodies and labels for dense and long models', async () => {
+  const source = model();
+  for (let i = 0; i < 8; i++) {
+    source.useCases.push({ id: `extra${i}`, name: `Analisar solicitação adicional ${i} com informações complementares`, icon: 'review' });
+    source.relationships.push({ type: 'association', from: 'reviewer', to: `extra${i}` });
+  }
+  const result = await render(source);
+  const cases = source.useCases.map(c => result.boxes.get(c.id));
+  assert.equal(new Set(cases.map(c => c.x)).size, 1);
+  const labels = result.graph.edges.flatMap(e => e.labels);
+  for (const [i, a] of labels.entries()) for (const b of labels.slice(i + 1)) {
+    assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, 'dependency labels overlap');
+  }
+  for (const route of result.routes) for (let j = 1; j < route.points.length; j++) {
+    const a = route.points[j - 1], b = route.points[j];
+    for (const box of cases) {
+      const horizontalInside = Math.abs(a.y - b.y) < 0.1 && a.y > box.y + 1 && a.y < box.y + box.height - 1 && Math.max(a.x, b.x) > box.x + 1 && Math.min(a.x, b.x) < box.x + box.width - 1;
+      const verticalInside = Math.abs(a.x - b.x) < 0.1 && a.x > box.x + 1 && a.x < box.x + box.width - 1 && Math.max(a.y, b.y) > box.y + 1 && Math.min(a.y, b.y) < box.y + box.height - 1;
+      assert.ok(!horizontalInside && !verticalInside, `${route.from} → ${route.to}: body crossing`);
+    }
   }
 });
 

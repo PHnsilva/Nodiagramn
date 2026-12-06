@@ -40,9 +40,7 @@ export function positions(graph) {
 // Project a rectangular ELK endpoint onto the actual ellipse/diamond boundary,
 // preserving the axis of the adjacent segment.
 export function boundary(point, neighbor, box, type) {
-  // ELK places EAST ports on the actor's layout box. Extend the first segment
-  // to the stick figure's hand, keeping it away from the name below the feet.
-  if (type === 'actor') return { x: box.x + box.width / 2 + 22, y: box.y + 38 };
+  if (type === 'actor') return { x: box.x + box.anchor.x, y: box.y + box.anchor.y };
   if (!['decision', 'merge', 'usecase'].includes(type)) return point;
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2, rx = box.width / 2, ry = box.height / 2;
   if (Math.abs(point.x - neighbor.x) < 1) {
@@ -67,9 +65,9 @@ export function paths(graph, boxes, data, relations) {
         if (section.incomingShape === rel.from || !section.incomingSections?.length) points[0] = boundary(points[0], points[1], boxes.get(rel.from), data.get(rel.from)?.type);
         const last = points.length - 1;
         if (section.outgoingShape === rel.to || !section.outgoingSections?.length) points[last] = boundary(points[last], points[last - 1], boxes.get(rel.to), data.get(rel.to)?.type);
-        const dashed = ['include', 'extend'].includes(rel.type);
-        strokes.push(`<path data-flow="${edge.id}" d="${points.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ')}" fill="none" stroke="#526b7e" stroke-width="1.6"${dashed ? ' stroke-dasharray="6 4"' : ''}/>`);
-        if (rel.type !== 'association' && (!section.outgoingSections?.length)) strokes.push(`<path data-arrow="${edge.id}" d="${arrowHead(points)}" fill="none" stroke="#526b7e" stroke-width="1.6"/>`);
+        const dashed = ['include', 'extend'].includes(rel.type), color = rel.color ?? '#526b7e';
+        strokes.push(`<path data-flow="${edge.id}" d="${points.map((p, i) => `${i ? 'L' : 'M'}${p.x},${p.y}`).join(' ')}" fill="none" stroke="${color}" stroke-width="1.6"${dashed ? ' stroke-dasharray="6 4"' : ''}/>`);
+        if (rel.type !== 'association' && (!section.outgoingSections?.length)) strokes.push(`<path data-arrow="${edge.id}" d="${arrowHead(points)}" fill="none" stroke="${color}" stroke-width="1.6"/>`);
         routes.push({ from: rel.from, to: rel.to, points });
       }
       for (const entry of edge.labels ?? []) {
