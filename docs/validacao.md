@@ -1,5 +1,7 @@
 # Validação 0.2.0 — implantação horizontal e tecnologias
 
+Validação da configuração global de finalidade/agrupamento da issue #37: [relatório específico](validacao-finalidades.md), com testes, menu, imagens e medições das três notações. Este documento mantém os resultados da rodada visual de implantação.
+
 Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
 
 ## Ambiente e procedimento

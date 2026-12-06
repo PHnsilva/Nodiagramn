@@ -2,6 +2,8 @@
 
 O autor escolhe a dimensão da visão; a ferramenta não deduz arquitetura pelo número de serviços.
 
+A [configuração global por finalidade](finalidades.md) recomenda estratégias, mantém alternativas e permite selecionar recortes declarados no modelo. O contrato `groups` abaixo permanece válido para uma divisão fixa.
+
 | Pergunta | Escolha recomendada |
 | --- | --- |
 | Quais objetivos o sistema oferece? | Casos de uso por processo de negócio ou capacidade. |

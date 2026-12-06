@@ -124,6 +124,8 @@ Exemplo: `Erro: relationships[0].to: referência "api" ausente.` Se `node` ou `n
 
 ## Testar e medir
 
+A configuração global de finalidade e agrupamento tem [menu para pessoas e comandos/JSON para agentes](docs/finalidades.md). Use `node bin/nodiagranm.js config` para escolher entre as quatro finalidades; os agrupamentos recomendados aparecem em destaque e todas as alternativas continuam disponíveis. `node bin/nodiagranm.js options --purpose objectives --json` consulta sem gravar. `view` e `--purpose`/`--grouping` permitem escolhas por diagrama/execução, compartilhadas pelas três notações e extensíveis às próximas.
+
 ```powershell
 node --test tests/*.test.js
 node scripts/benchmark.js
