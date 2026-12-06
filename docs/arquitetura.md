@@ -51,5 +51,6 @@ A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com
 `presentation` seleciona o preset `expressive` (cores e ícones) ou `classic` (sóbrio). `icons` sobrescreve o padrão do tema. `uml-style.js` valida as preferências e contém paletas e vetores originais; ações recebem ícones explícitos e espaço próprio antes da composição do texto. Atividades usa vertical na ausência de `direction`; a alternativa horizontal permanece. Nenhuma dessas preferências modifica os validadores do fluxo ou o C4.
 
 
-A tipografia UML usa Source Sans 3 Black, peso 900, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+A tipografia UML usa Source Sans 3 Black, peso 900, com ações e atores em 18 unidades, casos em 20 e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+
 

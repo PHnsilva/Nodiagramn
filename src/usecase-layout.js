@@ -1,4 +1,4 @@
-import { wrap } from './render.js';
+import { umlWrap } from './uml-type.js';
 import { label } from './uml-render.js';
 
 function tracks(links, interval) {
@@ -31,11 +31,11 @@ function orderCases(model) {
 export function useCaseLayout(model, style) {
   const actorIds = new Set(model.actors.map(a => a.id));
   const relations = model.relationships.map(r => r.type === 'association' && !actorIds.has(r.from) ? { ...r, from: r.to, to: r.from } : { ...r });
-  const systemTitle = wrap(model.system, style.icons ? 244 : 280, 16, 700), header = 24 + systemTitle.length * 21;
+  const systemTitle = umlWrap(model.system, style.icons ? 264 : 300, 18), header = 26 + systemTitle.length * 23;
   let y = header + 30;
   const cases = orderCases(model).map(c => {
-    const lines = wrap(c.name, style.icons ? 156 : 180, 14, 700), height = Math.max(96, lines.length * 32 + 36);
-    const node = { ...c, type: 'usecase', width: 260, height, x: 30, y, lines };
+    const lines = umlWrap(c.name, style.icons ? 184 : 216, 20), height = Math.max(116, lines.length * 40 + 44);
+    const node = { ...c, type: 'usecase', width: 280, height, x: 30, y, lines };
     y += height + 48; return node;
   });
   const byId = new Map(cases.map(c => [c.id, c]));
@@ -43,9 +43,9 @@ export function useCaseLayout(model, style) {
   let actorBottom = 0;
   const actors = model.actors.map((a, index) => {
     const linked = relations.filter(r => r.type === 'association' && r.from === a.id);
-    const lines = wrap(a.name, 140, 14, 700);
-    return { ...a, index, type: 'actor', width: 176, height: 160 + lines.length * 19, x: 24,
-      desiredY: linked.reduce((sum, r) => sum + cy(r.to), 0) / linked.length - 90, lines, anchor: { x: 122, y: 90 } };
+    const lines = umlWrap(a.name, 164, 18);
+    return { ...a, index, type: 'actor', width: 196, height: 176 + lines.length * 23, x: 24,
+      desiredY: linked.reduce((sum, r) => sum + cy(r.to), 0) / linked.length - 90, lines, anchor: { x: 132, y: 90 } };
   });
   for (const a of [...actors].sort((a, b) => a.desiredY - b.desiredY || a.index - b.index)) {
     a.y = Math.max(24, a.desiredY, actorBottom + 24); actorBottom = a.y + a.height;
@@ -57,12 +57,12 @@ export function useCaseLayout(model, style) {
   const dependencyTracks = tracks(dependencies, r => [cy(r.from), cy(r.to)]);
   const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
   const railWidth = Math.max(90, ...[...labels.values()].map(l => l.width)) + 30;
-  const systemX = 200 + 48 + associationTracks * 18, caseRight = systemX + 290;
-  const systemWidth = 320 + dependencyTracks * railWidth;
+  const systemX = 220 + 48 + associationTracks * 18, caseRight = systemX + 310;
+  const systemWidth = 340 + dependencyTracks * railWidth;
   const edges = relations.map((r, i) => {
     let points, edgeLabels = [];
     if (r.type === 'association') {
-      const a = actorMap.get(r.from), start = { x: a.x + a.anchor.x, y: a.y + a.anchor.y }, rail = 218 + r.track * 18;
+      const a = actorMap.get(r.from), start = { x: a.x + a.anchor.x, y: a.y + a.anchor.y }, rail = 238 + r.track * 18;
       points = [start, { x: rail, y: start.y }, { x: rail, y: cy(r.to) }, { x: systemX + 30, y: cy(r.to) }];
       r.color = style.theme === 'classic' ? '#42566a' : ['#326cbb', '#a46a14', '#27734c', '#7750a5'][a.index % 4];
     } else {

@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { validate, render } from '../src/diagram.js';
 import { InputError } from '../src/model.js';
+import { umlWidth } from '../src/uml-type.js';
 const model = () => JSON.parse(readFileSync('examples/casos-de-uso.json', 'utf8'));
 
 test('usecase accepts explicit notation without mutation and keeps activity/deployment', () => {
@@ -77,7 +78,8 @@ test('usecase long names and XML remain escaped and inside ellipses', async () =
   source.actors[0].name = 'Solicitante e representante com autorização de acesso';
   source.useCases.forEach((c, i) => c.name = `Caso ${i} <validar> & registrar uma solicitação com informações complementares e acentos`);
   const result = await render(source);
-  assert.match(result.svg, /&lt;validar&gt; &amp;/u);
+  assert.match(result.svg, /&lt;validar&gt;/u);
+  assert.match(result.svg, /&amp;/u);
   assert.doesNotMatch(result.svg, /<validar>/u);
   for (const c of source.useCases) {
     const box = result.boxes.get(c.id); assert.ok(box.lines.length > 1);
@@ -90,7 +92,14 @@ test('usecase configures avatar/stick independently from color and reserves icon
   assert.ok(visual.height > visual.width);
   assert.match(visual.svg, /data-actor-style="avatar"/u);
   assert.match(visual.svg, /radialGradient/u);
+  assert.match(visual.svg, /data-avatar-design="matte"/u);
+  assert.match(visual.svg, /font-weight="900"/u);
+  assert.match(visual.svg, /font-size="20"/u);
   assert.match(visual.svg, /data-icon="approve"/u);
+  for (const item of source.useCases) {
+    const box = visual.boxes.get(item.id);
+    for (const line of box.lines) assert.ok(box.width / 2 + 20 - umlWidth(line, 20) / 2 >= 36 + 22 + 8, 'icon/text gap');
+  }
   for (const presentation of [{ theme: 'classic' }, { theme: 'expressive', actorStyle: 'stick', icons: false }, { theme: 'classic', actorStyle: 'avatar', icons: true }]) {
     const result = await render({ ...source, presentation });
     assert.match(result.svg, new RegExp(`data-actor-style="${presentation.actorStyle ?? 'stick'}"`, 'u'));

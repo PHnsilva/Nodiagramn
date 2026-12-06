@@ -18,7 +18,7 @@
     {
       "id": "request",
       "name": "Solicitar acesso",
-      "icon": "request"
+      "icon": "access"
     },
     {
       "id": "approve",

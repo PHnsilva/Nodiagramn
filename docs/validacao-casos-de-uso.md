@@ -18,7 +18,7 @@ Testes geométricos verificam extremidades na elipse, conexão no contorno do av
 
 ## Inspeção visual
 
-Foram inspecionados o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png), ambos em coluna vertical (1440×1677). No visual, atores usam avatares com volume; no clássico, palitos. As associações ficam à esquerda, com atores próximos dos objetivos associados, e include/extend usam canais à direita. Casos têm cores por ícone explícito, sem inferência de nomes. Textos, ícones, estereótipos e condições sem cortes ou sobreposição observada nos exemplos. O esquema em coluna não indica ordem de execução.
+Foram inspecionados o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png), em coluna vertical: visual 1572×1898 e clássico 1572×1886. No visual, atores usam avatares com volume; no clássico, palitos. As associações ficam à esquerda, com atores próximos dos objetivos associados, e include/extend usam canais à direita. Casos têm cores por ícone explícito, sem inferência de nomes. Textos, ícones, estereótipos e condições sem cortes ou sobreposição observada nos exemplos. O esquema em coluna não indica ordem de execução.
 
 A composição vertical permite conferir nomes e símbolos com menos redução que a anterior; detalhes dos rótulos ainda podem exigir abrir o PNG original. Diagramas extensos demandam rolagem. Não se promete ausência universal de cruzamentos de relações em grafos arbitrários.
 
@@ -51,3 +51,5 @@ Amostras completas em [benchmark-casos-de-uso.json](benchmark-casos-de-uso.json)
 O comando instalado por usuário executou `--check` e gerou ambos os exemplos UML a partir de outro diretório. Não se repetiu instalação limpa: o vínculo existente usa este checkout e o lockfile anterior. Nenhuma dependência, API, infraestrutura ou cobrança adicional. Avisos de terceiros e UNLICENSED preservados.
 
 Implementa somente o subconjunto documentado de UML: sem generalização, pontos de extensão nomeados, execução de tokens ou validação semântica de requisitos. PNGs precisam de revisão pelo autor. Exemplos públicos são sintéticos, sem dados corporativos ou caminhos pessoais. Este PR depende do PR de atividades #32, que depende da versão visual #31; merges seguem decisão explícita de Pedro.
+
+A revisão de legibilidade usa o arquivo Source Sans 3 Black original (900), com casos em 20 unidades, nomes de atores em 18 e relações em 14. Testes verificam a distância entre marcas e letras com as novas métricas. O avatar foi redesenhado com rosto, cabelo, roupa fosca e profundidade discreta, mantendo a conexão fora do nome. Foram inspecionados os PNGs visual e clássico; exemplos genéricos usam ícones de acesso/permissão e revisão, sem afirmar uso de Microsoft ou outro provedor. As paletas e relações anteriores foram preservadas; as dimensões se adaptam à fonte maior.
