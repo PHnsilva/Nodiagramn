@@ -4,7 +4,7 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3, i3-10100F e 15,86 GiB de RAM. V
 
 ## Testes e inspeção
 
-`node --test tests/*.test.js`: **90 testes aprovados, zero falhas**. Inclui os 67 testes anteriores e 23 novos: entrada sem mutação, seletor explícito/legado, referências, limites, guardas, graus de controle, ciclos de retrabalho, raias, repetibilidade nas duas orientações, pontas nos losangos, ortogonalidade, contenção, cabeçalho de raia com controle pequeno, CLI offline e preservação da saída em falhas. Um caso inválido sem guarda de decisão retorna código 2 e mantém o PNG anterior.
+`node --test tests/*.test.js`: **92 testes aprovados, zero falhas**. Inclui os 67 testes anteriores e 25 novos: entrada sem mutação, seletor explícito/legado, referências, limites, guardas, graus de controle, ciclos de retrabalho, raias, repetibilidade nas duas orientações, pontas nos losangos, ortogonalidade, contenção, cabeçalho de raia com controle pequeno, CLI offline e preservação da saída em falhas. Um caso inválido sem guarda de decisão retorna código 2 e mantém o PNG anterior.
 
 O [exemplo sintético](../examples/atividades.png) agora usa vertical por padrão, com raias em tons distintos, decisão âmbar e ícones explícitos nas ações. O [preset clássico](../examples/atividades-classico.png) preserva a alternativa sóbria. Foram conferidos os dois PNGs e a alternativa horizontal: sem cortes ou sobreposição entre ícones e nomes observados. A região dos ícones é reservada antes da quebra de texto. Não implementa regiões de exception handler.
 
@@ -42,3 +42,5 @@ Revisão tipográfica: Inter SemiBold original do projeto Inter, peso 600, com n
 No exemplo de concessão de acesso, provision usa uma chave para representar habilitação de acesso, em vez de um cubo de infraestrutura.
 
 A apresentação atual usa Inter 4.1, regular 400 e seminegrito 600, substituindo a fonte de peso 900. Arquivos estáticos e licença OFL foram preservados. As métricas são do mesmo peso desenhado, inclusive em resumos e rodapés. Exemplos inspecionados com texto de apoio regular e nomes seminegritos.
+
+A versão atual declara sistemas responsáveis por ID, com logo local de Microsoft Entra ID, PostgreSQL e marcas textuais dos serviços sintéticos. Autenticar e solicitar permissão são ações distintas. Microsoft Entra ID autentica/provisiona; Portal Aurora analisa; Auditoria Aurora registra; Notificações Aurora comunica. Não há marca genérica inferida para ação sem icon/system. Rodapés reservados e nomes de sistemas foram inspecionados. Os termos originais Microsoft foram preservados; nenhuma integração remota é executada.

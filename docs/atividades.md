@@ -49,3 +49,7 @@ IDs usam letra inicial e até 64 caracteres alfanuméricos, `_` ou `-`. Campos d
 Sem `direction`, atividades usa vertical. `direction: "horizontal"` continua disponível explicitamente, independentemente do tema. As opções de apresentação pertencem somente às notações UML; C4 mantém seu contrato e visual anteriores.
 
 A tipografia UML usa Inter SemiBold, peso 600, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+
+## Sistemas responsáveis e tecnologias explícitas
+
+`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` escolhe `entra`, `azure`, `vue`, `postgresql`, `rabbitmq`, `ionic` ou `capacitor`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.

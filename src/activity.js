@@ -1,13 +1,15 @@
 import { common, object, text, list, id, fail, reachable } from './uml-model.js';
 import { validateIcon } from './uml-style.js';
+import { validateSystems, validateSystemReference } from './uml-systems.js';
 
 export function validateActivity(model) {
-  common(model, ['lanes', 'nodes', 'flows']);
+  common(model, ['lanes', 'nodes', 'flows', 'systems']);
   if (model.diagram !== 'activity') fail('diagram: use activity.');
   list(model.lanes === undefined ? [] : model.lanes, 'lanes', 0, 12);
   list(model.nodes, 'nodes', 3, 80);
   list(model.flows, 'flows', 2, 160);
   const ids = new Set(), lanes = new Set();
+  const systems = validateSystems(model.systems, ids);
   (model.lanes ?? []).forEach((lane, i) => {
     object(lane, `lanes[${i}]`, ['id', 'name']);
     id(lane.id, `lanes[${i}].id`, ids); lanes.add(lane.id);
@@ -16,11 +18,13 @@ export function validateActivity(model) {
   const nodes = new Map();
   model.nodes.forEach((node, i) => {
     const path = `nodes[${i}]`;
-    object(node, path, ['id', 'type', 'name', 'lane', 'icon']);
+    object(node, path, ['id', 'type', 'name', 'lane', 'icon', 'system']);
     id(node.id, `${path}.id`, ids);
     if (!['initial', 'final', 'action', 'decision', 'merge', 'fork', 'join'].includes(node.type)) fail(`${path}.type: use initial, final, action, decision, merge, fork ou join.`);
     validateIcon(node.icon, `${path}.icon`);
     if (node.icon !== undefined && node.type !== 'action') fail(`${path}.icon: disponível somente em action.`);
+    validateSystemReference(node, path, systems);
+    if (node.system !== undefined && node.type !== 'action') fail(`${path}.system: disponível somente em action.`);
     text(node.name, `${path}.name`, node.type === 'action' || node.type === 'decision', 100);
     if (!['action', 'decision'].includes(node.type) && node.name !== undefined) fail(`${path}.name: nó de controle sem nome; use label no fluxo.`);
     if (lanes.size ? !lanes.has(node.lane) : node.lane !== undefined) fail(`${path}.lane: raia ausente ou inválida.`);
