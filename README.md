@@ -8,7 +8,9 @@ O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout 
 
 O exemplo enriquecido inclui contexto de uso e tecnologias escolhidas explicitamente. Abra o PNG para ler os detalhes; diagramas amplos exigem ampliação em um PR. A alternativa [vertical](examples/tecnologias-vertical.png) usa o mesmo conteúdo.
 
-O tema combina componentes técnicos com formas próprias e logos, cabeçalho enxuto, fonte proporcional, grupos em tons suaves e sombra discreta. Nomes e responsabilidades ficam visíveis; descrições adicionais são opcionais. As cores apoiam a hierarquia visual e os status também aparecem por escrito.
+O tema combina componentes técnicos com formas próprias e logos, cabeçalho enxuto, fonte proporcional, grupos em tons suaves e profundidade por silhueta traseira. Nomes e responsabilidades ficam visíveis; descrições adicionais são opcionais. As cores apoiam a hierarquia visual e os status também aparecem por escrito.
+
+A tipografia usa Source Sans 3: corpo seminegrito e títulos em negrito, com os arquivos incluídos na instalação. Logos únicos acompanham o título do componente ou da hospedagem. Stacks com vários logos usam etiquetas com nome junto à descrição da tecnologia. O volume vem de uma camada posterior deslocada, sem alterar as proporções das formas. A renderização confere os limites de letras e marcas para rejeitar sobreposição antes da gravação do PNG.
 
 As dimensões variam automaticamente por função e conteúdo: fila em faixa horizontal fina, mobile estreito e vertical, banco compacto e web mais larga. Na fila, função e tecnologia compartilham uma linha e os logos ficam no cabeçalho. Descrições maiores fazem a forma crescer, sem coordenadas ou tamanhos manuais no modelo.
 

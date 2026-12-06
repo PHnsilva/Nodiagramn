@@ -6,9 +6,11 @@ import { fileURLToPath } from 'node:url';
 import { validate, InputError } from './model.js';
 import opentype from 'opentype.js';
 
-const FONT = fileURLToPath(new URL('../assets/NotoSans-Regular.ttf', import.meta.url));
-const fontMetrics = opentype.loadSync(FONT);
-export const textWidth = (value, size = 14) => fontMetrics.getAdvanceWidth(value, size);
+const FONT = fileURLToPath(new URL('../assets/SourceSans3-Semibold.ttf', import.meta.url));
+const BOLD_FONT = fileURLToPath(new URL('../assets/SourceSans3-Bold.ttf', import.meta.url));
+const fontMetrics = opentype.loadSync(FONT), boldMetrics = opentype.loadSync(BOLD_FONT);
+export const textWidth = (value, size = 14, weight = 600) => (weight >= 700 ? boldMetrics : fontMetrics).getAdvanceWidth(value, size);
+const overlaps = (a, b) => Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 0.1 && Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 0.1;
 const WIDTH = 244;
 const logos = new Map(Object.entries(technologyIcons).map(([key, value]) => [key, readFileSync(new URL('../assets/icons/' + value.file, import.meta.url), 'utf8')]));
 function logo(key, x, y, size = 28) {
@@ -25,16 +27,16 @@ const colors = { publicado: '#24654c', pendente: '#8b570d', proposto: '#63528d' 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 
 // Measure the bundled font itself; proportional letters do not have a fixed advance.
-export function wrap(value, width, size = 14) {
+export function wrap(value, width, size = 14, weight = 600) {
   if (!value) return [];
   const lines = [];
   for (const paragraph of value.trim().split(/\n/u)) {
     let line = '';
     for (const word of paragraph.trim().split(/\s+/u)) {
-      if (line && textWidth(line + ' ' + word, size) > width) { lines.push(line); line = ''; }
+      if (line && textWidth(line + ' ' + word, size, weight) > width) { lines.push(line); line = ''; }
       if (line) line += ' ';
       for (const char of word) {
-        if (line && textWidth(line + char, size) > width) { lines.push(line); line = ''; }
+        if (line && textWidth(line + char, size, weight) > width) { lines.push(line); line = ''; }
         line += char;
       }
     }
@@ -47,30 +49,57 @@ function blocks(item, group = false) {
   const queue = !group && item.role === 'queue';
   const profiles = { queue: [300, 360], web: [256, 304], mobile: [164, 188], database: [180, 216], user: [152, 196] };
   const [minWidth, maxWidth] = profiles[item.role] ?? [180, WIDTH];
-  const natural = Math.max(textWidth(item.name, 16) + 58, textWidth(item.technology ?? '', 12) + 32, textWidth(item.responsibility ?? '', 14) + 32);
+  const natural = Math.max(textWidth(item.name, 16, 700) + 58, textWidth(item.technology ?? '', 12) + 32, textWidth(item.responsibility ?? '', 14) + 32);
   const nodeWidth = group ? WIDTH : Math.ceil(Math.min(maxWidth, Math.max(minWidth, natural)));
   const width = nodeWidth - (queue ? 64 : 32);
-  const logoSpace = queue ? (item.icons?.length ?? 0) * 30 : 0;
+  const multiple = (item.icons?.length ?? 0) > 1;
   const sections = [
-    { lines: wrap(item.name, Math.max(60, width - 28 - logoSpace), queue ? 15 : 16), size: queue ? 15 : 16, color: '#20364b' },
-    { lines: wrap(queue ? ['Fila', item.technology].filter(Boolean).join(' · ') : item.role ? roles[item.role] : item.typeLabel, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
-    { lines: wrap(queue ? undefined : item.technology, width, 12), size: 12, color: '#526578' },
+    { lines: wrap(item.name, Math.max(60, width - 28), queue ? 15 : 16, 700), size: queue ? 15 : 16, color: '#20364b' },
+    { stack: queue || !item.technology, lines: wrap(queue ? ['Fila', item.technology].filter(Boolean).join(' · ') : item.role ? roles[item.role] : item.typeLabel, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
+    { stack: true, lines: wrap(queue ? undefined : item.technology, width, 12), size: 12, color: '#526578' },
     { lines: wrap(group ? item.description : item.responsibility, width, queue ? 12 : 14), size: queue ? 12 : 14, color: '#263e50' },
     { lines: wrap(item.details, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
     { lines: item.status ? [item.status] : [], size: queue ? 11 : 12, color: colors[item.status] }
   ].filter(section => section.lines.length);
   const topInset = !group && ['database', 'web', 'mobile'].includes(item.role) ? 30 : 0;
   let y = (queue ? 10 : 18) + topInset;
+  const badges = [];
   sections.forEach((section, i) => {
     section.y = y;
     y += section.lines.length * (section.size + (queue ? 3 : 5)) + (i === 0 ? 4 : queue ? 2 : 3);
+    if (multiple && section.stack) {
+      let bx = 0, by = y + 2;
+      for (const key of item.icons) {
+        const label = key === 'azure' ? 'Azure' : technologyIcons[key].name;
+        const badgeWidth = Math.ceil(textWidth(label, 11) + 34);
+        if (bx && bx + badgeWidth > width) { bx = 0; by += 28; }
+        badges.push({ key, label, x: bx, y: by, width: badgeWidth });
+        bx += badgeWidth + 6;
+      }
+      y = by + 32;
+    }
   });
-  const height = y + (queue ? 10 : 12) + (!queue && item.icons?.length ? 36 : 0);
-  return { sections, topInset, width: nodeWidth, height: item.role === 'mobile' && !group ? Math.max(nodeWidth * 1.55, height + 32) : height };
+  const height = y + (queue ? 10 : 12);
+  const inset = queue ? 32 : 16;
+  const headerIcon = { x: inset, y: (queue ? 8 : 14) + topInset, width: item.icons?.length === 1 ? (queue ? 18 : 22) : 18, height: item.icons?.length === 1 ? (queue ? 18 : 22) : 20, key: item.icons?.length === 1 ? item.icons[0] : undefined };
+  const textRegions = sections.flatMap((section, i) => {
+    section.x = i === 0 ? inset + 26 : inset;
+    section.weight = i === 0 ? 700 : 600;
+    section.lineHeight = section.size + (queue ? 3 : 5);
+    return section.lines.map((line, index) => {
+      const box = (section.weight === 700 ? boldMetrics : fontMetrics).getPath(line, section.x, section.y + section.size - 2 + index * section.lineHeight, section.size).getBoundingBox();
+      return { x: box.x1, y: box.y1, width: box.x2 - box.x1, height: box.y2 - box.y1 };
+    });
+  });
+  const iconRegions = [headerIcon, ...badges.map(badge => ({ x: inset + badge.x, y: badge.y, width: badge.width, height: 24 }))];
+  if (textRegions.some(text => iconRegions.some(mark => overlaps(text, mark)))) throw new InputError(`${item.name}: colisão entre ícone e texto no componente.`);
+  if (iconRegions.some((mark, index) => iconRegions.slice(index + 1).some(other => overlaps(mark, other)))) throw new InputError(`${item.name}: colisão entre ícones no componente.`);
+  return { sections, badges, headerIcon, textRegions, iconRegions, topInset, width: nodeWidth, height: item.role === 'mobile' && !group ? Math.max(nodeWidth * 1.55, height + 32) : height };
 }
 
-function textLines(lines, x, y, size, color, extra = '', lineHeight = size + 5) {
-  return lines.map((line, i) => `<text x="${x}" y="${y + i * lineHeight}" font-size="${size}" fill="${color}" ${extra}>${escape(line)}</text>`).join('');
+function textLines(lines, x, y, size, color, extra = '', lineHeight = size + 5, weight = 600) {
+  const family = weight >= 700 ? 'Source Sans 3' : 'Source Sans 3 Semibold';
+  return lines.map((line, i) => `<text x="${x}" y="${y + i * lineHeight}" font-family="${family}" font-weight="${weight}" font-size="${size}" fill="${color}" ${extra}>${escape(line)}</text>`).join('');
 }
 
 function icon(type, x, y) {
@@ -183,7 +212,7 @@ export async function layout(model) {
 
 export async function render(model) {
   const { graph, metadata } = await layout(model);
-  const titleLines = wrap(model.title, Math.max(graph.width, 340) - 32, 20);
+  const titleLines = wrap(model.title, Math.max(graph.width, 340) - 32, 20, 700);
   const summaryLines = wrap(model.summary, Math.max(graph.width, 372) - 32, 13);
   const header = 46 + titleLines.length * 25 + summaryLines.length * 18;
   const width = Math.ceil(Math.max(graph.width, 372));
@@ -213,17 +242,21 @@ export async function render(model) {
       const palette = { web: ['#f0f6ff', '#2879d8'], mobile: ['#f0faf6', '#23836b'], queue: ['#fff6e9', '#db861b'], database: ['#f6f2fc', '#8056af'] };
       const fill = group ? ['#f4f8fb', '#f1f8f5', '#f3f5fa', '#f6f3fa'][depth % 4] : palette[item.role]?.[0] ?? (item.type === 'external' ? '#fff6e8' : '#ffffff');
       const stroke = item.status ? colors[item.status] : group ? '#93afa7' : palette[item.role]?.[1] ?? '#6c8ba1';
-      if (!group) shapes.push(`<g transform="translate(3,4)" opacity="0.10">${elementShape(item.role, x, y, node.width, node.height, '#20364b', 'none')}</g>`);
+      if (!group) shapes.push(`<g data-depth="extrusion" transform="translate(5,6)">${elementShape(item.role, x, y, node.width, node.height, '#c8d4df', '#8296a8')}</g>`);
       shapes.push(elementShape(group ? 'group' : item.role, x, y, node.width, node.height, fill, stroke, item.status === 'proposto' || item.type === 'external'));
       const foreground = group ? headers : shapes;
       const inset = !group && item.role === 'queue' ? 32 : 16;
       // Cover only the text area, keeping the connection visible alongside the header.
       if (group) headers.push(`<rect x="${x + 8}" y="${y + 8}" width="${WIDTH - 8}" height="${item.content.height - 16}" rx="4" fill="${fill}"/>`);
-      foreground.push(icon(item.role ?? item.type, x + inset, y + 15 + item.content.topInset));
-      for (const [i, key] of (item.icons ?? []).entries()) foreground.push(!group && item.role === 'queue'
-        ? logo(key, x + node.width - 18 - (item.icons.length - i) * 30, y + 8, 24)
-        : logo(key, x + inset + i * 38, y + item.content.height - 42 - (!group && item.role === 'mobile' ? 24 : 0)));
-      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + (section === item.content.sections[0] ? inset + 26 : inset), y + section.y + section.size - 2, section.size, section === item.content.sections[0] ? (group ? '#23745f' : stroke) : section.color, '', section.size + (!group && item.role === 'queue' ? 3 : 5)));
+      const mark = item.content.headerIcon;
+      foreground.push(mark.key
+        ? logo(mark.key, x + mark.x, y + mark.y, mark.width)
+        : icon(item.role ?? item.type, x + mark.x, y + mark.y));
+      for (const badge of item.content.badges) {
+        const bx = x + inset + badge.x, by = y + badge.y;
+        foreground.push(`<g data-technology-badge="${badge.key}"><rect x="${bx}" y="${by}" width="${badge.width}" height="24" rx="4" fill="#ffffff" stroke="#c0cdda"/>${logo(badge.key, bx + 5, by + 3, 18)}${textLines([badge.label], bx + 27, by + 16, 11, '#20364b')}</g>`);
+      }
+      for (const section of item.content.sections) foreground.push(textLines(section.lines, x + section.x, y + section.y + section.size - 2, section.size, section.weight === 700 ? (group ? '#23745f' : stroke) : section.color, '', section.lineHeight, section.weight));
     }
     for (const edge of node.edges ?? []) {
       // ELK keeps cross-hierarchy edges at root but coordinates in edge.container.
@@ -256,15 +289,15 @@ export async function render(model) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
     <rect width="100%" height="100%" fill="#ffffff"/>
     <rect width="100%" height="4" fill="#103c50"/>
-    <g font-family="Noto Sans">
+    <g font-family="Source Sans 3 Semibold" font-weight="600">
     ${textLines(['DIAGRAMA DE IMPLANTAÇÃO'], 16, 24, 12, '#2879d8')}
-    ${textLines(titleLines, 16, 52, 20, '#20364b')}
+    ${textLines(titleLines, 16, 52, 20, '#20364b', '', 25, 700)}
     ${textLines(summaryLines, 16, 52 + titleLines.length * 25, 13, '#526578')}
     ${shapes.join('')}${arrows.join('')}${headers.join('')}${labels.join('')}
     ${legend.length ? textLines(['Legenda'], 16, legendY + 5, 11, '#526578') : ''}${legendSvg}
     ${textLines(footer, 16, height - 14 - (footer.length - 1) * 15, 10, '#526578')}
     </g></svg>`;
-  const png = new Resvg(svg, { font: { fontFiles: [FONT], loadSystemFonts: false, defaultFontFamily: 'Noto Sans' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
+  const png = new Resvg(svg, { font: { fontFiles: [FONT, BOLD_FONT], loadSystemFonts: false, defaultFontFamily: 'Source Sans 3 Semibold' }, fitTo: { mode: 'zoom', value: 1.5 } }).render().asPng();
   const warnings = width > 1350 ? ['Diagrama amplo: abra o PNG em resolução original para conferir os detalhes.'] : [];
   return { png, svg, graph, width, height, warnings };
 }

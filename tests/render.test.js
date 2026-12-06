@@ -3,6 +3,31 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { render, wrap, arrowHead, elementShape, textWidth, layout } from '../src/render.js';
 const near = (a, b) => Math.abs(a - b) < 0.1;
+test('technology marks stay attached to headers or named badges without covering glyphs', async () => {
+  const source = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
+  const intersects = (a, b) => a.x < b.x + b.width - 0.1 && b.x < a.x + a.width - 0.1 && a.y < b.y + b.height - 0.1 && b.y < a.y + a.height - 0.1;
+  for (const direction of ['horizontal', 'vertical']) for (const longTitle of [false, true]) {
+    const model = structuredClone(source);
+    model.direction = direction;
+    if (longTitle) for (const instance of model.instances) {
+      instance.name = 'WWWWWWWW Árvore e integração com confirmação de processamento';
+      instance.details = 'Texto adicional com acentos e múltiplos itens da arquitetura.';
+      instance.icons = ['azure', 'vue', 'rabbitmq', 'postgresql'];
+    }
+    const { metadata } = await layout(model);
+    for (const [id, { content }] of metadata) {
+      for (const text of content.textRegions) for (const mark of content.iconRegions) assert.ok(!intersects(text, mark), `${id}: glyph/mark collision`);
+      for (const mark of content.iconRegions) assert.ok(mark.x >= 0 && mark.y >= 0 && mark.x + mark.width <= content.width && mark.y + mark.height <= content.height, `${id}: mark outside component`);
+    }
+    const mobile = metadata.get('mobile').content;
+    assert.equal(mobile.badges.length, longTitle ? 4 : 3);
+  }
+  const { svg } = await render(source);
+  assert.match(svg, /font-weight="700"/u);
+  assert.match(svg, /font-weight="600"/u);
+  assert.match(svg, /data-technology-badge="ionic"/u);
+  assert.match(svg, /data-depth="extrusion"/u);
+});
 test('component proportions follow role and expand safely for detailed content', async () => {
   const model = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
   const sizes = ({ metadata }) => new Map([...metadata].map(([id, data]) => [id, data.content]));
@@ -82,7 +107,7 @@ for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias
     for (const label of edge.labels) assert.ok(Number.isFinite(label.x) && Number.isFinite(label.y));
     // Protect the SVG translation of edges whose ELK container differs from root.
     const p = edge.sections[0].startPoint;
-    const header = 46 + wrap(model.title, Math.max(first.graph.width, 340) - 32, 20).length * 25 + wrap(model.summary, Math.max(first.graph.width, 372) - 32, 13).length * 18;
+    const header = 46 + wrap(model.title, Math.max(first.graph.width, 340) - 32, 20, 700).length * 25 + wrap(model.summary, Math.max(first.graph.width, 372) - 32, 13).length * 18;
     assert.ok(first.svg.includes(`M${origin.x + p.x},${origin.y + p.y + header}`));
   }
 });

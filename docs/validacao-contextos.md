@@ -15,7 +15,7 @@ Os quatro PNGs foram regenerados com a versão de desenvolvimento 0.2.0 e inspec
 
 ## Testes automatizados
 
-A suíte completa passou com **66 testes, zero falhas**, por `node --test tests/*.test.js`. Os quatro modelos continuam cobrindo contenção, separação de irmãos, extremos das setas nas bordas, ortogonalidade, rótulos, tradução entre grupos e repetição idêntica de PNG. A suíte inclui os modelos anteriores e os novos recursos da [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30), com pessoas, símbolos e logos locais, direção alternativa e rejeição de entradas inválidas.
+A suíte completa passou com **67 testes, zero falhas**, por `node --test tests/*.test.js`. Os quatro modelos continuam cobrindo contenção, separação de irmãos, extremos das setas nas bordas, ortogonalidade, rótulos, tradução entre grupos e repetição idêntica de PNG. A suíte inclui os modelos anteriores e os novos recursos da [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30), com pessoas, símbolos e logos locais, direção alternativa e rejeição de entradas inválidas.
 
 ## Medições 0.2.0
 
@@ -27,10 +27,10 @@ node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cen
 
 | Modelo | Entrada | Mediana | Mín.–máx. | Pico RSS | PNG |
 | --- | ---: | ---: | --- | ---: | --- |
-| comercio | 1435 B | 2037 ms | 1567–2857 ms | 130.5 MiB | 143808 B · 2496×1092 |
-| fila | 1517 B | 1623 ms | 1271–2134 ms | 131.3 MiB | 153784 B · 1994×1230 |
-| sincronizacao | 1521 B | 1484 ms | 1203–2743 ms | 131.4 MiB | 145084 B · 2387×1095 |
-| contingencia | 1396 B | 1604 ms | 1267–2854 ms | 124.4 MiB | 130892 B · 1850×1122 |
+| comercio | 1435 B | 1929 ms | 1258–2369 ms | 139.3 MiB | 136752 B · 2424×1089 |
+| fila | 1517 B | 1216 ms | 1170–2204 ms | 140.3 MiB | 145392 B · 1967×1230 |
+| sincronizacao | 1521 B | 1178 ms | 1117–1962 ms | 141.1 MiB | 135327 B · 2342×1053 |
+| contingencia | 1396 B | 1267 ms | 1117–1868 ms | 133.6 MiB | 127001 B · 1796×1104 |
 
 Todos os cinco PNGs de cada caso tiveram o mesmo hash. Amostras e hashes completos em [benchmark-contextos.json](benchmark-contextos.json), incluindo os dois exemplos enriquecidos na mesma rodada. Cache de disco e carga do sistema não são isolados; não há comparação de melhoria com medições anteriores.
 
