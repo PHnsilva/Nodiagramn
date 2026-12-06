@@ -5,6 +5,7 @@ import { InputError } from './model.js';
 import { validateActivity } from './activity.js';
 import { umlFont, regularFont, umlWidth, umlWrap } from './uml-type.js';
 import { presentation, palette, laneColors, glyph } from './uml-style.js';
+import { systemCaption, systemMark } from './uml-system-mark.js';
 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);
 const fonts = [umlFont, regularFont];
@@ -94,14 +95,17 @@ export async function renderActivity(model) {
   validateActivity(model);
   const style = presentation(model), direction = model.direction ?? 'vertical';
   const data = new Map(model.nodes.map(n => [n.id, n]));
+  const systems = new Map((model.systems ?? []).map(s => [s.id, s]));
   const make = node => {
-    const lines = umlWrap(node.name, node.type === 'decision' ? 120 : style.icons ? 184 : 212);
+    const marked = style.icons && Boolean(node.icon);
+    const lines = umlWrap(node.name, node.type === 'decision' ? 120 : marked ? 184 : 212);
+    const caption = systemCaption(systems.get(node.system), 216, style.icons);
     let width = 28, height = 28;
-    if (node.type === 'action') { width = 244; height = Math.max(70, lines.length * 23 + 30); }
+    if (node.type === 'action') { width = 244; height = Math.max(70, lines.length * 23 + 30) + (caption?.height ?? 0); }
     if (node.type === 'decision') { width = 224; height = Math.max(128, lines.length * 46 + 32); }
     if (node.type === 'merge') width = height = 32;
     if (['fork', 'join'].includes(node.type)) { width = direction === 'vertical' ? 90 : 8; height = direction === 'vertical' ? 8 : 90; }
-    return { id: node.id, width, height, lines };
+    return { id: node.id, width, height, lines, caption };
   };
   let children = model.nodes.map(make);
   if (model.lanes?.length) children = model.lanes.map(lane => {
@@ -132,8 +136,8 @@ export async function renderActivity(model) {
     else if (['decision', 'merge'].includes(n.type)) shape = `<path d="M${cx},${b.y} L${b.x + b.width},${cy} L${cx},${b.y + b.height} L${b.x},${cy} Z" ${shapeStyle}/>`;
     else shape = `<rect x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" rx="14" ${shapeStyle}/>`;
     const lines = b.lines ?? [];
-    const marked = n.type === 'action' && style.icons;
-    shapes.push(`<g data-node="${n.id}" data-type="${n.type}">${shape}${marked ? glyph(n.icon ?? 'action', b.x + 14, cy - 11, stroke) : ''}${text(lines, cx + (marked ? 14 : 0), cy - (lines.length - 1) * 23 / 2 + 6, 18, true, true)}</g>`);
+    const marked = n.type === 'action' && style.icons && Boolean(n.icon), titleCy = cy - (b.caption?.height ?? 0) / 2;
+    shapes.push(`<g data-node="${n.id}" data-type="${n.type}">${shape}${marked ? glyph(n.icon, b.x + 14, titleCy - 11, stroke) : ''}${text(lines, cx + (marked ? 14 : 0), titleCy - (lines.length - 1) * 23 / 2 + 6, 18, true, true)}${systemMark(b.caption, b.x + 14, b.y + b.height - (b.caption?.height ?? 0), stroke, n.id)}</g>`);
   }
   const routes = paths(graph, boxes, data, model.flows);
   return { ...image(model, graph, background.join('') + routes.strokes + shapes.join('') + headers.join('') + routes.labels, 'UML · DIAGRAMA DE ATIVIDADES', 'Nodiagranm · círculo cheio: início · alvo: fim da atividade · losango: decisão/merge · barra: fork/join · [texto]: guarda'), boxes, routes: routes.routes };
