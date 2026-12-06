@@ -133,9 +133,9 @@ O primeiro comando testa também a CLI real. O benchmark executa cinco processos
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
-Planejado, sem implementação neste MVP: [UML de atividades #2](https://github.com/PHnsilva/nodiagranm/issues/2), depois [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+Planejado: [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
