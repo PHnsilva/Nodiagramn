@@ -37,7 +37,7 @@ export function glyph(key, x, y, color = '#326cbb', size = 22) {
     reject: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8M16 8l-8 8"/>',
     notify: '<path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM9 20h6"/>',
     audit: '<path d="M5 3h10l4 4v14H5zM14 3v5h5M8 12h7M8 16h7"/>',
-    provision: '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/>',
+    provision: '<circle cx="8" cy="8" r="5"/><path d="m12 12 9 9M17 17l3-3M19 19l3-3"/>',
     data: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>'
   };
   return `<g data-icon="${key}" transform="translate(${x},${y}) scale(${size / 24})" fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths[key] ?? paths.action}</g>`;

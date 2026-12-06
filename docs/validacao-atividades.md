@@ -38,3 +38,5 @@ O comando instalado por usuário também gerou o exemplo com sucesso. Não se re
 A revisão de apresentação acrescentou testes para presets inválidos, catálogo fechado de ícones, alternância de tema sem mudar relações, orientação vertical padrão e reserva de espaço entre ícone e texto. Raias pequenas respeitam a largura mínima também na orientação vertical. Os dois temas são reproduzíveis sem serviços externos; vetores originais no código próprio.
 
 Revisão tipográfica: Source Sans 3 Black original da Adobe, peso 900, com nomes em 18 unidades e relações em 14. O medidor usa o arquivo Black correspondente ao desenho. `access` representa acesso/permissão; a lupa simples representa revisão. A reserva entre ícone e texto foi testada com a nova fonte e os exemplos regenerados foram inspecionados.
+
+No exemplo de concessão de acesso, provision usa uma chave para representar habilitação de acesso, em vez de um cubo de infraestrutura.
