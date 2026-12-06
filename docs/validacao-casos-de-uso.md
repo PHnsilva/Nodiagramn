@@ -6,7 +6,7 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3, i3-10100F e 15,86 GiB de RAM. M
 
 `node --test tests/*.test.js`: **117 testes aprovados, zero falhas**, incluindo os 90 anteriores e 27 de casos de uso. A suíte cobre contrato sem mutação, regressões C4/atividades, entradas inválidas, associações simétricas, include cíclico, extend entre tipos incompatíveis, nomes longos, escape XML, PNG determinístico, contenção dos casos e atores fora da borda.
 
-Testes geométricos verificam extremidades na elipse, conexão no contorno do avatar ou na mão do palito, ortogonalidade, direção das dependências e ausência de seta nas associações. O caso denso verifica uma única coluna de casos, canais que não atravessam corpos e rótulos de dependência sem sobreposição entre si. Os presets e sobrescritas de ícones/atores são exercitados independentemente da semântica. Associações invertidas geram bytes idênticos. A CLI real roda com APIs de rede bloqueadas, aceita caminhos com espaços e acentos e preserva o PNG anterior quando a referência é inválida. A guarda não é um firewall do sistema operacional.
+Testes geométricos verificam extremidades na elipse, conexão no contorno da figura ou na mão do palito, ortogonalidade, direção das dependências e ausência de seta nas associações. O caso denso verifica uma única coluna de casos, canais que não atravessam corpos e rótulos de dependência sem sobreposição entre si. Os presets e sobrescritas de ícones/atores são exercitados independentemente da semântica. Associações invertidas geram bytes idênticos. A CLI real roda com APIs de rede bloqueadas, aceita caminhos com espaços e acentos e preserva o PNG anterior quando a referência é inválida. A guarda não é um firewall do sistema operacional.
 
 | Critério da issue | Evidência |
 | --- | --- |
@@ -18,7 +18,7 @@ Testes geométricos verificam extremidades na elipse, conexão no contorno do av
 
 ## Inspeção visual
 
-Foram inspecionados o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png), em coluna vertical: visual 1572×1898 e clássico 1572×1886. No visual, atores usam avatares com volume; no clássico, palitos. As associações ficam à esquerda, com atores próximos dos objetivos associados, e include/extend usam canais à direita. Casos têm cores por ícone explícito, sem inferência de nomes. Textos, ícones, estereótipos e condições sem cortes ou sobreposição observada nos exemplos. O esquema em coluna não indica ordem de execução.
+Foram inspecionados o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png), em coluna vertical: visual 1605×1898 e clássico 1605×1886. O visual usa atores vazados, com contorno grosso e sem rosto; o clássico usa palitos. Elipses são planas e sem camada de sombra. Ícones, cores, relações e posição das associações foram preservados, com texto Inter regular/seminegrito. Não foram observados cortes ou sobreposição nos exemplos inspecionados.
 
 A composição vertical permite conferir nomes e símbolos com menos redução que a anterior; detalhes dos rótulos ainda podem exigir abrir o PNG original. Diagramas extensos demandam rolagem. Não se promete ausência universal de cruzamentos de relações em grafos arbitrários.
 
@@ -52,4 +52,4 @@ O comando instalado por usuário executou `--check` e gerou ambos os exemplos UM
 
 Implementa somente o subconjunto documentado de UML: sem generalização, pontos de extensão nomeados, execução de tokens ou validação semântica de requisitos. PNGs precisam de revisão pelo autor. Exemplos públicos são sintéticos, sem dados corporativos ou caminhos pessoais. Este PR depende do PR de atividades #32, que depende da versão visual #31; merges seguem decisão explícita de Pedro.
 
-A revisão de legibilidade usa o arquivo Source Sans 3 Black original (900), com casos em 20 unidades, nomes de atores em 18 e relações em 14. Testes verificam a distância entre marcas e letras com as novas métricas. O avatar foi redesenhado com rosto, cabelo, roupa fosca e profundidade discreta, mantendo a conexão fora do nome. Foram inspecionados os PNGs visual e clássico; exemplos genéricos usam ícones de acesso/permissão e revisão, sem afirmar uso de Microsoft ou outro provedor. As paletas e relações anteriores foram preservadas; as dimensões se adaptam à fonte maior.
+A tipografia UML usa Inter 4.1 original, regular 400 e seminegrito 600: casos em 20 unidades, atores em 18 e relações em 14. Os mesmos arquivos e pesos são medidos e desenhados. A figura outline é vazada, sem rosto ou gradiente, com traço de 3,2 unidades. O teste de configuração verifica ausência de gradiente/sombra no padrão e mantém avatar/stick como alternativas explícitas. Licença OFL integral incluída.

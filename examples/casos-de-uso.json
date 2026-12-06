@@ -88,6 +88,6 @@
   "presentation": {
     "theme": "expressive",
     "icons": true,
-    "actorStyle": "avatar"
+    "actorStyle": "outline"
   }
 }

@@ -36,15 +36,15 @@ A escolha e a correção semântica das relações permanecem com o autor. Não 
 ## Temas e atores configuráveis por modelo
 
 ```json
-"presentation": { "theme": "expressive", "icons": true, "actorStyle": "avatar" }
+"presentation": { "theme": "expressive", "icons": true, "actorStyle": "outline" }
 ```
 
 - `theme: "expressive"` é o padrão: cores suaves, ícones explícitos e volume. `theme: "classic"` usa o padrão sóbrio, sem ícones por padrão.
-- `actorStyle: "avatar"` usa um avatar com volume por gradientes e sombras; `"stick"` usa boneco palito. A escolha é independente do tema. Sem sobrescrita, expressive usa avatar e classic usa stick. Ambos mantêm o rótulo `«actor»` e o nome do papel.
+- `actorStyle: "outline"` desenha figura vazada com contorno de 3,2 unidades e sem rosto. `"stick"` usa palitos; `"avatar"` mantém a alternativa ilustrada. A escolha é independente do tema. O padrão expressive usa outline; classic usa stick. Todos mantêm `«actor»` e o nome do papel.
 - `icons: true/false` sobrescreve o tema. O campo opcional `icon` do caso escolhe `action`, `request`, `access`, `review`, `approve`, `reject`, `notify`, `audit`, `provision` ou `data`. Não infere funções ou tecnologias do nome.
 
 Os casos são organizados em coluna vertical, agrupando componentes relacionados; essa ordem é visual e não representa execução. Atores são posicionados à esquerda, perto dos casos associados. Canais à esquerda recebem associações e canais à direita recebem include/extend e seus rótulos. Dimensões e rotas são automáticas, sem coordenadas no modelo. Modelos muito conectados ainda podem exigir divisão por escopo.
 
 O avatar é um recurso ilustrativo original da ferramenta, não o símbolo normativo de boneco palito. Para uma apresentação UML convencional, selecione `classic` com `actorStyle: "stick"`. Vetores, gradientes e fonte estão incluídos na instalação; não há geração remota. Compare o [tema visual](../examples/casos-de-uso.png) e o [clássico](../examples/casos-de-uso-classico.png).
 
-A revisão de legibilidade usa Source Sans 3 Black, peso 900, medido no arquivo original: nomes de casos em 20 unidades, nomes de atores em 18 e relações em 14. Atores usam rosto e cabelo estilizados, roupa com acabamento fosco e profundidade discreta. `access` representa acesso/permissão, `review` análise genérica e a chave de `provision` habilitação de acesso no exemplo. Os ícones são escolhidos pelo autor; um provedor não é inferido do nome da ação. Estrutura, relações e paletas são preservadas.
+A tipografia usa Inter 4.1: seminegrito 600 nos casos (20 unidades) e atores (18), regular 400 no apoio, sem fonte do sistema. Elipses são planas, sem sombra deslocada. A fonte é medida no mesmo arquivo/peso usado no desenho. Ícones continuam explícitos e sem inferência de provedor.

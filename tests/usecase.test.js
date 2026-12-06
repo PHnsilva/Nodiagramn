@@ -87,20 +87,23 @@ test('usecase long names and XML remain escaped and inside ellipses', async () =
   }
 });
 
-test('usecase configures avatar/stick independently from color and reserves icon space', async () => {
+test('usecase configures outline/avatar/stick independently from color and reserves icon space', async () => {
   const source = model(), visual = await render(source);
   assert.ok(visual.height > visual.width);
-  assert.match(visual.svg, /data-actor-style="avatar"/u);
-  assert.match(visual.svg, /radialGradient/u);
-  assert.match(visual.svg, /data-avatar-design="matte"/u);
-  assert.match(visual.svg, /font-weight="900"/u);
+  assert.match(visual.svg, /data-actor-style="outline"/u);
+  assert.match(visual.svg, /stroke-width="3.2"/u);
+  assert.doesNotMatch(visual.svg, /radialGradient|data-avatar-design|#c6d3df/u);
+  assert.match(visual.svg, /font-family="Inter SemiBold"/u);
+
+
+  assert.match(visual.svg, /font-weight="600"/u);
   assert.match(visual.svg, /font-size="20"/u);
   assert.match(visual.svg, /data-icon="approve"/u);
   for (const item of source.useCases) {
     const box = visual.boxes.get(item.id);
     for (const line of box.lines) assert.ok(box.width / 2 + 20 - umlWidth(line, 20) / 2 >= 36 + 22 + 8, 'icon/text gap');
   }
-  for (const presentation of [{ theme: 'classic' }, { theme: 'expressive', actorStyle: 'stick', icons: false }, { theme: 'classic', actorStyle: 'avatar', icons: true }]) {
+  for (const presentation of [{ theme: 'classic' }, { theme: 'classic', actorStyle: 'outline', icons: true }, { theme: 'expressive', actorStyle: 'stick', icons: false }, { theme: 'classic', actorStyle: 'avatar', icons: true }]) {
     const result = await render({ ...source, presentation });
     assert.match(result.svg, new RegExp(`data-actor-style="${presentation.actorStyle ?? 'stick'}"`, 'u'));
     assert.deepEqual(result.routes.map(r => [r.from, r.to]), visual.routes.map(r => [r.from, r.to]));
