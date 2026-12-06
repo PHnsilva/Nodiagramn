@@ -8,7 +8,7 @@ import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { validate, render } from '../src/diagram.js';
 import { InputError } from '../src/model.js';
-import { textWidth } from '../src/render.js';
+import { umlWidth } from '../src/uml-type.js';
 const model = () => JSON.parse(readFileSync('examples/atividades.json', 'utf8'));
 
 test('activity validates without mutation and keeps deployment v1 and explicit selector', () => {
@@ -33,7 +33,9 @@ test('activity defaults to vertical and keeps themes independent of business con
   const source = model(); delete source.direction;
   const result = await render(source);
   assert.ok(result.height > result.width);
-  assert.match(result.svg, /data-icon="request"/u);
+  assert.match(result.svg, /data-icon="access"/u);
+  assert.match(result.svg, /font-weight="900"/u);
+  assert.match(result.svg, /font-size="18"/u);
   const classic = await render({ ...source, presentation: { theme: 'classic' } });
   assert.doesNotMatch(classic.svg, /data-icon=/u);
   const hidden = await render({ ...source, presentation: { theme: 'expressive', icons: false } });
@@ -41,7 +43,7 @@ test('activity defaults to vertical and keeps themes independent of business con
   assert.deepEqual(result.routes.map(r => [r.from, r.to]), classic.routes.map(r => [r.from, r.to]));
   for (const node of source.nodes.filter(n => n.type === 'action')) {
     const box = result.boxes.get(node.id);
-    for (const line of box.lines) assert.ok(box.width / 2 + 14 - textWidth(line, 14, 700) / 2 > 14 + 22 + 3, 'icon/text gap');
+    for (const line of box.lines) assert.ok(box.width / 2 + 14 - umlWidth(line, 18) / 2 > 14 + 22 + 3, 'icon/text gap');
   }
 });
 
@@ -83,7 +85,7 @@ for (const direction of ['horizontal', 'vertical']) test(`activity geometry, rea
   for (const n of source.nodes) {
     const box = first.boxes.get(n.id), lane = first.boxes.get(n.lane);
     assert.ok(box.x >= lane.x && box.y >= lane.y && box.x + box.width <= lane.x + lane.width + 0.1 && box.y + box.height <= lane.y + lane.height + 0.1, n.id);
-    for (const line of box.lines) assert.ok(textWidth(line, 14, 700) <= box.width * (n.type === 'decision' ? 0.55 : 1) - 10);
+    for (const line of box.lines) assert.ok(umlWidth(line, 18) <= (n.type === 'decision' ? 120 : box.width - 30));
   }
   for (const route of first.routes) for (let i = 1; i < route.points.length; i++) {
     const a = route.points[i - 1], b = route.points[i];

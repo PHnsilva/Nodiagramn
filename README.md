@@ -178,3 +178,6 @@ Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visu
 
 
 Para escolher os atores por modelo, use `presentation: { "theme": "expressive", "icons": true, "actorStyle": "avatar" }`. `avatar` desenha o boneco com volume; `stick` desenha o boneco palito. O estilo do ator é independente do tema: pode usar cores com palitos ou tema clássico com avatar. Os presets completos estão em [atividades-classico.json](examples/atividades-classico.json) e [casos-de-uso-classico.json](examples/casos-de-uso-classico.json). Somente opções do catálogo local são aceitas; não é necessário instalar fontes ou baixar imagens.
+
+A tipografia UML usa Source Sans 3 Black, peso 900, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Black real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+

@@ -36,3 +36,5 @@ Amostras e hashes em [benchmark-atividades.json](benchmark-atividades.json) e [b
 O comando instalado por usuário também gerou o exemplo com sucesso. Não se repetiu uma instalação limpa: o vínculo instalado usa este checkout com as dependências já disponíveis. Conteúdo público sintético, sem dados corporativos, caminhos pessoais ou serviços externos. Código próprio UNLICENSED. O PR depende da versão visual #31; merge continua separado da implementação.
 
 A revisão de apresentação acrescentou testes para presets inválidos, catálogo fechado de ícones, alternância de tema sem mudar relações, orientação vertical padrão e reserva de espaço entre ícone e texto. Raias pequenas respeitam a largura mínima também na orientação vertical. Os dois temas são reproduzíveis sem serviços externos; vetores originais no código próprio.
+
+Revisão tipográfica: Source Sans 3 Black original da Adobe, peso 900, com nomes em 18 unidades e relações em 14. O medidor usa o arquivo Black correspondente ao desenho. `access` representa acesso/permissão; a lupa simples representa revisão. A reserva entre ícone e texto foi testada com a nova fonte e os exemplos regenerados foram inspecionados.

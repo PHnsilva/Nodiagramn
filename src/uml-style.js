@@ -1,8 +1,8 @@
 import { InputError } from './model.js';
 
-export const iconNames = ['action', 'request', 'review', 'approve', 'reject', 'notify', 'audit', 'provision', 'data'];
+export const iconNames = ['action', 'request', 'access', 'review', 'approve', 'reject', 'notify', 'audit', 'provision', 'data'];
 const palettes = {
-  action: ['#eef4fc', '#3972ad'], request: ['#edf4ff', '#326cbb'], review: ['#fff6e5', '#a46a14'],
+  action: ['#eef4fc', '#3972ad'], request: ['#edf4ff', '#326cbb'], access: ['#edf4ff', '#326cbb'], review: ['#fff6e5', '#a46a14'],
   approve: ['#eaf7ef', '#27734c'], reject: ['#fff0ed', '#b54d3c'], notify: ['#e9f7fb', '#237d93'],
   audit: ['#f3edfb', '#7750a5'], provision: ['#e8f7f3', '#247d68'], data: ['#f0edfa', '#6f58a0']
 };
@@ -31,7 +31,8 @@ export function glyph(key, x, y, color = '#326cbb', size = 22) {
   const paths = {
     action: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 14h6"/>',
     request: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M12 15v4M10 17h4"/>',
-    review: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6M7 10h6M10 7v6"/>',
+    access: '<path d="M13 3h7v18h-7M3 12h12M10 7l5 5-5 5"/>',
+    review: '<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
     approve: '<circle cx="12" cy="12" r="9"/><path d="m7 12 3 3 7-7"/>',
     reject: '<circle cx="12" cy="12" r="9"/><path d="m8 8 8 8M16 8l-8 8"/>',
     notify: '<path d="M4 17h16l-2-4V9a6 6 0 0 0-12 0v4zM9 20h6"/>',
