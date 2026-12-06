@@ -1,10 +1,18 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação**, com grupos aninhados, cartões, setas ortogonais rotuladas e status opcional. Versão de desenvolvimento **0.1.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
-<img src="examples/implantacao.png" width="720" alt="Exemplo sintético: implantação da Biblioteca Aurora" />
+<img src="examples/tecnologias.png" width="1000" alt="Exemplo sintético horizontal: leitor, aplicativo Ionic Vue e Capacitor, portal Vue com backend Node.js e máquinas virtuais Azure com RabbitMQ e PostgreSQL" />
+
+O exemplo enriquecido inclui contexto de uso e tecnologias escolhidas explicitamente. Abra o PNG para ler os detalhes; diagramas amplos exigem ampliação em um PR. A alternativa [vertical](examples/tecnologias-vertical.png) usa o mesmo conteúdo.
+
+O tema combina componentes técnicos com formas próprias e logos, cabeçalho enxuto, fonte proporcional, grupos em tons suaves e profundidade por silhueta traseira. Nomes e responsabilidades ficam visíveis; descrições adicionais são opcionais. As cores apoiam a hierarquia visual e os status também aparecem por escrito.
+
+A tipografia usa Source Sans 3: corpo seminegrito e títulos em negrito, com os arquivos incluídos na instalação. Logos únicos acompanham o título do componente ou da hospedagem. Stacks com vários logos usam etiquetas com nome junto à descrição da tecnologia. O volume vem de uma camada posterior deslocada, sem alterar as proporções das formas. A renderização confere os limites de letras e marcas para rejeitar sobreposição antes da gravação do PNG.
+
+As dimensões variam automaticamente por função e conteúdo: fila em faixa horizontal fina, mobile estreito e vertical, banco compacto e web mais larga. Na fila, função e tecnologia compartilham uma linha e os logos ficam no cabeçalho. Descrições maiores fazem a forma crescer, sem coordenadas ou tamanhos manuais no modelo.
 
 ## Instalar no Windows
 
@@ -77,10 +85,31 @@ JSON em UTF-8, sem BOM. Não envie coordenadas, cores, SVG, fontes ou caminhos d
 | `description` | Texto opcional em nós de implantação. |
 | `details` | Detalhe opcional em instâncias e externos. |
 | `status` | Opcional: `publicado`, `pendente` ou `proposto`; não é inferido nem herdado. |
+| `direction` | Opcional na raiz: `horizontal` (padrão) ou `vertical`. A entrada v1 anterior continua válida; a disposição visual padrão mudou. |
+| `summary` | Resumo arquitetural opcional na raiz, até 300 caracteres. |
+| `people` | Array opcional de até 20 pessoas: `id`, `name`, `responsibility`; `details`, `technology`, `status`, `icons` e `role: "user"` opcionais. Ficam fora do ambiente; relações podem conectá-las às instâncias e externos. |
+| `role` | Função visual opcional: `hosting` nos nós; `web`, `mobile`, `queue`, `database` ou `hosting` nas instâncias/externos. Não altera `kind`. |
+| `icons` | Array opcional de até quatro chaves distintas do catálogo: `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
+
+`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. O app mobile do exemplo usa **Ionic Vue + Capacitor**, uma stack explícita; o provedor da fila é RabbitMQ, autogerenciado nas máquinas virtuais Azure. O grupo de hospedagem não afirma uso de um serviço gerenciado específico.
+
+Exemplo de ampliação de uma instância v1:
+
+```json
+{ "id": "portal", "parent": "host", "kind": "container", "role": "web",
+  "name": "Portal", "responsibility": "Recebe reservas.",
+  "technology": "Vue.js", "icons": ["vue"] }
+```
+
+Veja os modelos completos [horizontal](examples/tecnologias.json) e [vertical](examples/tecnologias-vertical.json). Para gerar o primeiro:
+
+```powershell
+node .\bin\nodiagranm.js .\examples\tecnologias.json
+```
 
 IDs são únicos em todas as categorias e começam por letra, seguidos de letras ASCII, números, `_` ou `-` (até 64 caracteres). Campos desconhecidos são rejeitados para detectar erros de digitação. Aninhamento deve ser acíclico; relações podem formar ciclos, mas não ligar um elemento a ele mesmo ou ligar grupos. Setas mostram a direção `from → to`, sem afirmar ordem de execução.
 
-Limites: arquivo até 1 MiB, até 80 elementos no total, 40 nós, 80 instâncias, 40 externos e 160 relações; até 12 nós na cadeia de aninhamento. Título até 100 caracteres; ambiente e nomes até 80; responsabilidades até 240; detalhes até 360; rótulos de relações até 100. Textos longos são quebrados automaticamente. Consulte os demais limites e regras em [docs/escopo.md](docs/escopo.md).
+Limites: arquivo até 1 MiB, até 80 elementos no total (incluindo pessoas), 40 nós, 80 instâncias, 40 externos, 20 pessoas e 160 relações; até 12 nós na cadeia de aninhamento. Título até 100 caracteres; ambiente e nomes até 80; responsabilidades até 240; detalhes até 360; rótulos de relações até 100. Textos longos são quebrados automaticamente. Consulte os demais limites e regras em [docs/escopo.md](docs/escopo.md).
 
 ### Erros
 
@@ -97,16 +126,18 @@ Exemplo: `Erro: relationships[0].to: referência "api" ausente.` Se `node` ou `n
 ```powershell
 node --test tests/*.test.js
 node scripts/benchmark.js
-node scripts/benchmark.js cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
+node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
 ```
 
 O primeiro comando testa também a CLI real. O benchmark executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Sem argumentos usa os exemplos simples, principal e denso; com argumentos usa os modelos indicados de `examples/`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md), com [validação de contextos arquiteturais](docs/validacao-contextos.md).
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), com um tema padrão, fonte local, ícones genéricos e layout automático. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
 Planejado, sem implementação neste MVP: [UML de atividades #2](https://github.com/PHnsilva/nodiagranm/issues/2), depois [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+
+Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
 O pacote está marcado `private: true` e `UNLICENSED`: a licença do código próprio está **pendente de decisão de Pedro**. A publicação deste PR não é uma release nem concede uma licença geral de reutilização. Fonte e dependências mantêm as próprias licenças. Os exemplos são originais e inteiramente sintéticos; sua licença de redistribuição também aguarda essa decisão, sem copiar material corporativo. Merge e publicação de versões ficam a cargo de Pedro.
 

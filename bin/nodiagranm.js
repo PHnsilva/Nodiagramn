@@ -4,7 +4,7 @@ import { dirname, basename, resolve, extname, relative } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { InputError, validate } from '../src/model.js';
 
-const help = `nodiagranm 0.1.0 — C4 de implantação offline
+const help = `nodiagranm 0.2.0 — C4 de implantação offline
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
   -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
   --check       Somente validar a estrutura da entrada
@@ -14,7 +14,7 @@ Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
 
 async function main(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(help);
-  if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.1.0');
+  if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.2.0');
   let input, output, check = false;
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
