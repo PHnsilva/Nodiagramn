@@ -1,4 +1,5 @@
 import { common, object, text, list, id, fail, reachable } from './uml-model.js';
+import { validateIcon } from './uml-style.js';
 
 export function validateActivity(model) {
   common(model, ['lanes', 'nodes', 'flows']);
@@ -15,9 +16,11 @@ export function validateActivity(model) {
   const nodes = new Map();
   model.nodes.forEach((node, i) => {
     const path = `nodes[${i}]`;
-    object(node, path, ['id', 'type', 'name', 'lane']);
+    object(node, path, ['id', 'type', 'name', 'lane', 'icon']);
     id(node.id, `${path}.id`, ids);
     if (!['initial', 'final', 'action', 'decision', 'merge', 'fork', 'join'].includes(node.type)) fail(`${path}.type: use initial, final, action, decision, merge, fork ou join.`);
+    validateIcon(node.icon, `${path}.icon`);
+    if (node.icon !== undefined && node.type !== 'action') fail(`${path}.icon: disponível somente em action.`);
     text(node.name, `${path}.name`, node.type === 'action' || node.type === 'decision', 100);
     if (!['action', 'decision'].includes(node.type) && node.name !== undefined) fail(`${path}.name: nó de controle sem nome; use label no fluxo.`);
     if (lanes.size ? !lanes.has(node.lane) : node.lane !== undefined) fail(`${path}.lane: raia ausente ou inválida.`);

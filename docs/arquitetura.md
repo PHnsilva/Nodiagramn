@@ -41,3 +41,7 @@ O texto usa Source Sans 3 Semibold (600) e Bold (700), com métricas e contornos
 `people` acrescenta contexto fora do ambiente, sem declarar pessoas como instâncias de implantação. `summary` sintetiza a arquitetura declarada pelo autor. `role` é semântico e independente de `kind`; `icons` exige escolha explícita, nunca inferida de nomes ou descrições. O modelo pode combinar símbolos genéricos e tecnologias; logos não validam uma implantação real. O runtime continua offline; opentype.js mede somente a fonte empacotada.
 
 A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e o subconjunto UML de atividades documentado. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. A issue #2 acrescenta atividades; casos de uso seguem em #3.
+
+## Preferências de apresentação UML
+
+`presentation` seleciona o preset `expressive` (cores e ícones) ou `classic` (sóbrio). `icons` sobrescreve o padrão do tema. `uml-style.js` valida as preferências e contém paletas e vetores originais; ações recebem ícones explícitos e espaço próprio antes da composição do texto. Atividades usa vertical na ausência de `direction`; a alternativa horizontal permanece. Nenhuma dessas preferências modifica os validadores do fluxo ou o C4.

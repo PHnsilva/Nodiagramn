@@ -27,13 +27,15 @@
       "id": "request",
       "type": "action",
       "name": "Solicitar acesso",
-      "lane": "person"
+      "lane": "person",
+      "icon": "request"
     },
     {
       "id": "analyse",
       "type": "action",
       "name": "Analisar solicitação",
-      "lane": "review"
+      "lane": "review",
+      "icon": "review"
     },
     {
       "id": "decide",
@@ -45,7 +47,8 @@
       "id": "refuse",
       "type": "action",
       "name": "Comunicar recusa",
-      "lane": "platform"
+      "lane": "platform",
+      "icon": "reject"
     },
     {
       "id": "fork",
@@ -56,13 +59,15 @@
       "id": "provision",
       "type": "action",
       "name": "Provisionar acesso",
-      "lane": "platform"
+      "lane": "platform",
+      "icon": "provision"
     },
     {
       "id": "audit",
       "type": "action",
       "name": "Registrar auditoria",
-      "lane": "platform"
+      "lane": "platform",
+      "icon": "audit"
     },
     {
       "id": "join",
@@ -73,7 +78,8 @@
       "id": "notify",
       "type": "action",
       "name": "Confirmar aprovação",
-      "lane": "platform"
+      "lane": "platform",
+      "icon": "notify"
     },
     {
       "id": "merge",
@@ -141,5 +147,10 @@
       "from": "merge",
       "to": "finish"
     }
-  ]
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "expressive",
+    "icons": true
+  }
 }

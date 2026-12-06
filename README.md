@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout horizontal por padrão, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
@@ -145,7 +145,7 @@ Leia [escopo e critérios](docs/escopo.md), [decisões arquiteturais](docs/arqui
 
 ## UML de atividades
 
-Use `diagram: "activity"` para ações, raias de responsabilidade, decisões com guardas, merge, fork/join e início/fim. A ausência de `diagram` continua selecionando C4; `diagram: "deployment"` é equivalente. O layout permanece horizontal por padrão.
+Use `diagram: "activity"` para ações, raias de responsabilidade, decisões com guardas, merge, fork/join e início/fim. A ausência de `diagram` continua selecionando C4; `diagram: "deployment"` é equivalente. Atividades usa layout vertical por padrão; `direction: "horizontal"` é uma alternativa explícita.
 
 ```powershell
 node .\bin\nodiagranm.js .\examples\atividades.json --check
@@ -156,3 +156,7 @@ node --test tests/*.test.js
 <img src="examples/atividades.png" width="1000" alt="Aprovação com recusa e provisionamento/auditoria em paralelo, separados por raias" />
 
 Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md). Não é um simulador de processos. A revisão de regras de negócio continua com o autor.
+
+### Temas UML
+
+Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visual, ou `presentation: { "theme": "classic" }` para o padrão sóbrio. Ícones e tema são configuráveis; veja [o contrato](docs/atividades.md#apresentação-configurável). As atividades passam a ser verticais por padrão. O C4 preserva seu visual e orientação horizontal anteriores.

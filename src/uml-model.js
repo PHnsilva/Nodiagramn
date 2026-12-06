@@ -1,4 +1,5 @@
 import { InputError } from './model.js';
+import { presentation } from './uml-style.js';
 export const fail = message => { throw new InputError(message); };
 export function object(value, path, fields) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) fail(`${path}: esperado objeto.`);
@@ -17,7 +18,8 @@ export function id(value, path, ids) {
   ids.add(value);
 }
 export function common(model, fields) {
-  object(model, 'entrada', ['version', 'diagram', 'title', 'summary', 'direction', ...fields]);
+  object(model, 'entrada', ['version', 'diagram', 'title', 'summary', 'direction', 'presentation', ...fields]);
+  presentation(model);
   if (model.version !== 1) fail('version: use 1.');
   text(model.title, 'title');
   text(model.summary, 'summary', false, 300);

@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "diagram": "activity",
+  "title": "Biblioteca Aurora · aprovação de acesso",
+  "summary": "Solicitação analisada; aprovação provisiona acesso e registra auditoria em paralelo. Exemplo sintético.",
+  "lanes": [
+    {
+      "id": "person",
+      "name": "Solicitante"
+    },
+    {
+      "id": "review",
+      "name": "Revisor"
+    },
+    {
+      "id": "platform",
+      "name": "Plataforma"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "initial",
+      "lane": "person"
+    },
+    {
+      "id": "request",
+      "type": "action",
+      "name": "Solicitar acesso",
+      "lane": "person",
+      "icon": "request"
+    },
+    {
+      "id": "analyse",
+      "type": "action",
+      "name": "Analisar solicitação",
+      "lane": "review",
+      "icon": "review"
+    },
+    {
+      "id": "decide",
+      "type": "decision",
+      "name": "Acesso aprovado?",
+      "lane": "review"
+    },
+    {
+      "id": "refuse",
+      "type": "action",
+      "name": "Comunicar recusa",
+      "lane": "platform",
+      "icon": "reject"
+    },
+    {
+      "id": "fork",
+      "type": "fork",
+      "lane": "platform"
+    },
+    {
+      "id": "provision",
+      "type": "action",
+      "name": "Provisionar acesso",
+      "lane": "platform",
+      "icon": "provision"
+    },
+    {
+      "id": "audit",
+      "type": "action",
+      "name": "Registrar auditoria",
+      "lane": "platform",
+      "icon": "audit"
+    },
+    {
+      "id": "join",
+      "type": "join",
+      "lane": "platform"
+    },
+    {
+      "id": "notify",
+      "type": "action",
+      "name": "Confirmar aprovação",
+      "lane": "platform",
+      "icon": "notify"
+    },
+    {
+      "id": "merge",
+      "type": "merge",
+      "lane": "platform"
+    },
+    {
+      "id": "finish",
+      "type": "final",
+      "lane": "platform"
+    }
+  ],
+  "flows": [
+    {
+      "from": "start",
+      "to": "request"
+    },
+    {
+      "from": "request",
+      "to": "analyse"
+    },
+    {
+      "from": "analyse",
+      "to": "decide"
+    },
+    {
+      "from": "decide",
+      "to": "refuse",
+      "guard": "recusado"
+    },
+    {
+      "from": "decide",
+      "to": "fork",
+      "guard": "aprovado"
+    },
+    {
+      "from": "fork",
+      "to": "provision"
+    },
+    {
+      "from": "fork",
+      "to": "audit"
+    },
+    {
+      "from": "provision",
+      "to": "join"
+    },
+    {
+      "from": "audit",
+      "to": "join"
+    },
+    {
+      "from": "join",
+      "to": "notify"
+    },
+    {
+      "from": "notify",
+      "to": "merge"
+    },
+    {
+      "from": "refuse",
+      "to": "merge"
+    },
+    {
+      "from": "merge",
+      "to": "finish"
+    }
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "classic"
+  }
+}
