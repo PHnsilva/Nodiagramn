@@ -72,6 +72,16 @@ for (const direction of ['horizontal', 'vertical']) test(`activity geometry, rea
   }
 });
 
+test('activity lane header fits even when the partition contains only a tiny control', async () => {
+  const source = model();
+  source.lanes.push({ id: 'entrance', name: 'Atendimento e orientação das solicitações de acesso ao catálogo' });
+  source.nodes.find(n => n.type === 'initial').lane = 'entrance';
+  const result = await render(source), box = result.boxes.get('entrance');
+  assert.ok(box.width >= 244);
+  assert.ok(box.height >= 100);
+  assert.match(result.svg, /data-lane="entrance"/u);
+});
+
 test('activity CLI offline, UTF-8 paths, check, unknown notation and atomic failure', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'nodiagranm-atividade-'));
   const cli = resolve('bin/nodiagranm.js');

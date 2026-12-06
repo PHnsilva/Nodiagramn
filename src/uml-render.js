@@ -101,7 +101,13 @@ export async function renderActivity(model) {
     return { id: node.id, width, height, lines };
   };
   let children = model.nodes.map(make);
-  if (model.lanes?.length) children = model.lanes.map(lane => ({ id: lane.id, children: model.nodes.filter(n => n.lane === lane.id).map(make), layoutOptions: { 'elk.padding': `[top=${38 + wrap(lane.name, 210, 15, 700).length * 20},left=24,bottom=24,right=24]` } }));
+  if (model.lanes?.length) children = model.lanes.map(lane => {
+    const top = 38 + wrap(lane.name, 210, 15, 700).length * 20;
+    return { id: lane.id, children: model.nodes.filter(n => n.lane === lane.id).map(make), layoutOptions: {
+      'elk.padding': `[top=${top},left=24,bottom=24,right=24]`,
+      'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': `(244,${top + 52})`
+    } };
+  });
   const edges = model.flows.map((f, i) => ({ id: `$e${i}`, sources: [f.from], targets: [f.to], labels: label([f.guard ? `[${f.guard}]` : '', f.label].filter(Boolean).join('\n')) }));
   const graph = await layoutGraph(children, edges, model.direction), boxes = positions(graph);
   const background = [], shapes = [], headers = [];
