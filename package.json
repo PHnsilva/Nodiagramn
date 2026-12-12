@@ -4,7 +4,7 @@
   "private": true,
   "description": "Nodiagranm: CLI offline para diagramas C4 de implantação em PNG",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "SEE LICENSE IN LICENSE",
   "engines": { "node": ">=24" },
   "bin": { "nodiagranm": "bin/nodiagranm.js" },
   "scripts": {
