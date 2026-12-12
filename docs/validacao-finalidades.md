@@ -4,7 +4,7 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3. Mesma instalação e dependênc
 
 ## Testes e interface
 
-`node --test tests/*.test.js`: **138 testes aprovados, zero falhas**. Dez testes novos cobrem as quatro finalidades e nove estratégias, escolha fora da recomendação, menu com tentativa inválida/default, persistência isolada, JSON inválido/limite de tamanho, recuperação, precedência, ausência de mutação, alternativas inativas inválidas, compatibilidade, seleção efetiva nas três notações e CLI com APIs de rede bloqueadas. Uma seleção sem alternativa retorna código 2 e preserva PNG e fonte anteriores. Preferência global incompatível com um modelo legado produz aviso e mantém sua divisão fixa.
+Na validação combinada atual do PR #38, `npm test` aprovou **144 testes, zero falhas**. A cobertura da issue inclui as quatro finalidades e nove estratégias, escolha fora da recomendação, menu com tentativa inválida/default, persistência isolada, JSON inválido/limite de tamanho, recuperação, precedência, ausência de mutação, alternativas inativas inválidas, compatibilidade, seleção efetiva nas três notações e CLI com APIs de rede bloqueadas. Uma seleção sem alternativa retorna código 2 e preserva PNG e fonte anteriores. Preferência global incompatível com um modelo legado produz aviso e mantém sua divisão fixa.
 
 O menu real foi executado em terminal Windows com arquivo de configuração isolado. Selecionados `objectives` e `module`: as recomendações processo de negócio/capacidade estavam marcadas e módulo continuava selecionável. A escolha foi salva e consultada pela CLI. Nenhum arquivo pessoal foi incluído no repositório.
 
@@ -12,7 +12,7 @@ O comando instalado por usuário também foi executado fora do checkout: consult
 
 ## Imagens
 
-Três exemplos `configuracao-*.json` e cinco PNGs foram gerados pela CLI da branch. Inspeção das variantes UC por processo e por módulo, atividades com raias dentro de processos, implantação sem grupos lógicos e implantação por camada. A troca de UC altera membros: aprovar/recusar ficam com gestão de acesso na visão modular e com comunicar resultado na visão de processo. Elementos e relações não são duplicados. Na implantação, hosts reais e contorno cilíndrico do banco permanecem; camada é uma anotação lógica tracejada.
+Os 21 exemplos públicos foram regenerados pela CLI. Inspeção das variantes UC por processo e por módulo, atividades com raias dentro de processos, implantação sem grupos lógicos e implantação por camada. A troca de UC altera membros: aprovar/recusar ficam com gestão de acesso na visão modular e com comunicar resultado na visão de processo. Elementos e relações não são duplicados. Na implantação, hosts reais e contorno cilíndrico do banco permanecem; camada é uma anotação lógica tracejada.
 
 Sem sobreposição entre texto e ícones nem cortes observados nos PNGs originais. Diagramas extensos continuam exigindo ampliação/rolagem; em largura de PR, títulos e blocos ajudam a orientação, mas os detalhes ficam pequenos. Não se promete ausência universal de cruzamentos. O renderer não foi alterado: a nova etapa apenas seleciona os grupos explicitamente declarados.
 
@@ -22,15 +22,15 @@ Cinco processos novos por caso, APIs de rede do Node bloqueadas, configuração 
 
 | Caso | Mediana | Pico RSS | PNG |
 | --- | ---: | ---: | --- |
-| configuracao-casos-de-uso | 535 ms | 187,5 MiB | 1901×2765 |
-| configuracao-atividades | 844 ms | 192,0 MiB | 1226×2712 |
-| configuracao-implantacao | 615 ms | 134,5 MiB | 2273×855 |
-| simples | 583 ms | 115,5 MiB | 558×809 |
-| implantacao | 624 ms | 140,0 MiB | 1929×1367 |
-| denso | 918 ms | 163,1 MiB | 2766×1832 |
+| configuracao-casos-de-uso | 593 ms | 185,8 MiB | 251104 B · 1901×2765 |
+| configuracao-atividades | 750 ms | 192,2 MiB | 177028 B · 1226×2712 |
+| configuracao-implantacao | 618 ms | 134,6 MiB | 114596 B · 2273×855 |
+| simples | 493 ms | 115,7 MiB | 43526 B · 558×809 |
+| implantacao | 661 ms | 140,3 MiB | 143911 B · 1929×1367 |
+| denso | 907 ms | 162,9 MiB | 304345 B · 2766×1832 |
 
 Amostras e hashes em [benchmark-finalidades.json](benchmark-finalidades.json) e [benchmark-regressao-finalidades.json](benchmark-regressao-finalidades.json). Os testes preservam os hashes C4 de referência sem configuração. Não houve medição de economia de tokens; a issue #36 trata desse trabalho.
 
 ## Limites
 
-A interface entregue é terminal, com modo interativo e modo JSON/argumentos. Não há editor gráfico. A configuração global é preferencial; modelos e execuções podem sobrescrevê-la. Uma alternativa exige grupos e membros fornecidos pelo autor, sem inferência a partir de nomes. Todas as notações atuais usam o mesmo resolvedor; próximas notações precisam registrar sua coleção agrupável e passar pelo despacho compartilhado. Sem novas dependências, alteração das fontes/logos ou escolha de licença para código próprio.
+A interface entregue é terminal, com modo interativo e modo JSON/argumentos. Não há editor gráfico. A configuração global é preferencial; modelos e execuções podem sobrescrevê-la. Uma alternativa exige grupos e membros fornecidos pelo autor, sem inferência a partir de nomes. Todas as notações atuais usam o mesmo resolvedor; próximas notações precisam registrar sua coleção agrupável e passar pelo despacho compartilhado. A issue #37 seleciona grupos já declarados; a issue #3 ajustou o posicionamento das legendas UML em elipses para casos multilinha. Sem novas dependências, alteração das fontes/logos ou escolha de licença para código próprio.
