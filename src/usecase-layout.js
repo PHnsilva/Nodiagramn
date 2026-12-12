@@ -71,6 +71,18 @@ export function useCaseLayout(model, style) {
   const dependencies = relations.filter(r => r.type !== 'association');
   const dependencyTracks = tracks(dependencies, r => [cy(r.from), cy(r.to)]);
   const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
+  // Keep multiline dependency labels inside the graph instead of clipping them
+  // against the title or the PNG edge when a condition is taller than its gap.
+  const labelTop = Math.min(...dependencies.map(r => (cy(r.from) + cy(r.to)) / 2 - labels.get(r).height / 2), 24);
+  const topShift = Math.max(0, 24 - labelTop);
+  if (topShift) {
+    for (const item of cases) item.y += topShift;
+    for (const region of regions) region.y += topShift;
+    for (const actor of actors) actor.y += topShift;
+    actorBottom += topShift;
+    y += topShift;
+  }
+  const labelBottom = Math.max(0, ...dependencies.map(r => (cy(r.from) + cy(r.to)) / 2 + labels.get(r).height / 2));
   const railWidth = Math.max(90, ...[...labels.values()].map(l => l.width)) + 30;
   const systemX = 220 + 48 + associationTracks * 18, caseRight = systemX + 310;
   const systemWidth = (regions.length ? 352 : 340) + dependencyTracks * railWidth;
@@ -92,6 +104,6 @@ export function useCaseLayout(model, style) {
       sections: [{ startPoint: points[0], bendPoints: points.slice(1, -1), endPoint: points.at(-1) }] };
   });
   const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: [...regions, ...cases] };
-  const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom) + 24, children: [...actors, system], edges };
+  const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom, labelBottom) + 24, children: [...actors, system], edges };
   return { graph, relations, systemTitle, header, actors, cases, regions };
 }
