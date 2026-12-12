@@ -1,46 +1,70 @@
-# Validação do MVP 0.1.0
+# Validação 0.2.0 — implantação horizontal e tecnologias
 
-## Instalação e testes
+Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
 
-Ambiente: Windows x64 `10.0.26200`, Node `24.22.3`, npm `11.6.2`, Intel Core i3-10100F, 8 processadores lógicos, 15,86 GiB de RAM. Dependências instaladas do lockfile com `ci --ignore-scripts --no-audit --no-fund`: 3 pacotes na plataforma. O ambiente de execução fornecia Node, sem npm no PATH; a validação usou o npm oficial 11.6.2 extraído localmente, chamado pelo Node. Não foi instalado software global. O procedimento com `npm.cmd` documentado usa o mesmo comando do npm; o instalador gráfico do Node não foi exercitado.
+## Ambiente e procedimento
 
-Comando da suíte: `node --test tests/*.test.js` (também executado pelo script `npm test`). Resultado ampliado: **41 testes aprovados, zero falhas**, incluindo os quatro [contextos adicionais](validacao-contextos.md). Abrange a CLI real e testes de validação e geometria:
+Windows x64 10.0.26300, Node v24.22.3, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 processadores lógicos, 15.86 GiB de RAM. Dependências instaladas pelo lockfile. Acrescentada opentype.js 1.3.4 (MIT) para medir a fonte proporcional local; sem acesso remoto durante a renderização. As dependências foram instaladas com scripts desativados; nesta rodada não foi repetida a instalação limpa nem testado o instalador gráfico do Node. O procedimento de checkout e npm do README permanece aplicável. Fontes Source Sans 3 Semibold e Bold e seis vetores Devicon são locais, com licença e fonte preservadas em assets/ e third_party/.
 
-- Modelo válido e entradas incompletas, versão e campos desconhecidos, IDs duplicados, pais ausentes, ciclos de aninhamento, status/kind inválidos, relações inválidas, JSON malformado, texto e arquivo excessivos.
-- Caminhos com espaços e acentos, versão e ajuda, códigos de saída, saída padrão, substituição repetida, falha sem alterar PNG existente nem criar saída parcial, remoção do temporário em erro de gravação.
-- Contenção dos filhos, ausência de sobreposição entre irmãos, endpoints nas bordas dos cartões, segmentos ortogonais, rótulos posicionados e correção de coordenadas em relações entre grupos aninhados.
-- Pontas nas quatro direções, quebra de palavras longas, escape de XML e PNGs idênticos em renderizações repetidas no ambiente validado.
-- Renderização real com as APIs de rede do Node bloqueadas. A guarda cobre HTTP, HTTPS, sockets, TLS, UDP e fetch; não é uma regra de firewall do sistema operacional. O código de execução também foi verificado quanto a chamadas de rede e processos externos.
+Comandos executados:
 
-A instalação ocupa 12.811.680 bytes em node_modules no Windows x64, mais 512.836 bytes da fonte. Isso não inclui o runtime Node já instalado. A fonte tem SHA-256 `d9e2b23d19f8230be7146f409a52b1d23117e635e28f2e2892cf91b7382f325b`. O audit do npm não encontrou vulnerabilidades reportadas nas dependências da rodada; não é uma garantia de ausência de vulnerabilidades.
+```powershell
+node --test tests/*.test.js
+node scripts/benchmark.js
+node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
+```
+
+Os dez exemplos foram regenerados pela CLI da branch, incluindo o diagrama da própria ferramenta. A chamada normal continua sendo  `node bin/nodiagranm.js examples/tecnologias.json`.
+
+## Testes automatizados
+
+**67 testes aprovados, zero falhas.** A suíte usa a CLI real, além de validação e geometria:
+
+- Preserva os modelos v1 anteriores; novos campos são opcionais e a validação não altera a entrada. O layout padrão muda para horizontal;  `direction: "vertical"` preserva a alternativa vertical, sem prometer identidade com o PNG da versão anterior.
+- Verifica pessoas fora do ambiente, relações dirigidas com pessoas, símbolos semânticos, logos reais locais, resumo e legenda; tecnologia escrita em texto não infere logo ou provedor.
+- Rejeita direção desconhecida/nula, pessoa sem responsabilidade/com parent, IDs duplicados, roles inválidos, resumo excessivo, listas nulas/excessivas, ícones desconhecidos, repetidos, objetos, SVG bruto, nomes de protótipo e caminhos arbitrários.
+- Verifica contenção de filhos, separação de irmãos, endpoints nas bordas, ortogonalidade, posição dos rótulos, tradução entre grupos, pontas nas quatro direções e repetibilidade dos PNGs nos dez exemplos.
+- Exercita XML escapado, caminhos com espaços/acentos, códigos de saída, saída padrão, substituição atômica e preservação de PNG anterior, inclusive nas falhas dos novos campos.
+- Renderiza o exemplo enriquecido com APIs de rede Node bloqueadas. Essa guarda cobre HTTP/HTTPS, sockets, TLS, UDP e fetch; não é um firewall do sistema operacional. A inspeção de fonte também verifica ausência de chamadas de rede e processos externos no runtime.
+
+A correção dos contornos foi validada com a suíte completa e nova medição: banco usa cilindro sem caixa retangular por baixo; fila usa canal com tampa curva e marcadores de mensagens; web usa janela com barra de navegador; mobile usa dispositivo em proporção vertical, com margens para alto-falante e navegação. Os grupos usam borda simples contínua. O tema usa fonte proporcional local medida pelo opentype.js, títulos com contraste e cores suaves por função, com profundidade por silhueta traseira. A auditoria npm da rodada não reportou vulnerabilidades conhecidas. Um teste específico impede o retorno da caixa retangular em banco e fila.
 
 ## Inspeção visual
 
-Imagens finais produzidas pelo Nodiagranm e inspecionadas. O exemplo principal e o denso também foram inspecionados em prévias de **900 px de largura**, produzidas com o SVG interno e o mesmo renderizador da implementação, sem mudar o conteúdo/layout. As prévias são intermediárias, não artefatos públicos da CLI.
+A revisão de proporções mantém o mesmo modelo de arquitetura, com dimensões distintas para fila, web, mobile e banco, calculadas pela função e pelo conteúdo. Não são exigidas medidas no JSON de entrada. Na revisão final foram inspecionados os exemplos simples, denso e enriquecido horizontal: o logo RabbitMQ permanece acima dos metadados da fila, sem sobreposição observada. Logos únicos ficam junto ao título; múltiplas tecnologias usam etiquetas com nome. A fonte local Source Sans 3 usa peso 600 no corpo e 700 nos títulos. Uma silhueta traseira deslocada produz profundidade. O teste de colisão cobre títulos longos, quatro ícones e ambas as orientações; a CLI rejeita sobreposição entre as regiões de ícones e os limites reais das letras dentro do componente antes de gravar o PNG. Essa guarda não prova ausência universal de colisões no grafo inteiro.
 
-| Exemplo | O que foi conferido | Resultado |
-| --- | --- | --- |
-| [simples.png](../examples/simples.png) | Instância de sistema, ambiente e nó, ausência de status, acentos e rodapé com quebra. | Leitura clara, sem corte ou sobreposição. |
-| [implantacao.png](../examples/implantacao.png) | Nós aninhados, contêineres, dependência externa, publicado/pendente/proposto, SQL/SMTP e relações dirigidas. | Legível a 900 px; nomes, responsabilidades e rótulos preservados. Pontas entram verticalmente no Catálogo e Correio; cabeçalho Persistência legível. |
-| [denso.png](../examples/denso.png) | 12 instâncias, três estações, 10 relações, detalhe interno, acentos e externo. | Sem corte observado. Pontas acompanham as rotas. Na largura de 900 px, metadados e rótulos pequenos exigem ampliação; separar o conteúdo por estação é recomendado para PRs. |
-| [cli-local.png](../examples/cli-local.png) | Implantação da ferramenta, com runtime e arquivos locais. | Descreve a instalação independente e documenta a própria ferramenta. |
+Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enriquecido em resolução original. Após a correção das silhuetas e atualização da tipografia, os dez PNGs foram regenerados; foram inspecionados novamente os exemplos simples, denso e enriquecido horizontal/vertical em resolução original. As observações sobre redução a 900 px continuam sendo limites de leitura, sem garantia de legibilidade integral nessa largura.
 
-O caso principal teve duas correções verificadas: pontas passaram a usar a direção do último segmento, e a área textual dos cabeçalhos recebeu fundo para impedir a sobreposição do traçado ao título. A máscara pode deixar um pequeno intervalo visual na conexão ao cruzar o cabeçalho; origem, destino e direção permanecem visíveis. O teste denso também revelou deriva subpixel em uma rota composta, alinhada ao eixo antes do SVG.
+| Exemplo | Resultado observado |
+| --- | --- |
+| [tecnologias](../examples/tecnologias.png) | Fluxo horizontal, pessoa externa, mobile nos dispositivos, portal e serviços em máquinas virtuais Azure. Logos Vue, Ionic, Capacitor, Azure, RabbitMQ e PostgreSQL reconhecíveis, com nomes em texto e legenda. Sem cortes ou colisões observados. A 900 px responsabilidades, protocolos e legenda ficam pequenos: abrir o PNG original é necessário para conferência detalhada. |
+| [tecnologias-vertical](../examples/tecnologias-vertical.png) | Mesmo conteúdo com direção vertical. Melhora tamanho do texto a 900 px, mas exige rolagem. Máscaras interrompem trechos das conexões nos cabeçalhos para preservar títulos; origem, destino e ponta continuam visíveis. |
+| [simples](../examples/simples.png) | Um sistema sem tecnologia inferida, com legenda genérica e rodapé quebrado; sem corte observado. |
+| [implantacao](../examples/implantacao.png) | Aninhamento, externo e três status preservados. Setas agora chegam horizontalmente conforme as novas rotas; títulos não são atravessados por texto de conexão. A prévia reduz metadados; ampliar para os detalhes. |
+| [denso](../examples/denso.png) | Doze instâncias em três estações, dez relações e externo. Sem sobreposição de cartões/cortes observados; texto muito pequeno na prévia de 900 px. Não se afirma legibilidade integral nessa largura. |
+| [cli-local](../examples/cli-local.png) | Execução e arquivos locais documentados pela própria ferramenta, com conexões para leitura e gravação. |
+| [cenários](validacao-contextos.md) | Comércio, fila, sincronização e contingência preservam relações e status; os layouts horizontais têm larguras diferentes. A sincronização mantém ciclo permitido e rota de retorno ortogonal. |
 
-Não foi observada sobreposição de texto nos casos inspecionados. Isso não garante ausência de cruzamentos ou colisões em grafos arbitrários. O tema é único e a fonte é fixa. Acentos latinos foram validados; não há garantia para emojis e todos os alfabetos. Outras plataformas não foram executadas.
+A CLI avisa quando a largura lógica excede 1350 px, sem reduzir fontes para encaixar o conteúdo. Grafos arbitrários ainda podem ter cruzamentos ou requerer revisão do recorte. Não se garante ausência universal de colisões. C4 continua sendo a única notação implementada; pessoas são complemento contextual, não casos de uso UML. O catálogo de tecnologias é finito; não inclui todos os serviços Azure nem todas as stacks. Sem validação universal de emojis/alfabetos ou execução em outras plataformas.
 
-## Desempenho
+## Desempenho e reprodução
 
-Método reproduzível: `node scripts/benchmark.js`. Cinco processos Node novos, sequenciais, para cada modelo; tempo de parede medido no processo pai desde o lançamento até o encerramento da CLI, incluindo imports, layout, rasterização e gravação. Pico de RSS obtido por `process.resourceUsage().maxRSS` em KiB dentro do filho e convertido para MiB. Memória heap ao encerrar é registrada separadamente e não substitui RSS. Os dados não incluem memória do processo pai; carga do sistema e cache de disco não são controlados. A guarda de rede fica ativa em todas as execuções. Não se trata de um SLA nem de um benchmark entre produtos.
+Cinco processos Node novos por caso, sequenciais, com guarda de rede ativa. Tempo de parede inclui imports, layout, rasterização e gravação. Pico RSS por  `process.resourceUsage().maxRSS`, em KiB convertido para MiB; heap no encerramento é registrado separadamente. Cache de disco e carga do sistema não controlados. Não é SLA nem comparação entre produtos. Cada caso produziu o mesmo hash nas cinco repetições; isso não promete bytes iguais entre versões ou plataformas.
 
-| Modelo | Entrada UTF-8 | Nós / instâncias / externos / relações | Mediana | Mín.–máx. | Pico RSS | PNG |
-| --- | ---: | --- | ---: | --- | ---: | --- |
-| simples | 340 B | 1 / 1 / 0 / 0 | 499 ms | 479–618 ms | 89,6 MiB | 40.052 B · 582×846 |
-| implantacao | 1.498 B | 3 / 3 / 1 / 3 | 684 ms | 676–1.081 ms | 109,3 MiB | 141.888 B · 1086×2177 |
-| denso | 4.940 B | 4 / 12 / 1 / 10 | 1.192 ms | 922–1.423 ms | 127,4 MiB | 331.831 B · 1808×2417 |
+| Modelo | Entrada UTF-8 | Mediana | Mín.–máx. | Pico RSS | PNG |
+| --- | ---: | ---: | --- | ---: | --- |
+| simples | 348 B | 923 ms | 885–1682 ms | 110.7 MiB | 43526 B · 558×809 |
+| implantacao | 1521 B | 1429 ms | 1100–1727 ms | 142.0 MiB | 143911 B · 1929×1367 |
+| denso | 5144 B | 1506 ms | 1280–1654 ms | 163.1 MiB | 304345 B · 2766×1832 |
+| tecnologias | 2371 B | 993 ms | 948–1203 ms | 142.8 MiB | 185936 B · 2358×1131 |
+| tecnologias-vertical | 2398 B | 1156 ms | 944–1360 ms | 141.4 MiB | 181846 B · 956×2555 |
+| cenarios/comercio | 1435 B | 1929 ms | 1258–2369 ms | 139.3 MiB | 136752 B · 2424×1089 |
+| cenarios/fila | 1517 B | 1216 ms | 1170–2204 ms | 140.3 MiB | 145392 B · 1967×1230 |
+| cenarios/sincronizacao | 1521 B | 1178 ms | 1117–1962 ms | 141.1 MiB | 135327 B · 2342×1053 |
+| cenarios/contingencia | 1396 B | 1267 ms | 1117–1868 ms | 133.6 MiB | 127001 B · 1796×1104 |
 
-Os cinco PNGs de cada modelo tiveram SHA-256 idêntico entre si, nesta plataforma e instalação. Os modelos e amostras completas com hashes estão em [benchmark.json](benchmark.json); resultados novos são gravados em `work/benchmark/results.json`. Não se promete identidade de bytes em plataformas ou versões diferentes. Não foi quantificada economia de tokens: não existe comparação de referência reproduzível neste MVP.
+Amostras, métricas e SHA-256 completos em [benchmark.json](benchmark.json) e [benchmark-contextos.json](benchmark-contextos.json). O segundo contém também os dois exemplos enriquecidos. O script grava em work/benchmark/results.json; os relatórios versionados são cópias da rodada descrita. Não foi quantificada economia de tokens, nem se afirma melhoria de desempenho em relação a rodadas anteriores.
 
-## Conteúdo público e licença
+## Integridade pública e custos
 
-Auditoria de README, docs, exemplos, fontes e testes: sem caminhos pessoais absolutos, dados corporativos, credenciais ou recados de coordenação. Exemplos genéricos originais; o modelo da própria ferramenta representa uma instalação genérica. Instruções para agentes ficam no AGENTS.md. As licenças e avisos de terceiros foram preservados, com fontes oficiais em third_party/NOTICE.md. A licença de redistribuição do código próprio e dos exemplos permanece pendente de Pedro, conforme o estado `UNLICENSED` do pacote; não foi declarada uma licença aberta nesta entrega.
+Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenciais, dados corporativos ou material enviado a geradores. Logos obtidos diretamente do repositório oficial Devicon, por commit fixo, sob MIT; fonte OFL e licenças de dependências preservadas. Marcas identificam tecnologias declaradas, sem afirmar afiliação. Execução inteiramente local, sem API, serviço remoto, infraestrutura ou cobrança por diagrama. Escolha de licença própria e publicação de release continuam pendentes.

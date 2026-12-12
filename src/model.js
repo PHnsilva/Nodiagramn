@@ -1,3 +1,4 @@
+import { technologyIcons } from './catalog.js';
 export class InputError extends Error {}
 
 const statuses = ['publicado', 'pendente', 'proposto'];
@@ -21,19 +22,22 @@ function status(item, path) {
 
 /** Validate content only. Business facts and evidence remain the author's responsibility. */
 export function validate(model) {
-  object(model, 'entrada', ['version', 'title', 'environment', 'nodes', 'instances', 'externals', 'relationships']);
+  object(model, 'entrada', ['version', 'title', 'environment', 'nodes', 'instances', 'externals', 'relationships', 'direction', 'summary', 'people']);
   if (model.version !== 1) fail('version: use 1.');
   text(model.title, 'title', true, 100);
   text(model.environment, 'environment', true, 80);
+  text(model.summary, 'summary', false, 300);
+  if (model.direction !== undefined && !['horizontal', 'vertical'].includes(model.direction)) fail('direction: use horizontal ou vertical.');
+  list(model.people === undefined ? [] : model.people, 'people', 0, 20);
   list(model.nodes, 'nodes', 1, 40);
   list(model.instances, 'instances', 1, 80);
   list(model.externals === undefined ? [] : model.externals, 'externals', 0, 40);
   list(model.relationships, 'relationships', 0, 160);
   const ids = new Map();
-  for (const [category, items] of [['nodes', model.nodes], ['instances', model.instances], ['externals', model.externals ?? []]]) {
+  for (const [category, items] of [['nodes', model.nodes], ['instances', model.instances], ['externals', model.externals ?? []], ['people', model.people ?? []]]) {
     items.forEach((item, i) => {
       const path = `${category}[${i}]`;
-      const common = ['id', 'name', 'technology', 'status'];
+      const common = ['id', 'name', 'technology', 'status', 'role', 'icons'];
       const allowed = category === 'nodes' ? [...common, 'parent', 'description'] : [...common, 'responsibility', 'details', ...(category === 'instances' ? ['parent', 'kind'] : [])];
       object(item, path, allowed);
       if (typeof item.id !== 'string' || !/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/u.test(item.id)) fail(`${path}.id: use letra inicial, letras, números, _ ou - (até 64).`);
@@ -42,6 +46,13 @@ export function validate(model) {
       text(item.name, `${path}.name`, true, 80);
       text(item.technology, `${path}.technology`, false, 80);
       status(item, path);
+      const allowedRoles = category === 'people' ? ['user'] : category === 'nodes' ? ['hosting'] : ['web', 'mobile', 'queue', 'database', 'hosting'];
+      if (item.role !== undefined && !allowedRoles.includes(item.role)) fail(`${path}.role: use ${allowedRoles.join(', ')}.`);
+      if (item.icons !== undefined) {
+        list(item.icons, `${path}.icons`, 0, 4);
+        for (const key of item.icons) if (typeof key !== 'string' || !Object.hasOwn(technologyIcons, key)) fail(`${path}.icons: ícone desconhecido; use ${Object.keys(technologyIcons).join(', ')}.`);
+        if (new Set(item.icons).size !== item.icons.length) fail(`${path}.icons: ícone duplicado.`);
+      }
       if (category === 'nodes') {
         text(item.description, `${path}.description`, false, 200);
         text(item.parent, `${path}.parent`, false, 64);

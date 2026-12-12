@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "title": "Biblioteca Aurora · canais e reservas",
+  "summary": "Web e mobile acessam reservas; RabbitMQ e PostgreSQL nas máquinas virtuais Azure. Exemplo sintético.",
+  "environment": "Implantação ilustrativa",
+  "people": [
+    {
+      "id": "reader",
+      "name": "Leitor",
+      "responsibility": "Consulta e reserva livros."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "device",
+      "name": "Dispositivo do leitor"
+    },
+    {
+      "id": "cloud",
+      "name": "Azure · máquinas virtuais",
+      "role": "hosting",
+      "icons": [
+        "azure"
+      ]
+    }
+  ],
+  "instances": [
+    {
+      "id": "mobile",
+      "parent": "device",
+      "kind": "container",
+      "role": "mobile",
+      "name": "App Aurora",
+      "responsibility": "Reserva pelo celular.",
+      "technology": "Ionic Vue + Capacitor",
+      "icons": [
+        "ionic",
+        "vue",
+        "capacitor"
+      ]
+    },
+    {
+      "id": "web",
+      "parent": "cloud",
+      "kind": "container",
+      "role": "web",
+      "name": "Portal Aurora",
+      "responsibility": "Serve o portal de reservas.",
+      "technology": "Vue.js + backend Node.js",
+      "icons": [
+        "vue"
+      ]
+    },
+    {
+      "id": "queue",
+      "parent": "cloud",
+      "kind": "container",
+      "role": "queue",
+      "name": "Reservas",
+      "responsibility": "Retém pedidos até consumo.",
+      "technology": "RabbitMQ · autogerenciado",
+      "icons": [
+        "rabbitmq"
+      ]
+    },
+    {
+      "id": "db",
+      "parent": "cloud",
+      "kind": "container",
+      "role": "database",
+      "name": "Catálogo",
+      "responsibility": "Persiste livros e reservas.",
+      "technology": "PostgreSQL · autogerenciado",
+      "icons": [
+        "postgresql"
+      ],
+      "status": "proposto"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "reader",
+      "to": "web",
+      "label": "Consulta",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "reader",
+      "to": "mobile",
+      "label": "Usa"
+    },
+    {
+      "from": "mobile",
+      "to": "web",
+      "label": "Reserva",
+      "technology": "HTTPS"
+    },
+    {
+      "from": "web",
+      "to": "queue",
+      "label": "Publica pedido",
+      "technology": "AMQP"
+    },
+    {
+      "from": "web",
+      "to": "db",
+      "label": "Consulta e persiste",
+      "technology": "SQL"
+    }
+  ]
+}

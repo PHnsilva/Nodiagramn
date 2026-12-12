@@ -1,6 +1,6 @@
 # Escopo, requisitos e aceite do MVP
 
-Fonte de escopo: [issue #1](https://github.com/PHnsilva/nodiagranm/issues/1). A base inicial tinha apenas um README (`9a453403da39984db97c05dc9df1502b46308294`). O MVP não amplia o catálogo para outras notações.
+Fonte de escopo: [issue #1](https://github.com/PHnsilva/nodiagranm/issues/1). A base inicial tinha apenas um README (`9a453403da39984db97c05dc9df1502b46308294`). O MVP não amplia o catálogo para outras notações. A [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30) acrescenta disposição horizontal/vertical, símbolos semânticos, logos locais explícitos, pessoas contextuais e resumo na versão de desenvolvimento 0.2.0.
 
 ## Objetivo e casos de uso
 
@@ -16,13 +16,13 @@ O agente recebe escopo, regras de negócio, decisões arquiteturais, requisitos,
 ## Regras e requisitos
 
 - Um ambiente por imagem. Nós de implantação podem conter nós e instâncias. Uma instância representa sistema ou contêiner de software, não uma classe ou pessoa.
-- Dependências externas ficam fora da borda do ambiente. Relações dirigidas conectam instâncias e/ou externos; rótulo obrigatório e tecnologia opcional. A direção é a indicada no modelo, não uma inferência de execução.
+- Dependências externas ficam fora da borda do ambiente. Pessoas opcionais ficam fora desse ambiente como contexto complementar, sem `parent`. Relações dirigidas conectam instâncias, externos e/ou pessoas; rótulo obrigatório e tecnologia opcional. A direção é a indicada no modelo, não uma inferência de execução.
 - IDs únicos em todas as categorias. Todo parent referencia um nó existente. Aninhamento acíclico. Relações cíclicas são permitidas; relações consigo mesmo, duplicadas com mesmo rótulo e entre grupos são inválidas.
 - `publicado`, `pendente`, `proposto` são anotações opcionais, explícitas em texto. Não são herdadas dos grupos nem calculadas a partir do código.
 - O autor define nome e responsabilidade; tecnologia, descrição de nó e detalhe interno são opcionais. Não recebe coordenadas por projeto.
-- Tema padrão: cabeçalho, grupos suaves, cartões, ícones originais genéricos, rótulos com fundo e setas ortogonais; status proposto usa também tracejado. Cabeçalhos de grupo têm máscara na área textual para não serem atravessados por conexões.
+- Tema padrão: cabeçalho, grupos suaves, cartões, símbolos semânticos originais, logos locais licenciados escolhidos explicitamente, legenda automática, rótulos com fundo e setas ortogonais; status proposto usa também tracejado. Cabeçalhos de grupo têm máscara na área textual para não serem atravessados por conexões.
 - PNG é a saída pública. Layout e SVG são internos. Escrita via arquivo temporário no mesmo diretório e renomeação, após validação e renderização completas. Falhas normais removem o temporário. Interrupção abrupta do processo pode deixar um `.tmp`, sem publicar PNG parcial.
-- Limites estruturais e de texto previnem entradas excessivas: arquivo 1 MiB; 80 elementos totais; até 40 nós, 80 instâncias, 40 externos e 160 relações; cadeia com até 12 nós. Texto: título 100, ambiente 80, ID 64, nome 80, tecnologia 80 (relação 60), descrição 200, responsabilidade 240, detalhes 360, rótulo 100. Área lógica máxima: 12 milhões de pixels, largura 8000 e altura 12000 antes do zoom fixo de 1,5. Dividir diagramas é preferível a reduzir a fonte.
+- Limites estruturais e de texto previnem entradas excessivas: arquivo 1 MiB; 80 elementos totais (incluindo pessoas); até 40 nós, 80 instâncias, 40 externos, 20 pessoas e 160 relações; cadeia com até 12 nós. Texto: título 100, ambiente 80, ID 64, nome 80, tecnologia 80 (relação 60), descrição 200, responsabilidade 240, detalhes 360, rótulo 100; resumo 300. Cada elemento aceita até quatro ícones distintos do catálogo fechado. Direção padrão horizontal; alternativa vertical. Área lógica máxima: 12 milhões de pixels, largura 8000 e altura 12000 antes do zoom fixo de 1,5. Dividir diagramas é preferível a reduzir a fonte.
 - CLI sem rede, telemetria, infraestrutura ou serviços dos sistemas ilustrados. Exemplos públicos sintéticos. O agente continua responsável por fatos, evidências, privacidade e revisão visual.
 
 ## Matriz de aceite
@@ -37,10 +37,12 @@ O agente recebe escopo, regras de negócio, decisões arquiteturais, requisitos,
 | Simples/denso, tempo, memória, tamanho, inspeção | `validacao.md` e amostras em `benchmark.json`; sem promessa de economia de tokens. |
 | PR vinculado e decisão de merge/release | PR fecha #1 somente se Pedro realizar o merge; sem release nesta entrega. |
 
-Limitação deliberada registrada por orientação posterior: **a licença do código próprio e dos exemplos não foi escolhida** (`UNLICENSED`). Portanto o item original sobre exemplo sob licença de redistribuição adequada fica pendente dessa decisão, preservadas as licenças dos componentes usados. Os exemplos são originais, não contêm material corporativo nem imagens de terceiros além da fonte sob OFL.
+Limitação deliberada registrada por orientação posterior: **a licença do código próprio e dos exemplos não foi escolhida** (`UNLICENSED`). Portanto o item original sobre exemplo sob licença de redistribuição adequada fica pendente dessa decisão, preservadas as licenças dos componentes usados. Os exemplos são originais, não contêm material corporativo e preservam fonte sob OFL e logos Devicon sob MIT, com avisos em third_party/.
 
 ## Custos e fora de escopo
 
 Execução usa CPU/disco locais e componentes gratuitos; não requer cartão, assinatura nem API. Downloads iniciais de Node/npm e dependências requerem internet. Não foi usado serviço de geração de imagem, pipeline pago, deploy nem infraestrutura.
 
 UML de atividades vem em #2 e casos de uso em #3. Outras notações têm issues próprias. Documentos longos em PDF com Markdown editável estão em #28; não exigem gerador de PDF neste MVP. Editor visual, coordenadas manuais, renderização remota e validação semântica de fatos não fazem parte do escopo.
+
+A seleção de diagramas é orientada pelas perguntas e decisões de cada projeto, usando o mínimo suficiente; não há contagem obrigatória nem exigência de gerar todas as notações disponíveis. A validação estrutural não verifica correspondência entre `role`, ícone, stack declarada e infraestrutura real: essa conferência semântica permanece com o autor.

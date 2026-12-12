@@ -30,6 +30,27 @@ const invalid = [
   ['oversized text', m => m.title = 'x'.repeat(101), /100/],
   ['control character', m => m.title = 'bad\u0000', /controles/]
 ];
+invalid.push(
+  ['unknown direction', m => m.direction = 'diagonal', /direction/],
+  ['null direction', m => m.direction = null, /direction/],
+  ['oversized summary', m => m.summary = 'x'.repeat(301), /summary/],
+  ['null people', m => m.people = null, /people/],
+  ['person without responsibility', m => m.people = [{ id: 'reader', name: 'Leitor' }], /responsibility/],
+  ['person inside group', m => m.people = [{ id: 'reader', name: 'Leitor', responsibility: 'Consulta', parent: 'host' }], /parent/],
+  ['person duplicate id', m => m.people = [{ id: 'web', name: 'Leitor', responsibility: 'Consulta' }], /duplicado/],
+  ['unknown semantic role', m => m.instances[0].role = 'magic', /role/],
+  ['person role on instance', m => m.instances[0].role = 'user', /role/],
+  ['non-host role on deployment', m => m.nodes[0].role = 'web', /role/],
+  ['unknown icon', m => m.instances[0].icons = ['unknown'], /icons/],
+  ['icon path traversal', m => m.instances[0].icons = ['../assets/x.svg'], /icons/],
+  ['raw SVG icon', m => m.instances[0].icons = ['<svg/>'], /icons/],
+  ['prototype icon name', m => m.instances[0].icons = ['toString'], /icons/],
+  ['null icons', m => m.instances[0].icons = null, /icons/],
+  ['object icon', m => m.instances[0].icons = [{}], /icons/],
+  ['duplicate icons', m => m.instances[0].icons = ['vue', 'vue'], /duplicado/],
+  ['excessive icons', m => m.instances[0].icons = Array(5).fill('vue'), /icons/],
+  ['excessive people', m => m.people = Array(21).fill({}), /people/]
+);
 for (const [name, change, pattern] of invalid) test(`rejects ${name}`, () => {
   const model = structuredClone(example); change(model);
   assert.throws(() => validate(model), error => error instanceof InputError && pattern.test(error.message));
@@ -38,4 +59,12 @@ test('relationship cycles are valid; only containment must be acyclic', () => {
   const model = structuredClone(example);
   model.relationships.push({ from: 'db', to: 'web', label: 'Notifica' });
   validate(model);
+});
+test('extended v1 accepts people, both directions and explicit catalog without mutation', async () => {
+  const enriched = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
+  const before = structuredClone(enriched);
+  assert.equal(validate(enriched), enriched);
+  assert.deepEqual(enriched, before);
+  validate({ ...enriched, direction: 'vertical' });
+  validate({ ...enriched, direction: 'horizontal' });
 });
