@@ -115,11 +115,16 @@ export async function renderActivity(model) {
     partitions.push({ id, lines, info, logical, headerHeight: 22 + lines.length * 22 + info.length * 17 });
     return { id, children: items, layoutOptions: { 'elk.padding': `[top=${top},left=24,bottom=24,right=24]`, 'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})` } };
   };
-  const laneNodes = (nodes, suffix = '') => model.lanes?.length ? model.lanes.filter(lane => nodes.some(n => n.lane === lane.id)).map(lane => partition(suffix ? '$lane-' + suffix + '-' + lane.id : lane.id, lane.name, nodes.filter(n => n.lane === lane.id).map(make), false)) : nodes.map(make);
+  const laneNodes = (nodes, groupId) => model.lanes?.length ? model.lanes.filter(lane => nodes.some(n => n.lane === lane.id)).map(lane => {
+    const id = groupId === undefined ? lane.id : groupId === null
+      ? `$lane-u-${lane.id.length}-${lane.id}`
+      : `$lane-g-${groupId.length}-${groupId}-${lane.id.length}-${lane.id}`;
+    return partition(id, lane.name, nodes.filter(n => n.lane === lane.id).map(make), false);
+  }) : nodes.map(make);
   let children;
   if (model.groups?.length) {
     children = model.groups.map(g => partition(g.id, g.name, laneNodes(model.nodes.filter(n => n.group === g.id), g.id), true, [groupLabel(g), g.status, g.description].filter(Boolean).join(' · ')));
-    children.push(...laneNodes(model.nodes.filter(n => !n.group), 'ungrouped'));
+    children.push(...laneNodes(model.nodes.filter(n => !n.group), null));
   } else children = laneNodes(model.nodes);
   const edges = model.flows.map((f, i) => ({ id: `$e${i}`, sources: [f.from], targets: [f.to], labels: label([f.guard ? `[${f.guard}]` : '', f.label].filter(Boolean).join('\n')) }));
   const graph = await layoutGraph(children, edges, direction), boxes = positions(graph);
