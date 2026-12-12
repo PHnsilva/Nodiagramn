@@ -37,7 +37,7 @@ O agente recebe escopo, regras de negócio, decisões arquiteturais, requisitos,
 | Simples/denso, tempo, memória, tamanho, inspeção | `validacao.md` e amostras em `benchmark.json`; sem promessa de economia de tokens. |
 | PR vinculado e decisão de merge/release | PR fecha #1 somente se Pedro realizar o merge; sem release nesta entrega. |
 
-Limitação deliberada registrada por orientação posterior: **a licença do código próprio e dos exemplos não foi escolhida** (`UNLICENSED`). Portanto o item original sobre exemplo sob licença de redistribuição adequada fica pendente dessa decisão, preservadas as licenças dos componentes usados. Os exemplos são originais, não contêm material corporativo nem imagens de terceiros além da fonte sob OFL.
+O código próprio e os exemplos originais seguem a Licença Proprietária de Consulta (LPC) 1.0, descrita em [LICENSE](../LICENSE). Ela permite somente consulta visual, exige autorização prévia por escrito para qualquer outro uso e não substitui os avisos/licenças dos componentes de terceiros. Os exemplos continuam originais, sintéticos e sem material corporativo; a fonte incorporada ao PNG permanece sob OFL.
 
 ## Custos e fora de escopo
 
