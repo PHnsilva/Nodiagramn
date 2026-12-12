@@ -1,6 +1,6 @@
 # Nodiagranm
 
-> **Licença:** [Licença Proprietária de Consulta (LPC) 1.0](LICENSE). A licença permite somente a consulta visual; qualquer outro uso requer autorização prévia por escrito, sujeito aos termos da plataforma e a permissões anteriores.
+> **Licença:** [Licença Proprietária de Consulta (LPC) 1.0](LICENSE). Quer usar, adaptar ou integrar esta ferramenta? Envie uma breve descrição para [PHnsilva1@gmail.com](mailto:PHnsilva1@gmail.com) e aguarde autorização expressa por escrito antes de começar. Consulte [LICENSE](LICENSE) para os termos completos.
 CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação**, com grupos aninhados, cartões, setas ortogonais rotuladas e status opcional. Versão de desenvolvimento **0.1.0**, sem release publicada.
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
@@ -109,6 +109,6 @@ Implementado nesta branch: **C4 de implantação** ([issue #1](https://github.co
 
 Planejado, sem implementação neste MVP: [UML de atividades #2](https://github.com/PHnsilva/nodiagranm/issues/2), depois [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
 
-O pacote continua marcado `private: true`. O código e os exemplos originais seguem a Licença Proprietária de Consulta (LPC) 1.0, descrita em [LICENSE](LICENSE); ela permite somente consulta visual e exige autorização prévia por escrito para qualquer outro uso. Como este repositório é público, também se aplicam as permissões limitadas concedidas pelos termos do GitHub. Fonte, dependências e avisos de terceiros mantêm suas licenças próprias. Merge e publicação de versões ficam a cargo de Pedro.
+O pacote continua marcado `private: true`. O código e os exemplos originais seguem a [Licença Proprietária de Consulta (LPC) 1.0](LICENSE). Quer usar, adaptar ou integrar a ferramenta? Envie uma breve descrição para [PHnsilva1@gmail.com](mailto:PHnsilva1@gmail.com) e aguarde autorização expressa por escrito antes de começar. Como este repositório é público, também se aplicam as permissões limitadas concedidas pelos termos do GitHub. Fonte, dependências e avisos de terceiros mantêm suas licenças próprias. Merge e publicação de versões ficam a cargo de Pedro.
 
 Leia [escopo e critérios](docs/escopo.md), [decisões arquiteturais](docs/arquitetura.md) e [validação](docs/validacao.md). A sequência de novas notações está no backlog de issues.
