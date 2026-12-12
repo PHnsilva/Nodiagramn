@@ -146,6 +146,28 @@ test('usecase multiline extend conditions stay within the diagram bounds', async
   assert.ok(label.text.split('\n').length >= 50, 'condition line breaks are retained');
   assert.ok(label.y >= 0, `label starts inside graph (${label.y})`);
   assert.ok(label.y + label.height <= result.graph.height, 'label ends inside graph');
+  const route = result.routes.find(edge => edge.from === extend.from && edge.to === extend.to);
+  const ellipseEquation = (point, box) => ((point.x - box.x - box.width / 2) / (box.width / 2)) ** 2 + ((point.y - box.y - box.height / 2) / (box.height / 2)) ** 2;
+  assert.ok(Math.abs(ellipseEquation(route.points[0], result.boxes.get(extend.from)) - 1) < 0.01, 'route starts on the source ellipse');
+  assert.ok(Math.abs(ellipseEquation(route.points.at(-1), result.boxes.get(extend.to)) - 1) < 0.01, 'route ends on the target ellipse');
+});
+
+test('usecase system captions remain inside very tall ellipses', async () => {
+  const source = model();
+  source.presentation.icons = false;
+  const item = source.useCases.find(entry => entry.id === 'request');
+  item.name = Array.from({ length: 50 }, () => 'a').join('\n');
+  item.system = 'identity';
+  const result = await render(source), ellipse = result.boxes.get(item.id), caption = result.captionBoxes.get(item.id);
+  assert.ok(caption, 'system caption is present');
+  const textShift = Math.min(56, ellipse.lines.length * 3);
+  const finalTextBottom = ellipse.y + ellipse.height / 2 - textShift + (ellipse.lines.length - 1) * 12.5 + 11;
+  assert.ok(caption.y >= finalTextBottom + 8, 'system caption stays below the use-case name');
+  const inside = (x, y) => ((x - ellipse.x - ellipse.width / 2) / (ellipse.width / 2)) ** 2 + ((y - ellipse.y - ellipse.height / 2) / (ellipse.height / 2)) ** 2 < 1;
+  for (const [x, y] of [[caption.x, caption.y], [caption.x + caption.width, caption.y], [caption.x, caption.y + caption.height], [caption.x + caption.width, caption.y + caption.height]]) {
+    assert.ok(inside(x, y), `caption corner (${x}, ${y}) stays inside ellipse`);
+  }
+  assert.match(result.svg, /data-system-caption="identity"/u);
 });
 
 test('usecase installed CLI contract: offline, check, spaces and failure preserves PNG', async () => {
