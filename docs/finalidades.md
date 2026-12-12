@@ -82,6 +82,8 @@ Não combine `groupingOptions` com `groups`/`group` fixos. IDs dos grupos são �
 
 Modelos antigos com `groups` fixos continuam válidos. Uma preferência global incompatível é avisada e preserva esses grupos; uma escolha explícita incompatível retorna erro com orientação para declarar a alternativa. Escolher `none` remove os grupos lógicos da imagem, inclusive nesses modelos. Sem configuração, os PNGs antigos preservam seus bytes.
 
+Ao definir uma finalidade num modelo antigo com grupos fixos, o resolvedor aplica uma recomendação somente quando todos os grupos existentes têm esse tipo. A finalidade de implantação recomenda `none` e remove os grupos lógicos. Se não houver recomendação compatível, os grupos são preservados com aviso; a finalidade nunca inventa membros nem renomeia tipos.
+
 Hospedagem permanece física na implantação; o mesmo grupo lógico pode aparecer em mais de um host. Um módulo não vira uma unidade de execução. Alterar a finalidade não altera fatos, atores ou responsáveis.
 
 ## Integração das próximas notações

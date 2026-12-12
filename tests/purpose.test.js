@@ -102,6 +102,29 @@ test('legacy content retains its grouping under incompatible global preferences'
   assert.throws(() => resolveView(invalid, { overrides: { grouping: 'none' } }), /agrupamento/u);
 });
 
+test('purpose overrides resolve fixed groups only when the recommendation fits', () => {
+  const deployment = load('implantacao-agrupada');
+  const deploymentView = resolveView(deployment, { overrides: { purpose: 'deployment' } });
+  assert.equal(deploymentView.selection.grouping, 'none');
+  assert.equal(deploymentView.model.groups, undefined);
+  assert.ok(deploymentView.model.instances.every(instance => instance.group === undefined));
+
+  const useCases = load('casos-de-uso-processos');
+  const useCaseView = resolveView(useCases, { overrides: { purpose: 'objectives' } });
+  assert.equal(useCaseView.selection.grouping, 'business-process');
+  assert.deepEqual(useCaseView.model.groups, useCases.groups);
+
+  const activity = load('atividades-agrupadas');
+  const activityView = resolveView(activity, { overrides: { purpose: 'flow' } });
+  assert.equal(activityView.selection.grouping, 'business-process');
+  assert.deepEqual(activityView.model.groups, activity.groups);
+
+  const incompatible = resolveView(deployment, { overrides: { purpose: 'modular-structure' } });
+  assert.equal(incompatible.selection.grouping, undefined);
+  assert.deepEqual(incompatible.model.groups, deployment.groups);
+  assert.match(incompatible.warnings[0], /compatível/u);
+});
+
 for (const name of ['configuracao-casos-de-uso', 'configuracao-atividades', 'configuracao-implantacao']) {
   test(`${name}: shared choices render actual selected groups and preserve physical semantics`, async () => {
     const m = load(name), first = await render(m), repeated = await render(m);

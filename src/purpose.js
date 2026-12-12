@@ -79,6 +79,14 @@ export function prepareView(model, { preferences = {}, overrides = {} } = {}) {
     if (grouping !== 'none' && !Object.hasOwn(options, grouping)) fail(`Agrupamento "${grouping}" indisponível no modelo. Disponíveis: ${Object.keys(options).join(', ')}, none. Declare a alternativa ou escolha outra.`);
   }
   let content = plainModel(model);
+  if (options === undefined && grouping === undefined && purpose !== undefined) {
+    const fixed = content.groups ?? [];
+    if (recommendations.includes('none')) grouping = 'none';
+    else {
+      grouping = recommendations.find(kind => fixed.length && fixed.every(group => group.kind === kind));
+      if (grouping === undefined) warnings.push(`Finalidade "${purpose}" não tem agrupamento recomendado compatível com os grupos fixos deste modelo; os agrupamentos existentes foram preservados.`);
+    }
+  }
   if (grouping === 'none' && collection) content = withoutGroups(content, collection);
   else if (options !== undefined) content = materialize(model, collection, options[grouping]);
   else if (grouping !== undefined) {
