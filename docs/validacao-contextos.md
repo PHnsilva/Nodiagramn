@@ -11,33 +11,29 @@ Quatro cenários sintéticos ampliam a cobertura do MVP. Eles exercitam a mesma 
 | [sincronizacao](../examples/cenarios/sincronizacao.png) | Coleta local durante falta de conexão e sincronização posterior com a central. | Armazenamentos separados; duas relações opostas com rótulos distintos; ciclo de comunicação permitido sem ciclo de aninhamento. |
 | [contingencia](../examples/cenarios/contingencia.png) | Serviço ativo com réplica e acesso após promoção propostos. | Separação entre publicado e proposto; replicação e acesso condicional como rótulos; pontas e grupos legíveis. |
 
-Os quatro PNGs foram gerados pela CLI e inspecionados. Não foram observados cartões sobrepostos, títulos cortados ou pontas com direção incorreta. Relações que cruzam a área textual de cabeçalhos continuam usando a máscara documentada no MVP. O layout vertical aumenta a altura dos PNGs; abrir a imagem inteira pode exigir rolagem. A leitura do conteúdo não foi obtida por redução de fontes.
+Os quatro PNGs foram regenerados com a versão de desenvolvimento 0.2.0 e inspecionados em prévias de 900 px, junto aos demais exemplos. Não foram observados cartões sobrepostos, títulos cortados ou pontas incorretas. A disposição é horizontal por padrão; o tamanho do texto na prévia varia com a largura do grafo e pode exigir ampliação do PNG. Na sincronização há ciclo de comunicação com rota de retorno ortogonal, sem ciclo de aninhamento. Cabeçalhos preservam a máscara de fundo na área textual.
 
 ## Testes automatizados
 
-Suíte ampliada: **41 testes aprovados, zero falhas** com `node --test tests/*.test.js`. Os quatro novos modelos passam pelas mesmas verificações de contenção, separação entre irmãos, extremos das setas nas bordas, ortogonalidade, posições dos rótulos, coordenadas entre grupos e igualdade dos PNGs em duas renderizações. Permanecem os testes de falhas de entrada, referências, IDs, ciclos de aninhamento, XML, saída atômica e execução offline.
+A suíte completa passou com **67 testes, zero falhas**, por `node --test tests/*.test.js`. Os quatro modelos continuam cobrindo contenção, separação de irmãos, extremos das setas nas bordas, ortogonalidade, rótulos, tradução entre grupos e repetição idêntica de PNG. A suíte inclui os modelos anteriores e os novos recursos da [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30), com pessoas, símbolos e logos locais, direção alternativa e rejeição de entradas inválidas.
 
-## Medições
+## Medições 0.2.0
 
-Ambiente Windows x64, Node oficial 24.22.3 com npm 11.19.1. Instalação do Node proveniente de `nodejs.org`, ZIP conferido contra o SHA-256 oficial: `e612af99f626ab415ea225af6bce5c971feb448cb5cae250bb1c3fa50c5f7d9f`. O binário e suas licenças ficam na instalação do usuário, fora do repositório. Os demais componentes mantêm o lockfile e os avisos de terceiros do MVP.
-
-Método igual ao relatório principal: cinco processos novos por modelo, tempo total de execução e gravação, pico RSS do processo filho, APIs de rede do Node bloqueadas. Cache de disco e carga do sistema não são controlados. Comando:
+Mesmo método, ambiente e limites do [relatório principal](validacao.md): cinco processos novos por caso, medição total até a gravação e pico RSS do filho, com APIs de rede Node bloqueadas. Comando:
 
 ```powershell
-node scripts/benchmark.js cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
+node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
 ```
 
 | Modelo | Entrada | Mediana | Mín.–máx. | Pico RSS | PNG |
 | --- | ---: | ---: | --- | ---: | --- |
-| comercio | 1.412 B | 463 ms | 450–469 ms | 95,4 MiB | 138.149 B · 804×2327 |
-| fila | 1.494 B | 483 ms | 476–651 ms | 98,4 MiB | 150.456 B · 1086×2147 |
-| sincronizacao | 1.500 B | 472 ms | 458–511 ms | 95,5 MiB | 139.841 B · 948×2061 |
-| contingencia | 1.376 B | 576 ms | 481–892 ms | 91,4 MiB | 124.788 B · 780×1896 |
+| comercio | 1435 B | 1929 ms | 1258–2369 ms | 139.3 MiB | 136752 B · 2424×1089 |
+| fila | 1517 B | 1216 ms | 1170–2204 ms | 140.3 MiB | 145392 B · 1967×1230 |
+| sincronizacao | 1521 B | 1178 ms | 1117–1962 ms | 141.1 MiB | 135327 B · 2342×1053 |
+| contingencia | 1396 B | 1267 ms | 1117–1868 ms | 133.6 MiB | 127001 B · 1796×1104 |
 
-As cinco repetições de cada modelo produziram PNGs com o mesmo hash. Amostras e hashes completos: [benchmark-contextos.json](benchmark-contextos.json). Os tempos desta rodada não são usados para afirmar melhoria em relação à primeira, pois a carga do sistema não foi isolada.
+Todos os cinco PNGs de cada caso tiveram o mesmo hash. Amostras e hashes completos em [benchmark-contextos.json](benchmark-contextos.json), incluindo os dois exemplos enriquecidos na mesma rodada. Cache de disco e carga do sistema não são isolados; não há comparação de melhoria com medições anteriores.
 
-## Instalação e execução fora do checkout
+## Instalação e execução
 
-Verificada instalação por usuário do comando `nodiagranm.cmd`, com vínculo para o checkout, Node próprio e PATH do usuário. O comando informou versão 0.1.0 e gerou o PNG de contingência a partir de outro diretório, usando somente a instalação do usuário. Não depende do runtime interno do Codex. Dependências instaladas com scripts desativados; registro do comando feito com pacote local e modo offline, sem publicação no npm, release ou serviço remoto.
-
-O README descreve a instalação opcional em um prefixo do usuário. A licença própria continua pendente (`UNLICENSED`); esta rodada não escolheu licença nem modificou permissões globais do computador.
+O README documenta a instalação opcional por usuário a partir do checkout, em modo offline e sem publicação no npm. Nesta rodada as dependências do lockfile já estavam instaladas; não foi repetida a instalação limpa nem exercitado o instalador gráfico do Node. Execução, testes e benchmark usam o ponto de entrada normal da CLI. Não foram alteradas permissões globais, criado serviço remoto ou escolhida licença para o código próprio.

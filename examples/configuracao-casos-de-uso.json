@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Biblioteca Aurora · acesso ao acervo",
+  "system": "Portal de acesso",
+  "summary": "Solicitante pede acesso; revisor aprova ou recusa. Notificação integra os dois resultados. Exemplo sintético.",
+  "actors": [
+    {
+      "id": "requester",
+      "name": "Solicitante"
+    },
+    {
+      "id": "reviewer",
+      "name": "Revisor"
+    }
+  ],
+  "useCases": [
+    {
+      "id": "request",
+      "name": "Solicitar acesso",
+      "system": "portal"
+    },
+    {
+      "id": "approve",
+      "name": "Aprovar acesso",
+      "system": "portal"
+    },
+    {
+      "id": "refuse",
+      "name": "Recusar acesso",
+      "icon": "reject",
+      "system": "portal"
+    },
+    {
+      "id": "validate",
+      "name": "Validar dados",
+      "system": "portal"
+    },
+    {
+      "id": "notify",
+      "name": "Notificar resultado",
+      "system": "notifications"
+    },
+    {
+      "id": "justify",
+      "name": "Informar justificativa",
+      "system": "portal"
+    },
+    {
+      "id": "authenticate",
+      "name": "Autenticar usuário",
+      "system": "identity"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "association",
+      "from": "requester",
+      "to": "request"
+    },
+    {
+      "type": "association",
+      "from": "reviewer",
+      "to": "approve"
+    },
+    {
+      "type": "association",
+      "from": "reviewer",
+      "to": "refuse"
+    },
+    {
+      "type": "include",
+      "from": "request",
+      "to": "validate"
+    },
+    {
+      "type": "include",
+      "from": "approve",
+      "to": "notify"
+    },
+    {
+      "type": "include",
+      "from": "refuse",
+      "to": "notify"
+    },
+    {
+      "type": "extend",
+      "from": "justify",
+      "to": "request",
+      "condition": "pedido excepcional"
+    },
+    {
+      "type": "include",
+      "from": "request",
+      "to": "authenticate"
+    }
+  ],
+  "direction": "vertical",
+  "presentation": {
+    "theme": "expressive",
+    "icons": true,
+    "actorStyle": "outline"
+  },
+  "systems": [
+    {
+      "id": "identity",
+      "name": "Microsoft Entra ID",
+      "icon": "entra",
+      "external": true
+    },
+    {
+      "id": "portal",
+      "name": "Portal Aurora",
+      "mark": "AU"
+    },
+    {
+      "id": "auditService",
+      "name": "Auditoria Aurora · PostgreSQL",
+      "icon": "postgresql"
+    },
+    {
+      "id": "notifications",
+      "name": "Notificações Aurora",
+      "mark": "NA",
+      "external": true
+    }
+  ],
+  "view": {
+    "purpose": "objectives"
+  },
+  "groupingOptions": {
+    "module": {
+      "groups": [
+        {
+          "id": "accessModule",
+          "name": "Gestão de acesso",
+          "kind": "module",
+          "description": "Monólito modular · visão funcional"
+        },
+        {
+          "id": "notificationModule",
+          "name": "Comunicação",
+          "kind": "module"
+        }
+      ],
+      "members": {
+        "request": "accessModule",
+        "approve": "accessModule",
+        "refuse": "accessModule",
+        "validate": "accessModule",
+        "notify": "notificationModule",
+        "justify": "accessModule",
+        "authenticate": "accessModule"
+      }
+    },
+    "business-process": {
+      "groups": [
+        {
+          "id": "entryProcess",
+          "name": "Receber solicitação",
+          "kind": "business-process"
+        },
+        {
+          "id": "decisionProcess",
+          "name": "Decidir e comunicar",
+          "kind": "business-process"
+        }
+      ],
+      "members": {
+        "request": "entryProcess",
+        "approve": "decisionProcess",
+        "refuse": "decisionProcess",
+        "validate": "entryProcess",
+        "notify": "decisionProcess",
+        "justify": "entryProcess",
+        "authenticate": "entryProcess"
+      }
+    }
+  }
+}
