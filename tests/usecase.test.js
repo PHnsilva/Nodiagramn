@@ -160,14 +160,33 @@ test('usecase system captions remain inside very tall ellipses', async () => {
   item.system = 'identity';
   const result = await render(source), ellipse = result.boxes.get(item.id), caption = result.captionBoxes.get(item.id);
   assert.ok(caption, 'system caption is present');
-  const textShift = Math.min(56, ellipse.lines.length * 3);
-  const finalTextBottom = ellipse.y + ellipse.height / 2 - textShift + (ellipse.lines.length - 1) * 12.5 + 11;
+  const contentTop = (ellipse.height - (ellipse.lines.length * 25 + 14 + caption.height)) / 2;
+  const finalTextBottom = ellipse.y + contentTop + 20 + (ellipse.lines.length - 1) * 25 + 5;
   assert.ok(caption.y >= finalTextBottom + 8, 'system caption stays below the use-case name');
   const inside = (x, y) => ((x - ellipse.x - ellipse.width / 2) / (ellipse.width / 2)) ** 2 + ((y - ellipse.y - ellipse.height / 2) / (ellipse.height / 2)) ** 2 < 1;
   for (const [x, y] of [[caption.x, caption.y], [caption.x + caption.width, caption.y], [caption.x, caption.y + caption.height], [caption.x + caption.width, caption.y + caption.height]]) {
     assert.ok(inside(x, y), `caption corner (${x}, ${y}) stays inside ellipse`);
   }
   assert.match(result.svg, /data-system-caption="identity"/u);
+});
+
+test('usecase multiline supporting-system captions stay inside the ellipse and PNG', async () => {
+  const source = model();
+  source.actors = [source.actors[0]];
+  source.useCases = [source.useCases[0]];
+  source.relationships = [{ type: 'association', from: 'requester', to: 'request' }];
+  source.systems = [{ id: 'verbose-system', name: Array.from({ length: 40 }, () => 'a').join('\n') }];
+  source.useCases[0].system = 'verbose-system';
+  source.presentation.icons = false;
+  const result = await render(source), ellipse = result.boxes.get('request'), caption = result.captionBoxes.get('request');
+  assert.ok(caption, 'multiline system caption is present');
+  assert.equal(caption.height, 692, 'all 40 caption lines are measured');
+  const inside = (x, y) => ((x - ellipse.x - ellipse.width / 2) / (ellipse.width / 2)) ** 2 + ((y - ellipse.y - ellipse.height / 2) / (ellipse.height / 2)) ** 2 < 1;
+  for (const [x, y] of [[caption.x, caption.y], [caption.x + caption.width, caption.y], [caption.x, caption.y + caption.height], [caption.x + caption.width, caption.y + caption.height]]) {
+    assert.ok(inside(x, y), `caption corner (${x}, ${y}) stays inside ellipse`);
+  }
+  assert.ok(caption.y + caption.height <= result.graph.height, 'caption ends inside PNG graph bounds');
+  assert.ok(result.height >= result.graph.height, 'rendered PNG includes the graph bounds');
 });
 
 test('usecase installed CLI contract: offline, check, spaces and failure preserves PNG', async () => {
