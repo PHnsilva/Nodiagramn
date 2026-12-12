@@ -90,7 +90,7 @@ export function useCaseLayout(model, style) {
     return { id: `$e${i}`, sources: [r.from], targets: [r.to], container: '$root', labels: edgeLabels,
       sections: [{ startPoint: points[0], bendPoints: points.slice(1, -1), endPoint: points.at(-1) }] };
   });
-  const system = { id: '$system', x: systemX, y: 24 + topShift, width: systemWidth, height: y - 48 + 30, children: cases };
+  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: cases };
   const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom, labelBottom) + 24, children: [...actors, system], edges };
   return { graph, relations, systemTitle, header, actors, cases };
 }

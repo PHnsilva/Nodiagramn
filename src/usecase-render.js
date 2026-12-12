@@ -3,6 +3,7 @@ import { positions, text, paths, image } from './uml-render.js';
 import { presentation, palette, glyph } from './uml-style.js';
 import { useCaseLayout } from './usecase-layout.js';
 import { systemMark } from './uml-system-mark.js';
+import { umlWidth } from './uml-type.js';
 
 function actorFigure(n, style, color) {
   const cx=n.x+n.width/2, y=n.y;
@@ -22,12 +23,17 @@ export async function renderUseCase(model) {
     const n=boxes.get(actor.id),cx=n.x+n.width/2,color=style.theme==='classic'?'#42566a':['#326cbb','#a46a14','#27734c','#7750a5'][actor.index%4];
     shapes.push(`<g data-actor="${actor.id}">${text(['«actor»'],cx,n.y+12,12,false,true)}${actorFigure(n,style,color)}${text(n.lines,cx,n.y+166,18,true,true)}</g>`);
   }
+  const captionBoxes=new Map();
   for(const c of cases) {
     const n=boxes.get(c.id),cx=n.x+n.width/2,cy=n.y+n.height/2,[fill,stroke]=palette(c.icon??'action',style);
-    const marked=style.icons&&Boolean(c.icon), titleCy=cy-(n.caption?.height??0)/2;
-    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${marked?glyph(c.icon,n.x+36,titleCy-11,stroke):''}${text(n.lines,cx+(marked?20:0),titleCy-(n.lines.length-1)*25/2+7,20,true,true)}${systemMark(n.caption,n.x+46,n.y+n.height-(n.caption?.height??0)-24,stroke,c.id)}</g>`);
+    const marked=style.icons&&Boolean(c.icon), textShift=n.caption?Math.min(56,n.lines.length*3):0, titleCy=cy-textShift;
+    const captionWidth=n.caption ? (n.caption.marked?32:0)+Math.max(...n.caption.lines.map(line=>umlWidth(line,12)))+8 : 0;
+    const captionOffset=n.caption ? Math.max(n.height*0.08,(n.lines.length-1)*12.5+12+n.caption.height/2+8-textShift) : 0;
+    const caption=n.caption ? { x:cx-captionWidth/2, y:cy+captionOffset-n.caption.height/2, width:captionWidth, height:n.caption.height } : undefined;
+    if(caption) captionBoxes.set(c.id,caption);
+    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${marked?glyph(c.icon,n.x+36,titleCy-11,stroke):''}${text(n.lines,cx+(marked?20:0),titleCy-(n.lines.length-1)*25/2+7,20,true,true)}${caption?systemMark(n.caption,caption.x,caption.y,stroke,c.id):''}</g>`);
   }
   const routed=paths(graph,boxes,data,relations);
   const title=`<rect x="${b.x+1}" y="${b.y+1}" width="${b.width-2}" height="${header}" fill="${style.theme==='classic'?'#f0f2f4':'#dfeafb'}"/>${style.icons?glyph('action',b.x+16,b.y+14,'#326cbb'):''}${text(systemTitle,b.x+(style.icons?50:16),b.y+31,18,true)}`;
-  return {...image(model,graph,background+routed.strokes+shapes.join('')+title+routed.labels,'UML · DIAGRAMA DE CASOS DE USO','Nodiagranm · «actor»: papel externo · linha: associação · «include»: aponta ao incluído · «extend»: aponta ao caso base · sem ordem de execução'),boxes,routes:routed.routes};
+  return {...image(model,graph,background+routed.strokes+shapes.join('')+title+routed.labels,'UML · DIAGRAMA DE CASOS DE USO','Nodiagranm · «actor»: papel externo · linha: associação · «include»: aponta ao incluído · «extend»: aponta ao caso base · sem ordem de execução'),boxes,captionBoxes,routes:routed.routes};
 }
