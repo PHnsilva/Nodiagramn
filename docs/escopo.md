@@ -54,3 +54,5 @@ O contrato opcional `diagram: "activity"` acrescenta ações, partições de res
 ## Incremento UML de casos de uso — issue #3
 
 `diagram: "usecase"` acrescenta atores fora de um limite do sistema, elipses de casos, associações sem direção, include e extend. Contrato em [casos-de-uso.md](casos-de-uso.md), critérios e resultados em [validacao-casos-de-uso.md](validacao-casos-de-uso.md). Sem generalização, narrativa detalhada de UC ou simulação. A implantação e o fluxo de atividades continuam disponíveis e são selecionados conforme a necessidade.
+
+Agrupamentos por módulo, processo ou camada: [contrato e recomendações](agrupamentos.md).

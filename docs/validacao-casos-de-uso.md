@@ -6,6 +6,8 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3, i3-10100F e 15,86 GiB de RAM. M
 
 Na validação isolada atual do PR #33, `npm test` aprovou **123 testes, zero falhas**, incluindo regressões para legendas e condições longas em várias linhas. A suíte cobre contrato sem mutação, regressões C4/atividades, entradas inválidas, associações simétricas, include cíclico, extend entre tipos incompatíveis, nomes longos, escape XML, PNG determinístico, contenção dos casos e atores fora da borda.
 
+Na branch combinada com os agrupamentos do PR #35, `npm test` aprovou **134 testes, zero falhas**. O conjunto inclui as regressões de legenda de sistema com 40 linhas e rótulos `extend` multilinha em trilhos separados; detalhes e métricas atuais estão no [relatório de agrupamentos](validacao-agrupamentos.md).
+
 Testes geométricos verificam extremidades na elipse, conexão no contorno da figura ou na mão do palito, ortogonalidade, direção das dependências e ausência de seta nas associações. O caso denso verifica uma única coluna de casos, canais que não atravessam corpos e rótulos de dependência sem sobreposição entre si. Os presets e sobrescritas de ícones/atores são exercitados independentemente da semântica. Associações invertidas geram bytes idênticos. A CLI real roda com APIs de rede bloqueadas, aceita caminhos com espaços e acentos e preserva o PNG anterior quando a referência é inválida. A guarda não é um firewall do sistema operacional.
 
 | Critério da issue | Evidência |

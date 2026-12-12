@@ -1,6 +1,6 @@
 import { validateUseCase } from './usecase.js';
 import { positions, text, paths, image } from './uml-render.js';
-import { presentation, palette, glyph } from './uml-style.js';
+import { presentation, palette, glyph, laneColors } from './uml-style.js';
 import { useCaseLayout } from './usecase-layout.js';
 import { systemMark } from './uml-system-mark.js';
 import { umlWidth } from './uml-type.js';
@@ -15,17 +15,23 @@ function actorFigure(n, style, color) {
 
 export async function renderUseCase(model) {
   validateUseCase(model);
-  const style=presentation(model), {graph,relations,systemTitle,header,actors,cases}=useCaseLayout(model,style), boxes=positions(graph), b=boxes.get('$system');
+  const style=presentation(model), {graph,relations,systemTitle,header,actors,cases,regions}=useCaseLayout(model,style), boxes=positions(graph), b=boxes.get('$system');
   const data=new Map([...actors,...cases].map(n=>[n.id,n]));
   const background=`<rect data-system="boundary" x="${b.x}" y="${b.y}" width="${b.width}" height="${b.height}" fill="${style.theme==='classic'?'#fff':'#f7f9fc'}" stroke="#7996aa" stroke-width="1.8"/>`;
   const shapes=[];
+  const frames = regions.map((region, index) => {
+    const n=boxes.get(region.id), [fill,,stroke]=style.theme==='classic'?['#fff','#fff','#7996aa']:laneColors[index%laneColors.length];
+    return `<g data-logical-group="${region.id}"><rect x="${n.x}" y="${n.y}" width="${n.width}" height="${n.height}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="1.5"${region.group.status==='proposto'?' stroke-dasharray="6 4"':''}/>${text(region.heading,n.x+16,n.y+27,17,true)}${text(region.note,n.x+16,n.y+27+region.heading.length*22,12)}</g>`;
+  }).join('');
   for(const actor of actors) {
     const n=boxes.get(actor.id),cx=n.x+n.width/2,color=style.theme==='classic'?'#42566a':['#326cbb','#a46a14','#27734c','#7750a5'][actor.index%4];
     shapes.push(`<g data-actor="${actor.id}">${text(['«actor»'],cx,n.y+12,12,false,true)}${actorFigure(n,style,color)}${text(n.lines,cx,n.y+166,18,true,true)}</g>`);
   }
   const captionBoxes=new Map();
   for(const c of cases) {
-    const n=boxes.get(c.id),cx=n.x+n.width/2,cy=n.y+n.height/2,[fill,stroke]=palette(c.icon??'action',style);
+    const n=boxes.get(c.id),cx=n.x+n.width/2,cy=n.y+n.height/2;
+    const groupIndex=regions.findIndex(r=>r.id===c.group);
+    const [fill,stroke]=groupIndex>=0&&style.theme!=='classic'?['#ffffff',laneColors[groupIndex%laneColors.length][2]]:palette(c.icon??'action',style);
     const marked=style.icons&&Boolean(c.icon);
     const captionWidth=n.caption ? (n.caption.marked?32:0)+Math.max(...n.caption.lines.map(line=>umlWidth(line,12)))+8 : 0;
     // Center the use-case name and its complete supporting-system caption as
@@ -42,5 +48,5 @@ export async function renderUseCase(model) {
   }
   const routed=paths(graph,boxes,data,relations);
   const title=`<rect x="${b.x+1}" y="${b.y+1}" width="${b.width-2}" height="${header}" fill="${style.theme==='classic'?'#f0f2f4':'#dfeafb'}"/>${style.icons?glyph('action',b.x+16,b.y+14,'#326cbb'):''}${text(systemTitle,b.x+(style.icons?50:16),b.y+31,18,true)}`;
-  return {...image(model,graph,background+routed.strokes+shapes.join('')+title+routed.labels,'UML · DIAGRAMA DE CASOS DE USO','Nodiagranm · «actor»: papel externo · linha: associação · «include»: aponta ao incluído · «extend»: aponta ao caso base · sem ordem de execução'),boxes,captionBoxes,routes:routed.routes};
+  return {...image(model,graph,background+frames+routed.strokes+shapes.join('')+title+routed.labels,'UML · DIAGRAMA DE CASOS DE USO','Nodiagranm · «actor»: papel externo · linha: associação · «include»: aponta ao incluído · «extend»: aponta ao caso base · grupos lógicos sem ordem de execução'),boxes,captionBoxes,routes:routed.routes};
 }

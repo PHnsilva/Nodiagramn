@@ -1,0 +1,431 @@
+{
+  "node": "v24.22.3",
+  "platform": "win32 10.0.26300",
+  "cpu": "Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz",
+  "logicalCpus": 8,
+  "systemMemoryGiB": 15.856903076171875,
+  "repetitions": 5,
+  "network": "Node API guard",
+  "cases": [
+    {
+      "name": "atividades-agrupadas",
+      "inputBytes": 4361,
+      "inputSha256": "c1fdfe81637f0822a17cede414d4e3c1adb23fef7fe510949696316d3f55ea52",
+      "diagram": "activity",
+      "actors": 0,
+      "useCases": 0,
+      "nodes": 13,
+      "instances": 0,
+      "externals": 0,
+      "relationships": 14,
+      "medianMs": 730.8047,
+      "minMs": 685.0236,
+      "maxMs": 753.5931,
+      "peakRssMiB": 184.98046875,
+      "deterministic": true,
+      "pngSha256": "1aaa58a44820374a69730cc8f77ead24e7b2f25b0819de57bef62f1c14aef5ff",
+      "samples": [
+        {
+          "elapsedMs": 730.8047,
+          "maxRssKiB": 188184,
+          "heapUsedBytesAtExit": 69832048,
+          "pngBytes": 177028,
+          "pngWidth": 1226,
+          "pngHeight": 2712
+        },
+        {
+          "elapsedMs": 733.8894,
+          "maxRssKiB": 187932,
+          "heapUsedBytesAtExit": 70033600,
+          "pngBytes": 177028,
+          "pngWidth": 1226,
+          "pngHeight": 2712
+        },
+        {
+          "elapsedMs": 685.0236,
+          "maxRssKiB": 186148,
+          "heapUsedBytesAtExit": 67668504,
+          "pngBytes": 177028,
+          "pngWidth": 1226,
+          "pngHeight": 2712
+        },
+        {
+          "elapsedMs": 693.8838999999998,
+          "maxRssKiB": 188084,
+          "heapUsedBytesAtExit": 69600416,
+          "pngBytes": 177028,
+          "pngWidth": 1226,
+          "pngHeight": 2712
+        },
+        {
+          "elapsedMs": 753.5931,
+          "maxRssKiB": 189420,
+          "heapUsedBytesAtExit": 71872344,
+          "pngBytes": 177028,
+          "pngWidth": 1226,
+          "pngHeight": 2712
+        }
+      ]
+    },
+    {
+      "name": "casos-de-uso-modulos",
+      "inputBytes": 3131,
+      "inputSha256": "d9477280dedf313b509a42748463a93f674595c1ae5b7133eea56bf789afbe14",
+      "diagram": "usecase",
+      "actors": 2,
+      "useCases": 7,
+      "nodes": 0,
+      "instances": 0,
+      "externals": 0,
+      "relationships": 8,
+      "medianMs": 649.5954999999994,
+      "minMs": 535.8526999999995,
+      "maxMs": 857.8058999999994,
+      "peakRssMiB": 186.5625,
+      "deterministic": true,
+      "pngSha256": "37ed5fa2cc3d384552f08acbe0c249f60fc2b5b6ddcff74c0b71f8fc07a90abe",
+      "samples": [
+        {
+          "elapsedMs": 783.3380999999995,
+          "maxRssKiB": 191040,
+          "heapUsedBytesAtExit": 55845680,
+          "pngBytes": 251684,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 641.0285999999996,
+          "maxRssKiB": 188356,
+          "heapUsedBytesAtExit": 50318320,
+          "pngBytes": 251684,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 857.8058999999994,
+          "maxRssKiB": 189724,
+          "heapUsedBytesAtExit": 54315672,
+          "pngBytes": 251684,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 649.5954999999994,
+          "maxRssKiB": 189472,
+          "heapUsedBytesAtExit": 54646552,
+          "pngBytes": 251684,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 535.8526999999995,
+          "maxRssKiB": 190148,
+          "heapUsedBytesAtExit": 55290368,
+          "pngBytes": 251684,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        }
+      ]
+    },
+    {
+      "name": "casos-de-uso-processos",
+      "inputBytes": 3103,
+      "inputSha256": "3ec5f52278827c96ff84faeb6748f8bd58c1db92252e2a278c027887ce868136",
+      "diagram": "usecase",
+      "actors": 2,
+      "useCases": 7,
+      "nodes": 0,
+      "instances": 0,
+      "externals": 0,
+      "relationships": 8,
+      "medianMs": 529.1692000000003,
+      "minMs": 523.4205000000002,
+      "maxMs": 569.6902,
+      "peakRssMiB": 185.6328125,
+      "deterministic": true,
+      "pngSha256": "9b5cf37c3a2b1cb72875aecca50e6bc89557cedb34fcb31a00d04a0cd6a1282a",
+      "samples": [
+        {
+          "elapsedMs": 569.6902,
+          "maxRssKiB": 188844,
+          "heapUsedBytesAtExit": 51440544,
+          "pngBytes": 253195,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 534.2285000000011,
+          "maxRssKiB": 190088,
+          "heapUsedBytesAtExit": 55150488,
+          "pngBytes": 253195,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 523.4251000000004,
+          "maxRssKiB": 188744,
+          "heapUsedBytesAtExit": 52524904,
+          "pngBytes": 253195,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 523.4205000000002,
+          "maxRssKiB": 189024,
+          "heapUsedBytesAtExit": 52748144,
+          "pngBytes": 253195,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        },
+        {
+          "elapsedMs": 529.1692000000003,
+          "maxRssKiB": 189660,
+          "heapUsedBytesAtExit": 54406328,
+          "pngBytes": 253195,
+          "pngWidth": 1901,
+          "pngHeight": 2765
+        }
+      ]
+    },
+    {
+      "name": "implantacao-agrupada",
+      "inputBytes": 1784,
+      "inputSha256": "13287dc3de0caba1c291529b4ccdae9adce3de83ce6d93a78fee9a0cb28f7e48",
+      "diagram": "deployment",
+      "actors": 0,
+      "useCases": 0,
+      "nodes": 2,
+      "instances": 4,
+      "externals": 0,
+      "relationships": 3,
+      "medianMs": 603.9580999999998,
+      "minMs": 600.9235999999983,
+      "maxMs": 616.4309999999987,
+      "peakRssMiB": 137.9453125,
+      "deterministic": true,
+      "pngSha256": "056bf868b6d5726cc518184194608f571115d2a2901a88bc9f60f2d8e1197557",
+      "samples": [
+        {
+          "elapsedMs": 614.8061999999991,
+          "maxRssKiB": 141256,
+          "heapUsedBytesAtExit": 39774600,
+          "pngBytes": 152050,
+          "pngWidth": 2571,
+          "pngHeight": 1053
+        },
+        {
+          "elapsedMs": 603.9580999999998,
+          "maxRssKiB": 141040,
+          "heapUsedBytesAtExit": 38871696,
+          "pngBytes": 152050,
+          "pngWidth": 2571,
+          "pngHeight": 1053
+        },
+        {
+          "elapsedMs": 616.4309999999987,
+          "maxRssKiB": 141048,
+          "heapUsedBytesAtExit": 38978168,
+          "pngBytes": 152050,
+          "pngWidth": 2571,
+          "pngHeight": 1053
+        },
+        {
+          "elapsedMs": 602.9968000000008,
+          "maxRssKiB": 140904,
+          "heapUsedBytesAtExit": 39474008,
+          "pngBytes": 152050,
+          "pngWidth": 2571,
+          "pngHeight": 1053
+        },
+        {
+          "elapsedMs": 600.9235999999983,
+          "maxRssKiB": 141244,
+          "heapUsedBytesAtExit": 39703616,
+          "pngBytes": 152050,
+          "pngWidth": 2571,
+          "pngHeight": 1053
+        }
+      ]
+    },
+    {
+      "name": "simples",
+      "inputBytes": 348,
+      "inputSha256": "359794ddf1dd19149091d2d7d1794f0043bd3e1ac0557c48008f6d8c5ebf34a5",
+      "diagram": "deployment",
+      "actors": 0,
+      "useCases": 0,
+      "nodes": 1,
+      "instances": 1,
+      "externals": 0,
+      "relationships": 0,
+      "medianMs": 448.1386000000002,
+      "minMs": 431.8525000000009,
+      "maxMs": 638.7095000000008,
+      "peakRssMiB": 115.38671875,
+      "deterministic": true,
+      "pngSha256": "7aac981471a0ba95198f26d9408f245ca5b853b45ee03f199411de56ce5c8a7e",
+      "samples": [
+        {
+          "elapsedMs": 439.21030000000064,
+          "maxRssKiB": 118156,
+          "heapUsedBytesAtExit": 32557648,
+          "pngBytes": 43526,
+          "pngWidth": 558,
+          "pngHeight": 809
+        },
+        {
+          "elapsedMs": 617.8713000000007,
+          "maxRssKiB": 114448,
+          "heapUsedBytesAtExit": 40292784,
+          "pngBytes": 43526,
+          "pngWidth": 558,
+          "pngHeight": 809
+        },
+        {
+          "elapsedMs": 448.1386000000002,
+          "maxRssKiB": 114968,
+          "heapUsedBytesAtExit": 40382832,
+          "pngBytes": 43526,
+          "pngWidth": 558,
+          "pngHeight": 809
+        },
+        {
+          "elapsedMs": 638.7095000000008,
+          "maxRssKiB": 118052,
+          "heapUsedBytesAtExit": 32823448,
+          "pngBytes": 43526,
+          "pngWidth": 558,
+          "pngHeight": 809
+        },
+        {
+          "elapsedMs": 431.8525000000009,
+          "maxRssKiB": 117668,
+          "heapUsedBytesAtExit": 32859936,
+          "pngBytes": 43526,
+          "pngWidth": 558,
+          "pngHeight": 809
+        }
+      ]
+    },
+    {
+      "name": "implantacao",
+      "inputBytes": 1521,
+      "inputSha256": "58c610973fd48aa3e351e75ba9a8d1db116e72c764c292711ac0416747db242e",
+      "diagram": "deployment",
+      "actors": 0,
+      "useCases": 0,
+      "nodes": 3,
+      "instances": 3,
+      "externals": 1,
+      "relationships": 3,
+      "medianMs": 669.7746000000006,
+      "minMs": 614.9859000000015,
+      "maxMs": 683.1009999999987,
+      "peakRssMiB": 139.72265625,
+      "deterministic": true,
+      "pngSha256": "90a05335188d277e3a3c55acdf92aff99c7392180108ce50f7028e9b3a627b7e",
+      "samples": [
+        {
+          "elapsedMs": 614.9859000000015,
+          "maxRssKiB": 143024,
+          "heapUsedBytesAtExit": 36104416,
+          "pngBytes": 143911,
+          "pngWidth": 1929,
+          "pngHeight": 1367
+        },
+        {
+          "elapsedMs": 672.2270000000008,
+          "maxRssKiB": 143076,
+          "heapUsedBytesAtExit": 36074752,
+          "pngBytes": 143911,
+          "pngWidth": 1929,
+          "pngHeight": 1367
+        },
+        {
+          "elapsedMs": 683.1009999999987,
+          "maxRssKiB": 142764,
+          "heapUsedBytesAtExit": 36056808,
+          "pngBytes": 143911,
+          "pngWidth": 1929,
+          "pngHeight": 1367
+        },
+        {
+          "elapsedMs": 669.7746000000006,
+          "maxRssKiB": 142816,
+          "heapUsedBytesAtExit": 35984472,
+          "pngBytes": 143911,
+          "pngWidth": 1929,
+          "pngHeight": 1367
+        },
+        {
+          "elapsedMs": 636.6794000000009,
+          "maxRssKiB": 142500,
+          "heapUsedBytesAtExit": 35914232,
+          "pngBytes": 143911,
+          "pngWidth": 1929,
+          "pngHeight": 1367
+        }
+      ]
+    },
+    {
+      "name": "denso",
+      "inputBytes": 5144,
+      "inputSha256": "542ca974e422a5cfc92b82da56c3f05c83ecd30c6b0f75f9ef970818fa9221fb",
+      "diagram": "deployment",
+      "actors": 0,
+      "useCases": 0,
+      "nodes": 4,
+      "instances": 12,
+      "externals": 1,
+      "relationships": 10,
+      "medianMs": 808.7703000000001,
+      "minMs": 796.8257000000012,
+      "maxMs": 828.2544999999991,
+      "peakRssMiB": 163.3125,
+      "deterministic": true,
+      "pngSha256": "98d229a0099bb430da0cd5cb6f9124a01e63525cabf12578c62d76521f8cab7e",
+      "samples": [
+        {
+          "elapsedMs": 796.8257000000012,
+          "maxRssKiB": 166044,
+          "heapUsedBytesAtExit": 35768008,
+          "pngBytes": 304345,
+          "pngWidth": 2766,
+          "pngHeight": 1832
+        },
+        {
+          "elapsedMs": 802.1320000000014,
+          "maxRssKiB": 167232,
+          "heapUsedBytesAtExit": 36401112,
+          "pngBytes": 304345,
+          "pngWidth": 2766,
+          "pngHeight": 1832
+        },
+        {
+          "elapsedMs": 826.8175999999985,
+          "maxRssKiB": 166532,
+          "heapUsedBytesAtExit": 35976392,
+          "pngBytes": 304345,
+          "pngWidth": 2766,
+          "pngHeight": 1832
+        },
+        {
+          "elapsedMs": 828.2544999999991,
+          "maxRssKiB": 165992,
+          "heapUsedBytesAtExit": 35829776,
+          "pngBytes": 304345,
+          "pngWidth": 2766,
+          "pngHeight": 1832
+        },
+        {
+          "elapsedMs": 808.7703000000001,
+          "maxRssKiB": 166796,
+          "heapUsedBytesAtExit": 35916384,
+          "pngBytes": 304345,
+          "pngWidth": 2766,
+          "pngHeight": 1832
+        }
+      ]
+    }
+  ]
+}

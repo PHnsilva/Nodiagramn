@@ -1,9 +1,10 @@
 import { common, object, text, list, id, fail, reachable } from './uml-model.js';
 import { validateIcon } from './uml-style.js';
 import { validateSystems, validateSystemReference } from './uml-systems.js';
+import { validateGroups, validateMembership } from './groups.js';
 
 export function validateActivity(model) {
-  common(model, ['lanes', 'nodes', 'flows', 'systems']);
+  common(model, ['lanes', 'nodes', 'flows', 'systems', 'groups']);
   if (model.diagram !== 'activity') fail('diagram: use activity.');
   list(model.lanes === undefined ? [] : model.lanes, 'lanes', 0, 12);
   list(model.nodes, 'nodes', 3, 80);
@@ -18,7 +19,7 @@ export function validateActivity(model) {
   const nodes = new Map();
   model.nodes.forEach((node, i) => {
     const path = `nodes[${i}]`;
-    object(node, path, ['id', 'type', 'name', 'lane', 'icon', 'system']);
+    object(node, path, ['id', 'type', 'name', 'lane', 'icon', 'system', 'group']);
     id(node.id, `${path}.id`, ids);
     if (!['initial', 'final', 'action', 'decision', 'merge', 'fork', 'join'].includes(node.type)) fail(`${path}.type: use initial, final, action, decision, merge, fork ou join.`);
     validateIcon(node.icon, `${path}.icon`);
@@ -31,6 +32,7 @@ export function validateActivity(model) {
     nodes.set(node.id, node);
   });
   for (const lane of lanes) if (!model.nodes.some(node => node.lane === lane)) fail(`${lane}: raia vazia.`);
+  validateMembership(model.nodes, validateGroups(model.groups, new Set(ids), fail), fail);
   const initials = model.nodes.filter(n => n.type === 'initial'), finals = model.nodes.filter(n => n.type === 'final');
   if (initials.length !== 1 || !finals.length) fail('nodes: informe um initial e pelo menos um final de atividade.');
   const keys = new Set();
