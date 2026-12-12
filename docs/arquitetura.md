@@ -16,7 +16,7 @@ O tema usa cabeçalho com faixa discreta, títulos hierárquicos, grupos claros 
 
 As larguras dos componentes são calculadas pelas métricas do conteúdo dentro de faixas próprias por função. A web usa mais largura; mobile permanece estreito e vertical; banco tem largura menor; fila privilegia uma faixa longa e baixa. A fila junta função e tecnologia em uma linha, ancora o logo único no cabeçalho ou agrupa várias tecnologias em etiquetas e usa entrelinha compacta consistente entre medição e desenho. Os textos completos permanecem disponíveis e aumentam a altura quando necessário. Não há dimensões fornecidas pelo modelo ou exceções de layout por exemplo.
 
-ELK Layered organiza o grafo composto, incluindo relações entre níveis e rótulos. Direção horizontal por padrão, alternativa vertical por `direction`, espaçamentos fixos e semente fixa dispensam coordenadas por exemplo. A compatibilidade v1 preserva o conteúdo válido anterior; não promete a mesma disposição nem os mesmos bytes do PNG. O motor fornece contêiner de referência para cada rota; o SVG converte os pontos para posições absolutas. Desvios inferiores a um pixel nas fronteiras compostas são alinhados ao eixo; trajetos realmente diagonais causam erro.
+No C4, ELK Layered organiza o grafo composto, incluindo relações entre níveis e rótulos. Direção horizontal por padrão, alternativa vertical por `direction`, espaçamentos fixos e semente fixa dispensam coordenadas por exemplo. A compatibilidade v1 preserva o conteúdo válido anterior; não promete a mesma disposição nem os mesmos bytes do PNG. O motor fornece contêiner de referência para cada rota; o SVG converte os pontos para posições absolutas. Desvios inferiores a um pixel nas fronteiras compostas são alinhados ao eixo; trajetos realmente diagonais causam erro.
 
 O SVG interno usa formas básicas, texto escapado e apenas vetores do catálogo empacotado, sem imagens ou URLs de entrada. A ponta de cada seta é desenhada a partir do último segmento, sem depender de suporte do renderizador à orientação de marcadores. Máscaras da área textual dos cabeçalhos protegem sua leitura. Elas podem causar uma interrupção visual no trecho que cruza o cabeçalho, sem alterar origem ou destino.
 
@@ -32,7 +32,7 @@ Limites de tamanho, profundidade, quantidade de elementos e área de imagem redu
 
 ## Evolução
 
-O contrato v1 aceita `diagram` explícito: `deployment` ou `activity`; sem esse campo preserva C4. `src/diagram.js` despacha validação e renderização; `activity.js` e `uml-model.js` verificam o subconjunto de atividades. `uml-render.js` usa ELK/resvg e as mesmas métricas tipográficas do C4, sem novas dependências. Partições de responsabilidade são grupos retangulares, dimensionados automaticamente. Decisões/merge têm pontas ajustadas à fronteira do losango, mantendo rotas ortogonais. Parser, escrita atômica e códigos de saída são compartilhados. Não há editor ou simulação de execução.
+O contrato v1 aceita `diagram` explícito: `deployment`, `activity` ou `usecase`; sem esse campo preserva C4. `src/diagram.js` despacha validação e renderização; `activity.js` e `uml-model.js` verificam o subconjunto de atividades. `uml-render.js` usa ELK/resvg e as mesmas métricas tipográficas do C4, sem novas dependências. Partições de responsabilidade são grupos retangulares, dimensionados automaticamente. Decisões/merge têm pontas ajustadas à fronteira do losango, mantendo rotas ortogonais. Parser, escrita atômica e códigos de saída são compartilhados. Não há editor ou simulação de execução.
 
 ## Contexto e seleção da representação
 
@@ -40,13 +40,18 @@ O texto usa Source Sans 3 Semibold (600) e Bold (700), com métricas e contornos
 
 `people` acrescenta contexto fora do ambiente, sem declarar pessoas como instâncias de implantação. `summary` sintetiza a arquitetura declarada pelo autor. `role` é semântico e independente de `kind`; `icons` exige escolha explícita, nunca inferida de nomes ou descrições. O modelo pode combinar símbolos genéricos e tecnologias; logos não validam uma implantação real. O runtime continua offline; opentype.js mede somente a fonte empacotada.
 
-A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e o subconjunto UML de atividades documentado. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. A issue #2 acrescenta atividades; casos de uso seguem em #3.
+A notação C4 [permite formas livres e recomenda uma chave](https://c4model.com/diagrams/notation); [implantação pode usar ícones de infraestrutura](https://c4model.com/diagrams/deployment). O catálogo inclui C4 de implantação e os subconjuntos UML de atividades e casos de uso documentados. Conforme a [orientação sobre diagramas C4](https://c4model.com/diagrams), cada projeto seleciona o mínimo que acrescente valor e responda às suas perguntas. Não existe número obrigatório, nem obrigação de todas as notações. As issues #2 e #3 acrescentam os subconjuntos de atividades e casos de uso.
+
+## Casos de uso
+
+`usecase.js` valida atores, casos e relações. `usecase-layout.js` compõe uma coluna vertical de elipses, agrupa componentes conectados e posiciona atores perto das associações. Canais de associação ficam à esquerda e dependências à direita; intervalos disjuntos reutilizam canais. O roteador específico evita que ligações atravessem os corpos e reserva canais dimensionados pelos rótulos. Não recebe coordenadas por exemplo. O C4 e atividades continuam usando ELK. `usecase-render.js` compartilha métricas, PNG e desenho de pontas com UML. Associação é normalizada só para composição, sem seta; include/extend mantêm direção semântica. O ponto de conexão do ator fica no contorno da figura ou na mão do palito, fora do nome. O padrão outline usa figura vazada, sem rosto ou gradiente; avatar e stick continuam configuráveis. As elipses não têm camada de sombra. `«actor»` identifica o papel e o estilo é independente do tema.
 
 ## Preferências de apresentação UML
 
 `presentation` seleciona o preset `expressive` (cores e ícones) ou `classic` (sóbrio). `icons` sobrescreve o padrão do tema. `uml-style.js` valida as preferências e contém paletas e vetores originais; ações recebem ícones explícitos e espaço próprio antes da composição do texto. Atividades usa vertical na ausência de `direction`; a alternativa horizontal permanece. Nenhuma dessas preferências modifica os validadores do fluxo ou o C4.
 
-A tipografia UML usa Inter SemiBold, peso 600, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+
+A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidades, casos em 20 e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
 
 ## Sistemas responsáveis e tecnologias explícitas
 

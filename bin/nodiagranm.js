@@ -5,7 +5,7 @@ import { randomUUID } from 'node:crypto';
 import { InputError } from '../src/model.js';
 import { validate } from '../src/diagram.js';
 
-const help = `nodiagranm 0.2.0 — C4 de implantação e UML de atividades offline
+const help = `nodiagranm 0.2.0 — C4 de implantação, UML de atividades e casos de uso offline
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
   -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
   --check       Somente validar a estrutura da entrada

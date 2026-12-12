@@ -1,6 +1,7 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação ou UML de atividades**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
 
@@ -10,7 +11,7 @@ O exemplo enriquecido inclui contexto de uso e tecnologias escolhidas explicitam
 
 O tema combina componentes técnicos com formas próprias e logos, cabeçalho enxuto, fonte proporcional, grupos em tons suaves e profundidade por silhueta traseira. Nomes e responsabilidades ficam visíveis; descrições adicionais são opcionais. As cores apoiam a hierarquia visual e os status também aparecem por escrito.
 
-A tipografia usa Source Sans 3: corpo seminegrito e títulos em negrito, com os arquivos incluídos na instalação. Logos únicos acompanham o título do componente ou da hospedagem. Stacks com vários logos usam etiquetas com nome junto à descrição da tecnologia. O volume vem de uma camada posterior deslocada, sem alterar as proporções das formas. A renderização confere os limites de letras e marcas para rejeitar sobreposição antes da gravação do PNG.
+No C4, a tipografia usa Source Sans 3: corpo seminegrito e títulos em negrito, com os arquivos incluídos na instalação. Logos únicos acompanham o título do componente ou da hospedagem. Stacks com vários logos usam etiquetas com nome junto à descrição da tecnologia. O volume vem de uma camada posterior deslocada, sem alterar as proporções das formas. A renderização confere os limites de letras e marcas para rejeitar sobreposição antes da gravação do PNG.
 
 As dimensões variam automaticamente por função e conteúdo: fila em faixa horizontal fina, mobile estreito e vertical, banco compacto e web mais larga. Na fila, função e tecnologia compartilham uma linha e os logos ficam no cabeçalho. Descrições maiores fazem a forma crescer, sem coordenadas ou tamanhos manuais no modelo.
 
@@ -133,9 +134,9 @@ O primeiro comando testa também a CLI real. O benchmark executa cinco processos
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **UML de casos de uso** ([issue #3](https://github.com/PHnsilva/Nodiagranm/issues/3)), **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
-Planejado: [casos de uso #3](https://github.com/PHnsilva/nodiagranm/issues/3), demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+Planejado: demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
@@ -157,11 +158,28 @@ node --test tests/*.test.js
 
 Contrato, entrada mínima e limites em [docs/atividades.md](docs/atividades.md). Não é um simulador de processos. A revisão de regras de negócio continua com o autor.
 
+## UML de casos de uso
+
+Use `diagram: "usecase"` com atores, nome do sistema, casos e relações `association`, `include` ou `extend`. Associações não têm seta; include aponta para o caso incluído e extend para o caso base. Esta notação usa composição vertical, com atores à esquerda, e descreve objetivos e participantes, sem ordem de execução.
+
+```powershell
+node .\bin\nodiagranm.js .\examples\casos-de-uso.json --check
+node .\bin\nodiagranm.js .\examples\casos-de-uso.json -o .\examples\casos-de-uso.png
+node --test tests/*.test.js
+```
+
+<img src="examples/casos-de-uso.png" width="1000" alt="Solicitante e revisor fora do sistema; casos solicitar, aprovar e recusar com include e extend" />
+
+Entrada mínima, regras e limites em [docs/casos-de-uso.md](docs/casos-de-uso.md); resultados em [docs/validacao-casos-de-uso.md](docs/validacao-casos-de-uso.md). Escolha a notação pela pergunta: implantação para execução e tecnologias; casos de uso para objetivos e participantes; atividades para fluxos e decisões. Não é necessário gerar todos os tipos para cada sistema.
+
 ### Temas UML
 
 Defina `presentation: { "theme": "expressive", "icons": true }` para o tema visual, ou `presentation: { "theme": "classic" }` para o padrão sóbrio. Ícones e tema são configuráveis; veja [o contrato](docs/atividades.md#apresentação-configurável). As atividades passam a ser verticais por padrão. O C4 preserva seu visual e orientação horizontal anteriores.
 
-A tipografia UML usa Inter SemiBold, peso 600, com nomes em 18 unidades e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
+
+Para escolher os atores por modelo, use `presentation: { "theme": "expressive", "icons": true, "actorStyle": "outline" }`. `outline` usa figura vazada com contorno grosso; `stick` usa palitos e `avatar` mantém a alternativa ilustrada. O padrão expressive é outline; classic mantém stick. O estilo do ator é independente do tema. Exemplos clássicos estão em [atividades-classico.json](examples/atividades-classico.json) e [casos-de-uso-classico.json](examples/casos-de-uso-classico.json).
+
+A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidades, casos em 20 e rótulos em 14. As larguras são medidas no arquivo Inter real, com reserva para ícones; C4 preserva os pesos anteriores. `access` representa entrada/permissão, `request` um requerimento em documento e `review` uma inspeção genérica com lupa. Marcas de provedores não são inferidas de pedidos genéricos.
 
 ## Sistemas responsáveis e tecnologias explícitas
 
