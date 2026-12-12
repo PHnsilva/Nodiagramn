@@ -32,12 +32,19 @@ export async function renderUseCase(model) {
     const n=boxes.get(c.id),cx=n.x+n.width/2,cy=n.y+n.height/2;
     const groupIndex=regions.findIndex(r=>r.id===c.group);
     const [fill,stroke]=groupIndex>=0&&style.theme!=='classic'?['#ffffff',laneColors[groupIndex%laneColors.length][2]]:palette(c.icon??'action',style);
-    const marked=style.icons&&Boolean(c.icon), textShift=n.caption?Math.min(56,n.lines.length*3):0, titleCy=cy-textShift;
+    const marked=style.icons&&Boolean(c.icon);
     const captionWidth=n.caption ? (n.caption.marked?32:0)+Math.max(...n.caption.lines.map(line=>umlWidth(line,12)))+8 : 0;
-    const captionOffset=n.caption ? Math.max(n.height*0.08,(n.lines.length-1)*12.5+12+n.caption.height/2+8-textShift) : 0;
-    const caption=n.caption ? { x:cx-captionWidth/2, y:cy+captionOffset-n.caption.height/2, width:captionWidth, height:n.caption.height } : undefined;
+    // Center the use-case name and its complete supporting-system caption as
+    // one block. Positioning the caption relative to the ellipse center fails
+    // when the caption itself has many lines.
+    const nameHeight=n.lines.length*25, contentGap=14;
+    const contentHeight=n.caption ? nameHeight+contentGap+n.caption.height : 0;
+    const contentTop=n.caption ? (n.height-contentHeight)/2 : 0;
+    const titleBaseline=n.caption ? n.y+contentTop+20 : cy-(n.lines.length-1)*12.5+7;
+    const iconY=n.caption ? titleBaseline : cy-11;
+    const caption=n.caption ? { x:cx-captionWidth/2, y:n.y+contentTop+nameHeight+contentGap, width:captionWidth, height:n.caption.height } : undefined;
     if(caption) captionBoxes.set(c.id,caption);
-    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${marked?glyph(c.icon,n.x+36,titleCy-11,stroke):''}${text(n.lines,cx+(marked?20:0),titleCy-(n.lines.length-1)*25/2+7,20,true,true)}${caption?systemMark(n.caption,caption.x,caption.y,stroke,c.id):''}</g>`);
+    shapes.push(`<g data-usecase="${c.id}"><ellipse cx="${cx}" cy="${cy}" rx="${n.width/2}" ry="${n.height/2}" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>${marked?glyph(c.icon,n.x+36,iconY,stroke):''}${text(n.lines,cx+(marked?20:0),titleBaseline,20,true,true)}${caption?systemMark(n.caption,caption.x,caption.y,stroke,c.id):''}</g>`);
   }
   const routed=paths(graph,boxes,data,relations);
   const title=`<rect x="${b.x+1}" y="${b.y+1}" width="${b.width-2}" height="${header}" fill="${style.theme==='classic'?'#f0f2f4':'#dfeafb'}"/>${style.icons?glyph('action',b.x+16,b.y+14,'#326cbb'):''}${text(systemTitle,b.x+(style.icons?50:16),b.y+31,18,true)}`;
