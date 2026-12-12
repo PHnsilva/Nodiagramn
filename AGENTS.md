@@ -7,7 +7,7 @@
 - Valide estrutura com mensagens curtas e códigos de saída documentados. Preserve PNGs existentes quando uma entrada falhar. A conferência semântica e das evidências cabe ao agente/autor.
 - Use esta implementação da branch para gerar os diagramas do próprio projeto. Inspecione PNGs simples e densos, inclusive na largura de um PR. Documente limitações observadas.
 - Execute `node --test tests/*.test.js`. Mudanças em layout/renderização exigem regenerar os exemplos, inspeção visual e `node scripts/benchmark.js`. Registre método e resultados em docs/validacao.md; não afirme economia de tokens sem comparação reproduzível.
-- Mantenha compatibilidade do contrato v1 ao ampliar o catálogo. As próximas entregas são UML de atividades (#2) e casos de uso (#3); não as inclua no PR do MVP.
+- Mantenha compatibilidade do contrato v1 ao ampliar o catálogo. UML de atividades (#2) e casos de uso (#3) têm PRs próprios; preserve o despacho explícito por notação e os modelos C4 sem seletor.
 - Selecione os diagramas pelo valor e pelas perguntas do projeto, sem quantidade obrigatória. Use `role` e `icons` explicitamente; não infira stack ou hospedagem de texto. Pessoas são contexto complementar fora da implantação. Preserve o catálogo fechado e a execução offline.
 - Todo conteúdo público deve ser genérico: código, modelos e exemplos sintéticos. Nunca copie dados, arquivos, diagramas ou código corporativos e nunca envie material privado a geradores externos.
 - O código próprio permanece `UNLICENSED` até decisão de Pedro. Preserve licenças, fontes e avisos de terceiros em assets/ e third_party/. Não escolha licença para o código próprio nesta rodada.
