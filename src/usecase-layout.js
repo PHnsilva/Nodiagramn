@@ -69,8 +69,11 @@ export function useCaseLayout(model, style) {
   const associations = relations.filter(r => r.type === 'association');
   const associationTracks = tracks(associations, r => [actorMap.get(r.from).y + 90, cy(r.to)]);
   const dependencies = relations.filter(r => r.type !== 'association');
-  const dependencyTracks = tracks(dependencies, r => [cy(r.from), cy(r.to)]);
   const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
+  const dependencyTracks = tracks(dependencies, r => {
+    const from = cy(r.from), to = cy(r.to), middle = (from + to) / 2, halfLabel = labels.get(r).height / 2;
+    return [Math.min(from, to, middle - halfLabel), Math.max(from, to, middle + halfLabel)];
+  });
   // Keep multiline dependency labels inside the graph instead of clipping them
   // against the title or the PNG edge when a condition is taller than its gap.
   const labelTop = Math.min(...dependencies.map(r => (cy(r.from) + cy(r.to)) / 2 - labels.get(r).height / 2), 24);
@@ -103,7 +106,7 @@ export function useCaseLayout(model, style) {
     return { id: `$e${i}`, sources: [r.from], targets: [r.to], container: '$root', labels: edgeLabels,
       sections: [{ startPoint: points[0], bendPoints: points.slice(1, -1), endPoint: points.at(-1) }] };
   });
-  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: y - 48 + 30, children: [...regions, ...cases] };
+  const system = { id: '$system', x: systemX, y: 24, width: systemWidth, height: Math.max(y - 48 + 30, labelBottom), children: [...regions, ...cases] };
   const graph = { id: '$root', x: 0, y: 0, width: systemX + systemWidth + 24, height: Math.max(system.y + system.height, actorBottom, labelBottom) + 24, children: [...actors, system], edges };
   return { graph, relations, systemTitle, header, actors, cases, regions };
 }
