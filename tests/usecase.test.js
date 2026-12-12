@@ -152,6 +152,33 @@ test('usecase multiline extend conditions stay within the diagram bounds', async
   assert.ok(Math.abs(ellipseEquation(route.points.at(-1), result.boxes.get(extend.to)) - 1) < 0.01, 'route ends on the target ellipse');
 });
 
+test('usecase dependency tracks reserve the vertical extent of multiline labels', async () => {
+  const source = model(), condition = Array.from({ length: 50 }, () => 'a').join('\n');
+  source.actors = [{ id: 'requester', name: 'Solicitante' }, { id: 'reviewer', name: 'Revisor' }];
+  source.useCases = [1, 2, 3, 4].map(number => ({ id: `case${number}`, name: `Etapa ${number}` }));
+  source.relationships = [
+    { type: 'association', from: 'requester', to: 'case1' },
+    { type: 'extend', from: 'case1', to: 'case2', condition },
+    { type: 'association', from: 'reviewer', to: 'case3' },
+    { type: 'extend', from: 'case3', to: 'case4', condition }
+  ];
+  source.systems = [];
+  source.presentation.icons = false;
+  const result = await render(source);
+  const system = result.boxes.get('$system');
+  const labels = result.graph.edges.flatMap(edge => edge.labels).filter(entry => entry.text.startsWith('«extend»'));
+  assert.equal(labels.length, 2);
+  assert.notEqual(labels[0].x, labels[1].x, 'overlapping labels use different dependency rails');
+  for (const [index, first] of labels.entries()) for (const second of labels.slice(index + 1)) {
+    assert.ok(first.x + first.width <= second.x || second.x + second.width <= first.x || first.y + first.height <= second.y || second.y + second.height <= first.y, 'multiline label backgrounds do not overlap');
+  }
+  for (const entry of labels) {
+    assert.ok(entry.y >= 0, 'label begins inside the PNG graph');
+    assert.ok(entry.y + entry.height <= result.graph.height, 'label ends inside the PNG graph');
+    assert.ok(entry.y + entry.height <= system.y + system.height, 'label stays within the system boundary');
+  }
+});
+
 test('usecase system captions remain inside very tall ellipses', async () => {
   const source = model();
   source.presentation.icons = false;
