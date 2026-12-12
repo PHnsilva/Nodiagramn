@@ -74,3 +74,13 @@ Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenc
 A entrega de UML de atividades tem registro próprio em [validacao-atividades.md](validacao-atividades.md), incluindo regressão dos PNGs C4 e medição local.
 
 A entrega de casos de uso e a regressão combinada das três notações estão em [validacao-casos-de-uso.md](validacao-casos-de-uso.md).
+
+## Revisão dos PRs encadeados — 2026-12-12
+
+Foram reproduzidos e corrigidos quatro achados de revisão: rótulo `extend` alto fora da área do PNG; colisão entre IDs de host/grupo C4 com hífen; colisão entre IDs de grupo/raia UML e o marcador de elementos sem grupo; e finalidade de implantação que não removia grupos fixos ao recomendar `none`. A correção da largura do cabeçalho de raia do PR #32 já estava presente e tem regressão automatizada.
+
+`npm test`: 142 testes aprovados, zero falhas. Os 17 modelos sintéticos em `examples/` foram regenerados. Foram inspecionados os exemplos agrupados C4, atividades e casos de uso em modo processo/módulo, além das quatro imagens UML modificadas. Uma condição sintética de `extend` com 50 linhas foi renderizada em `work/validation-long-condition.png`: permaneceu dentro da imagem, sem cobrir título ou outros textos, com aumento de altura proporcional ao conteúdo.
+
+Desempenho: cinco processos novos por modelo, guarda de rede do Node ativa; hash PNG repetível em todas as amostras. Windows 10.0.26300, Node v24.22.3, Intel Core i3-10100F. A rodada mediu: simples 507 ms/115,7 MiB; implantação 698 ms/140,1 MiB; denso 918 ms/162,9 MiB; atividade agrupada 724 ms/190,2 MiB; casos de uso por módulo 616 ms/185,8 MiB; implantação agrupada 700 ms/138,2 MiB. Tempos são medianas locais, não SLA nem comparação entre versões.
+
+Os resultados brutos ficaram em `work/benchmark/results.json` e não são parte da publicação. Não foram alterados fontes/licenças de terceiros nem a licença própria pendente (`UNLICENSED`).
