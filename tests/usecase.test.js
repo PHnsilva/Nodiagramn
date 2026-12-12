@@ -136,6 +136,18 @@ test('usecase automatic vertical columns avoid bodies and labels for dense and l
   }
 });
 
+test('usecase multiline extend conditions stay within the diagram bounds', async () => {
+  const source = model();
+  const extend = source.relationships.find(r => r.type === 'extend');
+  extend.condition = Array.from({ length: 50 }, () => 'a').join('\n');
+  const result = await render(source);
+  const label = result.graph.edges.flatMap(edge => edge.labels).find(entry => entry.text.startsWith('«extend»'));
+  assert.ok(label, 'extend label is present');
+  assert.ok(label.text.split('\n').length >= 50, 'condition line breaks are retained');
+  assert.ok(label.y >= 0, `label starts inside graph (${label.y})`);
+  assert.ok(label.y + label.height <= result.graph.height, 'label ends inside graph');
+});
+
 test('usecase installed CLI contract: offline, check, spaces and failure preserves PNG', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'nodiagranm-uc-'));
   const run = (...args) => spawnSync(process.execPath, ['--import', pathToFileURL(resolve('scripts/offline-guard.js')).href, resolve('bin/nodiagranm.js'), ...args], { encoding: 'utf8', timeout: 30000 });
