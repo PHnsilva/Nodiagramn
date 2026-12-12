@@ -4,7 +4,7 @@ Rodada de 2026-12-06, Windows x64, Node 24.22.3. Mesma instalação e dependênc
 
 ## Testes e interface
 
-Na validação combinada atual do PR #38, `npm test` aprovou **144 testes, zero falhas**. A cobertura da issue inclui as quatro finalidades e nove estratégias, escolha fora da recomendação, menu com tentativa inválida/default, persistência isolada, JSON inválido/limite de tamanho, recuperação, precedência, ausência de mutação, alternativas inativas inválidas, compatibilidade, seleção efetiva nas três notações e CLI com APIs de rede bloqueadas. Uma seleção sem alternativa retorna código 2 e preserva PNG e fonte anteriores. Preferência global incompatível com um modelo legado produz aviso e mantém sua divisão fixa.
+Na validação combinada atual do PR #38, `npm test` aprovou **145 testes, zero falhas**. A cobertura da issue inclui as quatro finalidades e nove estratégias, escolha fora da recomendação, menu com tentativa inválida/default, persistência isolada, JSON inválido/limite de tamanho, recuperação, precedência, ausência de mutação, alternativas inativas inválidas, compatibilidade, seleção efetiva nas três notações e CLI com APIs de rede bloqueadas. Uma seleção sem alternativa retorna código 2 e preserva PNG e fonte anteriores. Preferência global incompatível com um modelo legado produz aviso e mantém sua divisão fixa. A suíte também cobre rótulos `extend` longos que precisavam de trilhos separados.
 
 O menu real foi executado em terminal Windows com arquivo de configuração isolado. Selecionados `objectives` e `module`: as recomendações processo de negócio/capacidade estavam marcadas e módulo continuava selecionável. A escolha foi salva e consultada pela CLI. Nenhum arquivo pessoal foi incluído no repositório.
 
@@ -22,12 +22,12 @@ Cinco processos novos por caso, APIs de rede do Node bloqueadas, configuração 
 
 | Caso | Mediana | Pico RSS | PNG |
 | --- | ---: | ---: | --- |
-| configuracao-casos-de-uso | 593 ms | 185,8 MiB | 251104 B · 1901×2765 |
-| configuracao-atividades | 750 ms | 192,2 MiB | 177028 B · 1226×2712 |
-| configuracao-implantacao | 618 ms | 134,6 MiB | 114596 B · 2273×855 |
-| simples | 493 ms | 115,7 MiB | 43526 B · 558×809 |
-| implantacao | 661 ms | 140,3 MiB | 143911 B · 1929×1367 |
-| denso | 907 ms | 162,9 MiB | 304345 B · 2766×1832 |
+| configuracao-casos-de-uso | 545 ms | 187,3 MiB | 251104 B · 1901×2765 |
+| configuracao-atividades | 697 ms | 192,3 MiB | 177028 B · 1226×2712 |
+| configuracao-implantacao | 571 ms | 134,7 MiB | 114596 B · 2273×855 |
+| simples | 467 ms | 115,6 MiB | 43526 B · 558×809 |
+| implantacao | 635 ms | 140,4 MiB | 143911 B · 1929×1367 |
+| denso | 816 ms | 163,3 MiB | 304345 B · 2766×1832 |
 
 Amostras e hashes em [benchmark-finalidades.json](benchmark-finalidades.json) e [benchmark-regressao-finalidades.json](benchmark-regressao-finalidades.json). Os testes preservam os hashes C4 de referência sem configuração. Não houve medição de economia de tokens; a issue #36 trata desse trabalho.
 
