@@ -46,3 +46,46 @@ test('deployment PNGs without groups retain baseline bytes', async () => {
     assert.equal(createHash('sha256').update(result.png).digest('hex'), c.pngSha256, c.name);
   }
 });
+
+test('deployment logical groups distinguish ambiguous host and group IDs', async () => {
+  const m = load('implantacao-agrupada');
+  m.nodes = [{ id: 'host-a', name: 'Host A' }, { id: 'host', name: 'Host B' }];
+  m.groups = [
+    { id: 'b', name: 'Grupo B', kind: 'module' },
+    { id: 'a-b', name: 'Grupo A-B', kind: 'module' }
+  ];
+  m.instances = [
+    { id: 'instance-one', parent: 'host-a', group: 'b', kind: 'container', name: 'Um', responsibility: 'Trabalho sintético um.' },
+    { id: 'instance-two', parent: 'host', group: 'a-b', kind: 'container', name: 'Dois', responsibility: 'Trabalho sintético dois.' }
+  ];
+  m.relationships = [];
+  const result = await render(m), ancestors = new Map(), logicalBoxes = [];
+  const walk = (node, parents = []) => { ancestors.set(node.id, parents); if (node.id.startsWith('$logical-')) logicalBoxes.push(node); for (const child of node.children ?? []) walk(child, [...parents, node.id]); };
+  walk(result.graph);
+  assert.ok(ancestors.get('instance-one').includes('host-a'));
+  assert.ok(ancestors.get('instance-two').includes('host'));
+  assert.equal(logicalBoxes.length, 2);
+  assert.notEqual(logicalBoxes[0].id, logicalBoxes[1].id);
+});
+
+test('activity lane IDs stay unique for grouped, ungrouped and separator-rich IDs', async () => {
+  const m = load('atividades-agrupadas');
+  m.groups = [
+    { id: 'g-a', name: 'Grupo A', kind: 'stage' },
+    { id: 'g', name: 'Grupo B', kind: 'stage' },
+    { id: 'ungrouped', name: 'Grupo C', kind: 'stage' }
+  ];
+  for (const node of m.nodes) node.group = 'g-a';
+  Object.assign(m.nodes.find(node => node.id === 'analyse'), { group: 'g-a', lane: 'b' });
+  Object.assign(m.nodes.find(node => node.id === 'decide'), { group: 'g', lane: 'a-b' });
+  Object.assign(m.nodes.find(node => node.id === 'request'), { group: 'ungrouped', lane: 'review' });
+  Object.assign(m.nodes.find(node => node.id === 'authenticate'), { lane: 'review' });
+  delete m.nodes.find(node => node.id === 'authenticate').group;
+  m.lanes.push({ id: 'b', name: 'Lane B' }, { id: 'a-b', name: 'Lane A-B' });
+
+  const result = await render(m), laneIds = [];
+  const walk = node => { if (node.id.startsWith('$lane-')) laneIds.push(node.id); for (const child of node.children ?? []) walk(child); };
+  walk(result.graph);
+  assert.equal(laneIds.length, 6);
+  assert.equal(new Set(laneIds).size, laneIds.length);
+});

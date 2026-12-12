@@ -172,7 +172,9 @@ export async function layout(model) {
   for (const item of model.instances) {
     let parent = groups.get(item.parent);
     if (item.group) {
-      const key = '$logical-' + item.parent + '-' + item.group;
+      // Encode both ID lengths so pairs such as ("host-a", "b") and
+      // ("host", "a-b") cannot share an internal layout node.
+      const key = `$logical-${item.parent.length}-${item.parent}-${item.group.length}-${item.group}`;
       if (!logical.has(key)) {
         const def = model.groups.find(g => g.id === item.group);
         const box = make({ ...def, id: key, logicalGroup: def.id }, 'logical-group', 'Agrupamento lógico · ' + groupLabel(def));
