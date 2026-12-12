@@ -1,5 +1,7 @@
 # Validação 0.2.0 — implantação horizontal e tecnologias
 
+Validação da configuração global de finalidade/agrupamento da issue #37: [relatório específico](validacao-finalidades.md), com testes, menu, imagens e medições das três notações. Este documento mantém os resultados da rodada visual de implantação.
+
 Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
 
 ## Ambiente e procedimento
@@ -72,3 +74,13 @@ Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenc
 A entrega de UML de atividades tem registro próprio em [validacao-atividades.md](validacao-atividades.md), incluindo regressão dos PNGs C4 e medição local.
 
 A entrega de casos de uso e a regressão combinada das três notações estão em [validacao-casos-de-uso.md](validacao-casos-de-uso.md).
+
+## Revisão dos PRs encadeados — 2026-12-12
+
+Foram reproduzidos e corrigidos oito achados de revisão nos PRs #33, #35 e #38: altura do rótulo `extend` fora dos limites; deslocamento aplicado duas vezes nas rotas; legendas de sistema fora de elipses altas, inclusive quando a própria legenda tem muitas linhas; rótulos de pares independentes que se sobrepunham no mesmo trilho; colisão entre IDs de host/grupo C4 com hífen; colisão entre IDs de grupo/raia UML e o marcador de elementos sem grupo; e finalidade de implantação que não removia grupos fixos ao recomendar `none`. A correção da largura mínima do cabeçalho de raia do PR #32 também está presente e tem regressão automatizada.
+
+`npm test`: 145 testes aprovados, zero falhas. Os 21 modelos sintéticos em `examples/` foram regenerados. Foram inspecionados os exemplos agrupados C4, atividades e casos de uso em modo processo/módulo, além dos exemplos de configuração global e das imagens UML modificadas. Quatro modelos de estresse foram renderizados em `work/`: condição `extend` longa, nome de caso de uso alto, legenda de sistema multilinha e pares independentes de rótulos `extend` com 50 linhas. Endpoints e legendas permaneceram visíveis; os dois rótulos de cada par usaram trilhos distintos, sem sobreposição.
+
+Desempenho: cinco processos novos por modelo, guarda de rede do Node ativa; hash PNG repetível em todas as amostras. Windows 10.0.26300, Node v24.22.3, Intel Core i3-10100F. Medianas/pico RSS: simples 467 ms/115,6 MiB; implantação 635 ms/140,4 MiB; denso 816 ms/163,3 MiB; atividade agrupada 731 ms/185,0 MiB; casos de uso sem grupos 614 ms/180,2 MiB; casos por módulo 650 ms/186,6 MiB; casos por processo 529 ms/185,6 MiB; implantação agrupada 604 ms/138,0 MiB; configuração UC 545 ms/187,3 MiB; configuração atividade 697 ms/192,3 MiB; configuração implantação 571 ms/134,7 MiB. O clássico de casos de uso mediu 577 ms/178,7 MiB. Tempos locais, não SLA nem comparação entre versões.
+
+Os resultados brutos ficaram em `work/benchmark/results.json` e não são parte da publicação. Não foram alterados fontes/licenças de terceiros nem a licença própria pendente (`UNLICENSED`).

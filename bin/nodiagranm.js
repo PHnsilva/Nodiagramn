@@ -3,12 +3,19 @@ import { readFile, stat, writeFile, rename, unlink } from 'node:fs/promises';
 import { dirname, basename, resolve, extname, relative } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { InputError } from '../src/model.js';
-import { validate } from '../src/diagram.js';
+import { resolveView } from '../src/diagram.js';
+import { readConfig } from '../src/config.js';
+import { configurationCommand } from '../src/configure.js';
 
 const help = `nodiagranm 0.2.0 — C4 de implantação, UML de atividades e casos de uso offline
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
+     node bin/nodiagranm.js config [--purpose ID] [--grouping ID] [--show|--reset] [--json]
+     node bin/nodiagranm.js options [--purpose ID] [--json]
   -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
   --check       Somente validar a estrutura da entrada
+  --purpose ID  Finalidade desta execução; recomenda sem impedir outras escolhas
+  --grouping ID Agrupamento desta execução; usa alternativa declarada no modelo
+  --no-config   Ignorar preferências globais nesta execução
   -h, --help    Mostrar ajuda
   -v, --version Mostrar versão
 Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
@@ -16,10 +23,18 @@ Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
 async function main(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(help);
   if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.2.0');
-  let input, output, check = false;
+  if (['config', 'options'].includes(args[0])) return configurationCommand(args[0], args.slice(1));
+  let input, output, check = false, noConfig = false;
+  const overrides = {};
   for (let i = 0; i < args.length; i++) {
     const arg = args[i];
     if (arg === '--check' && !check) check = true;
+    else if (arg === '--no-config' && !noConfig) noConfig = true;
+    else if (['--purpose', '--grouping'].includes(arg) && overrides[arg.slice(2)] === undefined) {
+      const value = args[++i];
+      if (!value || value.startsWith('-')) throw new InputError(`${arg}: informe o ID; use options para consultar.`);
+      overrides[arg.slice(2)] = value;
+    }
     else if (['-o', '--output'].includes(arg) && !output) {
       output = args[++i];
       if (!output || output.startsWith('-')) throw new InputError(`${arg}: informe o caminho do PNG.`);
@@ -37,13 +52,17 @@ async function main(args) {
     if (error instanceof SyntaxError) throw new InputError('JSON inválido; confira aspas, vírgulas e codificação UTF-8 sem BOM.');
     throw error;
   }
-  validate(model);
-  if (check) return console.log('Entrada válida. Fatos e evidências devem ser conferidos pelo autor.');
+  const options = { preferences: noConfig ? {} : await readConfig(), overrides };
+  const prepared = resolveView(model, options);
+  if (check) {
+    for (const warning of prepared.warnings) console.error(`Aviso: ${warning}`);
+    return console.log('Entrada válida. Fatos e evidências devem ser conferidos pelo autor.');
+  }
   const outputPath = resolve(output ?? inputPath.replace(/\.[^./\\]+$/u, '') + '.png');
   if (extname(outputPath).toLowerCase() !== '.png') throw new InputError('A saída deve ter extensão .png.');
   if (outputPath.toLowerCase() === inputPath.toLowerCase()) throw new InputError('Entrada e saída devem ter caminhos diferentes.');
   const { render } = await import('../src/diagram.js');
-  const { png, warnings } = await render(model);
+  const { png, warnings } = await render(model, options);
   const temp = resolve(dirname(outputPath), `.${basename(outputPath)}.${randomUUID()}.tmp`);
   try {
     await writeFile(temp, png, { flag: 'wx' });
