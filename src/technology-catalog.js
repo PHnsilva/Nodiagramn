@@ -1,0 +1,185 @@
+import iconIndex from '../data/icon-index.json' with { type: 'json' };
+import { technologyCards } from '../data/technology-cards.js';
+import iconSources from '../data/icon-sources.json' with { type: 'json' };
+import { InputError } from './model.js';
+
+const normalize = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/gu, '')
+  .toLowerCase().replace(/[^a-z0-9]+/gu, ' ').trim();
+const stopWords = new Set(['a','as','ao','aos','com','da','das','de','do','dos','e','em','for','how','is','me','na','nas','no','nos','o','os','para','por','que','the','um','uma','what','when','where','which']);
+const tokens = value => [...new Set(normalize(value).split(/\s+/u).filter(token => token.length > 1 && !stopWords.has(token))
+  .map(token => token.length > 5 && token.endsWith('s') && !token.endsWith('ss') ? token.slice(0, -1) : token))];
+const cardsById = new Map(technologyCards.map(card => [card.id, card]));
+const iconsById = new Map(iconIndex.map(icon => [icon.id, icon]));
+const cardsByIcon = new Map();
+for (const card of technologyCards) if (card.iconKey) {
+  if (!cardsByIcon.has(card.iconKey)) cardsByIcon.set(card.iconKey, []);
+  cardsByIcon.get(card.iconKey).push(card);
+}
+
+function parseSearch(args, start, defaultKind) {
+  const query = [];
+  let limit = 8, kind = defaultKind, category, json = false;
+  for (let i = start; i < args.length; i++) {
+    const argument = args[i];
+    if (argument === '--json' && !json) json = true;
+    else if (argument === '--limit') {
+      const raw = args[++i];
+      if (!raw || !/^\d+$/u.test(raw)) throw new InputError('--limit: informe um número entre 1 e 20.');
+      limit = Number(raw);
+      if (limit < 1 || limit > 20) throw new InputError('--limit: o máximo é 20.');
+    } else if (argument === '--kind') {
+      kind = args[++i];
+      if (!['decisions', 'icons', 'all'].includes(kind)) throw new InputError('--kind: use decisions, icons ou all.');
+    } else if (argument === '--category') {
+      category = normalize(args[++i]);
+      if (!category) throw new InputError('--category: informe a categoria; consulte "catalog categories".');
+    } else if (argument.startsWith('-')) throw new InputError(`Opção desconhecida: ${argument}.`);
+    else query.push(argument);
+  }
+  const text = query.join(' ').trim();
+  if (!text) throw new InputError('Informe termos para a busca do catálogo.');
+  return { query: text, limit, kind, category, json };
+}
+
+function scoreEntry(entry, query, type, associated = '') {
+  const words = tokens(query), needle = words.join(' ');
+  const nameWords = new Set(tokens(entry.name)), idWords = new Set(tokens(entry.id));
+  const tagWords = new Set(tokens([...(entry.tags ?? []), entry.category ?? ''].join(' ')));
+  const detailWords = new Set(tokens([entry.summary, entry.whenToConsider, entry.architectureFit, entry.tradeoffs, entry.description, associated].join(' ')));
+  const name = [...nameWords].join(' '), id = [...idWords].join(' ');
+  let score = 0;
+  if (name === needle || id === needle) score += 60;
+  if (name.includes(needle) || id.includes(needle)) score += 20;
+  for (const word of words) {
+    if (nameWords.has(word) || idWords.has(word)) score += 10;
+    else if (tagWords.has(word)) score += 5;
+    else if (detailWords.has(word)) score += type === 'decision' ? 2 : 1;
+  }
+  const matchCount = words.filter(word => nameWords.has(word) || idWords.has(word) || tagWords.has(word) || detailWords.has(word)).length;
+  const phraseIn = text => ` ${text} `.includes(` ${needle} `);
+  const matched = words.length > 0 && (matchCount === words.length || phraseIn(name) || phraseIn(id));
+  return { score, matched };
+}
+
+function iconMatches(query) {
+  return iconIndex.map(icon => {
+    const cards = cardsByIcon.get(icon.id) ?? [];
+    const associated = cards.flatMap(card => [card.name, card.summary, card.whenToConsider, ...(card.tags ?? [])]).join(' ');
+    return { icon, cards, ...scoreEntry(icon, query, 'icon', associated) };
+  }).filter(result => result.matched)
+    .sort((a, b) => b.score - a.score || a.icon.name.localeCompare(b.icon.name, 'pt-BR') || a.icon.id.localeCompare(b.icon.id));
+}
+
+function decisionMatches(query) {
+  return technologyCards.map(card => ({ card, ...scoreEntry(card, query, 'decision') }))
+    .filter(result => result.matched)
+    .sort((a, b) => b.score - a.score || a.card.name.localeCompare(b.card.name, 'pt-BR') || a.card.id.localeCompare(b.card.id));
+}
+
+function compactCard(card) {
+  return { kind: 'decision', id: card.id, name: card.name, category: card.category, summary: card.summary,
+    diagramRole: card.diagramRole, iconKey: card.iconKey ?? null, iconScope: card.iconScope ?? null, tags: card.tags };
+}
+function compactIcon(icon, cards) {
+  return { kind: 'icon', id: icon.id, name: icon.name, category: icon.category, source: icon.source,
+    file: icon.file, architectureCards: cards.map(card => card.id).slice(0, 6), tags: icon.tags };
+}
+
+function search(args, start, defaultKind) {
+  const options = parseSearch(args, start, defaultKind);
+  const results = [];
+  if (options.kind !== 'icons') for (const { card, score } of decisionMatches(options.query)) {
+    if (!options.category || normalize(card.category) === options.category) results.push({ score, value: compactCard(card) });
+  }
+  if (options.kind !== 'decisions') for (const { icon, cards, score } of iconMatches(options.query)) {
+    if (!options.category || normalize(icon.category) === options.category) results.push({ score, value: compactIcon(icon, cards) });
+  }
+  results.sort((a, b) => b.score - a.score || a.value.name.localeCompare(b.value.name, 'pt-BR') || a.value.id.localeCompare(b.value.id));
+  const selected = results.slice(0, options.limit).map(result => result.value);
+  if (options.json) console.log(JSON.stringify(selected));
+  else if (!selected.length) console.log('Nenhum resultado. Tente o nome, uma categoria ou um termo de uso.');
+  else for (const item of selected) console.log(`${item.id} · ${item.name} [${item.category}] — ${item.summary ?? item.source}`);
+}
+
+function cardDetail(card) {
+  const icon = card.iconKey ? iconsById.get(card.iconKey) : undefined;
+  const source = icon ? iconSources[icon.source] : undefined;
+  return { ...card, icon: icon ? { id: icon.id, name: icon.name, file: icon.file, source: icon.source, terms: source } : undefined };
+}
+function iconDetail(icon) {
+  const cards = cardsByIcon.get(icon.id) ?? [];
+  return { ...icon, architectureCards: cards.map(card => card.id), sourceDetails: iconSources[icon.source] };
+}
+
+function show(id, json, visualOnly = false) {
+  const card = cardsById.get(id);
+  const icon = iconsById.get(id);
+  if (!visualOnly && card) {
+    const value = cardDetail(card);
+    if (json) console.log(JSON.stringify(value));
+    else {
+      console.log(`${value.name} [${value.category}]`);
+      console.log(value.summary);
+      console.log(`Considere: ${value.whenToConsider}`);
+      console.log(`Encaixe: ${value.architectureFit}`);
+      console.log(`Limitações: ${value.tradeoffs}`);
+      console.log(`Custo: ${value.costModel}; fatores: ${value.costFactors.join(', ')}.`);
+      console.log(`Documentação: ${value.docsUrl}`);
+      if (value.pricingUrl) console.log(`Preços: ${value.pricingUrl}`);
+      if (value.licenseUrl) console.log(`Licença/termos: ${value.licenseUrl}`);
+      if (value.icon) console.log(`Logo ${value.iconScope === 'vendor' ? 'do fornecedor' : value.iconScope === 'family' ? 'da família tecnológica' : 'do produto'}: ${value.icon.id} (${value.icon.source}); selecione explicitamente em icons.`);
+    }
+    return;
+  }
+  if (icon) {
+    const value = iconDetail(icon);
+    if (json) console.log(JSON.stringify(value));
+    else {
+      console.log(`${value.name} · ${value.id} [ícone visual]`);
+      console.log(`Arquivo local: ${value.file}`);
+      console.log(`Fonte: ${value.source} ${value.sourceDetails.version ?? ''}`.trim());
+      console.log(`Termos: ${value.sourceDetails.termsUrl ?? value.sourceDetails.licenseUrl ?? 'consulte a documentação de origem'}`);
+      console.log(value.architectureCards.length ? `Fichas relacionadas: ${value.architectureCards.slice(0, 6).join(', ')}` : 'Sem ficha arquitetural revisada; a marca não é uma recomendação de arquitetura.');
+    }
+    return;
+  }
+  throw new InputError(`ID "${id}" não encontrado; pesquise com "nodiagranm catalog search" ou "nodiagranm catalog icons search".`);
+}
+
+function categories(visual, json) {
+  const groups = new Map();
+  for (const entry of visual ? iconIndex : technologyCards) groups.set(entry.category, (groups.get(entry.category) ?? 0) + 1);
+  const result = [...groups].map(([category, count]) => ({ category, count })).sort((a, b) => a.category.localeCompare(b.category, 'pt-BR'));
+  if (json) console.log(JSON.stringify(result));
+  else for (const item of result) console.log(`${item.category}: ${item.count}`);
+}
+
+export function technologyCatalogCommand(args) {
+  if (!args.length || ['--help', '-h'].includes(args[0])) {
+    console.log('Uso: nodiagranm catalog search TERMOS [--kind decisions|icons|all] [--category ID] [--limit 8] [--json]\n     nodiagranm catalog show ID [--json]\n     nodiagranm catalog categories [--json]\n     nodiagranm catalog icons search TERMOS [--category ID] [--limit 8] [--json]\n     nodiagranm catalog icons show ID [--json]\nA busca devolve até 8 itens por padrão; limite máximo: 20. Ícones não equivalem a recomendações.');
+    return;
+  }
+  const [section, action, ...rest] = args;
+  if (section === 'search') return search(args, 1, 'decisions');
+  if (section === 'show') {
+    const json = rest.includes('--json');
+    const id = action;
+    if (!id || rest.some(arg => arg !== '--json')) throw new InputError('Use catalog show ID [--json].');
+    return show(id, json);
+  }
+  if (section === 'categories') {
+    if (action && action !== '--json' || rest.length) throw new InputError('Use catalog categories [--json].');
+    return categories(false, action === '--json');
+  }
+  if (section === 'icons' && action === 'search') return search(args, 2, 'icons');
+  if (section === 'icons' && action === 'show') {
+    const id = rest[0], json = rest[1] === '--json';
+    if (!id || rest.length > 2 || (rest.length === 2 && !json)) throw new InputError('Use catalog icons show ID [--json].');
+    return show(id, json, true);
+  }
+  if (section === 'icons' && action === 'categories') {
+    if (rest.length > 1 || (rest.length === 1 && rest[0] !== '--json')) throw new InputError('Use catalog icons categories [--json].');
+    return categories(true, rest[0] === '--json');
+  }
+  throw new InputError('Subcomando de catálogo inválido; use "nodiagranm catalog --help".');
+}

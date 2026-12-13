@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "title": "Loja Horizonte · serviços e dados",
+  "summary": "Exemplo sintético de stack declarada e logos selecionados no catálogo local; não é uma recomendação de arquitetura.",
+  "environment": "Implantação ilustrativa",
+  "people": [
+    { "id": "customer", "name": "Cliente", "responsibility": "Consulta produtos e acompanha pedidos." }
+  ],
+  "nodes": [
+    { "id": "browser", "name": "Dispositivo do cliente" },
+    {
+      "id": "azure",
+      "name": "Microsoft Azure",
+      "role": "hosting",
+      "description": "Serviços de hospedagem deste exemplo sintético.",
+      "icons": ["azure"]
+    }
+  ],
+  "instances": [
+    {
+      "id": "web",
+      "parent": "browser",
+      "kind": "container",
+      "role": "web",
+      "name": "Loja Web",
+      "responsibility": "Exibe catálogo e envia pedidos.",
+      "technology": "Vue.js",
+      "icons": ["vue"]
+    },
+    {
+      "id": "api",
+      "parent": "azure",
+      "kind": "container",
+      "role": "hosting",
+      "name": "API da Loja",
+      "responsibility": "Valida pedidos e coordena as operações.",
+      "technology": "ASP.NET Core",
+      "icons": ["dot-net"]
+    },
+    {
+      "id": "queue",
+      "parent": "azure",
+      "kind": "container",
+      "role": "queue",
+      "name": "Fila de pedidos",
+      "responsibility": "Desacopla a confirmação do processamento do pedido.",
+      "technology": "Azure Service Bus",
+      "icons": ["azure-service-azure-service-bus"]
+    },
+    {
+      "id": "worker",
+      "parent": "azure",
+      "kind": "container",
+      "role": "hosting",
+      "name": "Processador de pedidos",
+      "responsibility": "Consome pedidos e atualiza o estado.",
+      "technology": "ASP.NET Core",
+      "icons": ["dot-net"]
+    },
+    {
+      "id": "database",
+      "parent": "azure",
+      "kind": "container",
+      "role": "database",
+      "name": "Pedidos",
+      "responsibility": "Persiste pedidos e seus estados.",
+      "technology": "Azure SQL Database",
+      "icons": ["azure-service-sql-database"]
+    },
+    {
+      "id": "cache",
+      "parent": "azure",
+      "kind": "container",
+      "role": "database",
+      "name": "Cache de catálogo",
+      "responsibility": "Mantém respostas derivadas com expiração definida.",
+      "technology": "Redis",
+      "icons": ["redis"]
+    }
+  ],
+  "relationships": [
+    { "from": "customer", "to": "web", "label": "Usa", "technology": "HTTPS" },
+    { "from": "web", "to": "api", "label": "Consulta e envia", "technology": "HTTPS / JSON" },
+    { "from": "api", "to": "queue", "label": "Publica pedido" },
+    { "from": "queue", "to": "worker", "label": "Entrega para processamento" },
+    { "from": "worker", "to": "database", "label": "Registra estado", "technology": "SQL" },
+    { "from": "api", "to": "cache", "label": "Consulta catálogo" }
+  ]
+}
