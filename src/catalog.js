@@ -1,10 +1,15 @@
-// Explicit, closed catalog: input never becomes a file path or SVG fragment.
-export const technologyIcons = Object.freeze({
-  azure: { name: 'Microsoft Azure', file: 'azure.svg' },
-  vue: { name: 'Vue.js', file: 'vuejs.svg' },
-  rabbitmq: { name: 'RabbitMQ', file: 'rabbitmq.svg' },
-  postgresql: { name: 'PostgreSQL', file: 'postgresql.svg' },
-  ionic: { name: 'Ionic', file: 'ionic.svg' },
-  capacitor: { name: 'Capacitor', file: 'capacitor.svg' }
-});
+import { readFileSync } from 'node:fs';
+import iconKeys from '../data/icon-keys.json' with { type: 'json' };
+
+// Keys and file paths are generated from pinned, reviewed icon sources. Input
+// JSON can select an ID, but can never provide a filesystem path or SVG markup.
+export const technologyIcons = Object.freeze(iconKeys);
 export const roles = Object.freeze({ user: 'Pessoa', web: 'Aplicação web', mobile: 'Aplicativo mobile', queue: 'Fila', database: 'Banco de dados', hosting: 'Hospedagem' });
+
+const loaded = new Map();
+export function readTechnologyIcon(key) {
+  const entry = technologyIcons[key];
+  if (!entry) return undefined;
+  if (!loaded.has(key)) loaded.set(key, readFileSync(new URL(`../${entry.file}`, import.meta.url), 'utf8'));
+  return loaded.get(key);
+}

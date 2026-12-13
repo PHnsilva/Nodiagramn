@@ -6,7 +6,7 @@ Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/nodiagranm/i
 
 ## Ambiente e procedimento
 
-Windows x64 10.0.26300, Node v24.22.3, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 processadores lógicos, 15.86 GiB de RAM. Dependências instaladas pelo lockfile. Acrescentada opentype.js 1.3.4 (MIT) para medir a fonte proporcional local; sem acesso remoto durante a renderização. As dependências foram instaladas com scripts desativados; nesta rodada não foi repetida a instalação limpa nem testado o instalador gráfico do Node. O procedimento de checkout e npm do README permanece aplicável. Fontes Source Sans 3 Semibold e Bold e seis vetores Devicon são locais, com licença e fonte preservadas em assets/ e third_party/.
+Windows x64 10.0.26300, Node v24.22.3, Intel(R) Core(TM) i3-10100F CPU @ 3.60GHz, 8 processadores lógicos, 15.86 GiB de RAM. Dependências instaladas pelo lockfile. Acrescentada opentype.js 1.3.4 (MIT) para medir a fonte proporcional local; sem acesso remoto durante a renderização. As dependências foram instaladas com scripts desativados; nesta rodada não foi repetida a instalação limpa nem testado o instalador gráfico do Node. O procedimento de checkout e npm do README permanece aplicável. Fontes Source Sans 3 Semibold e Bold e as seis chaves Devicon originais desta rodada têm sua licença e fonte preservadas em assets/ e third_party/. O catálogo ampliado posteriormente está documentado em [tecnologias](tecnologias.md) e [validado separadamente](validacao-catalogo.md).
 
 Comandos executados:
 
@@ -47,7 +47,7 @@ Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enr
 | [cli-local](../examples/cli-local.png) | Execução e arquivos locais documentados pela própria ferramenta, com conexões para leitura e gravação. |
 | [cenários](validacao-contextos.md) | Comércio, fila, sincronização e contingência preservam relações e status; os layouts horizontais têm larguras diferentes. A sincronização mantém ciclo permitido e rota de retorno ortogonal. |
 
-A CLI avisa quando a largura lógica excede 1350 px, sem reduzir fontes para encaixar o conteúdo. Grafos arbitrários ainda podem ter cruzamentos ou requerer revisão do recorte. Não se garante ausência universal de colisões. C4 continua sendo a única notação implementada; pessoas são complemento contextual, não casos de uso UML. O catálogo de tecnologias é finito; não inclui todos os serviços Azure nem todas as stacks. Sem validação universal de emojis/alfabetos ou execução em outras plataformas.
+A CLI avisa quando a largura lógica excede 1350 px, sem reduzir fontes para encaixar o conteúdo. Grafos arbitrários ainda podem ter cruzamentos ou requerer revisão do recorte. Não se garante ausência universal de colisões. Este relatório documenta a rodada de C4 da issue #30; hoje a CLI também implementa as notações UML de atividades e casos de uso. O catálogo permanece finito: a expansão da issue #43 ampliou os ícones Azure e as famílias de decisão, sem cobrir todas as tecnologias, serviços ou stacks. Veja [o estado atual e seus limites](validacao-catalogo.md). Sem validação universal de emojis/alfabetos ou execução em outras plataformas.
 
 ## Desempenho e reprodução
 

@@ -1,6 +1,5 @@
 import { groupLabel } from './groups.js';
-import { readFileSync } from 'node:fs';
-import { technologyIcons, roles } from './catalog.js';
+import { technologyIcons, roles, readTechnologyIcon } from './catalog.js';
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { Resvg } from '@resvg/resvg-js';
 import { fileURLToPath } from 'node:url';
@@ -13,15 +12,18 @@ const fontMetrics = opentype.loadSync(FONT), boldMetrics = opentype.loadSync(BOL
 export const textWidth = (value, size = 14, weight = 600) => (weight >= 700 ? boldMetrics : fontMetrics).getAdvanceWidth(value, size);
 const overlaps = (a, b) => Math.min(a.x + a.width, b.x + b.width) - Math.max(a.x, b.x) > 0.1 && Math.min(a.y + a.height, b.y + b.height) - Math.max(a.y, b.y) > 0.1;
 const WIDTH = 244;
-const logos = new Map(Object.entries(technologyIcons).map(([key, value]) => [key, readFileSync(new URL('../assets/icons/' + value.file, import.meta.url), 'utf8')]));
 function logo(key, x, y, size = 28) {
-  // Namespace bundled gradient/clip IDs when the same icon appears again in a legend.
-  const prefix = `${key}-${x}-${y}-${size}-`;
-  const svg = logos.get(key).replace(/id="([^"]+)"/gu, (_, id) => `id="${prefix}${id}"`)
-    .replace(/url\(#([^)]+)\)/gu, (_, id) => `url(#${prefix}${id})`);
+  // Read only selected logos. The full local catalog remains lightweight at render time.
+  // Namespace gradients, clip paths and internal links when a logo is repeated.
+  const prefix = `${key.replace(/[^a-zA-Z0-9_-]/gu, '-')}-${x}-${y}-${size}-`;
+  const svg = readTechnologyIcon(key).replace(/<\?xml[^>]*\?>/giu, '').replace(/<!doctype[^>]*>/giu, '')
+    .replace(/id="([^"]+)"/gu, (_, id) => `id="${prefix}${id}"`)
+    .replace(/url\(\s*#([^)\s]+)\s*\)/gu, (_, id) => `url(#${prefix}${id})`)
+    .replace(/((?:xlink:)?href)=(['"])#([^'"]+)\2/giu, (_, attribute, quote, id) => `${attribute}=${quote}#${prefix}${id}${quote}`);
   return svg.replace(/<svg\b[^>]*>/u, root => {
-    const viewBox = root.match(/viewBox="([^"]+)"/u)?.[1] ?? '0 0 128 128';
-    return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${viewBox}"><title>${technologyIcons[key].name}</title>`;
+    const viewBox = root.match(/viewBox=(['"])(.*?)\1/u)?.[2] ?? '0 0 128 128';
+    const retained = root.slice(4, -1).replace(/\s+(?:x|y|width|height|viewBox)=(?:"[^"]*"|'[^']*')/giu, '');
+    return `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="${viewBox}"${retained}><title>${escape(technologyIcons[key].name)}</title>`;
   });
 }
 const colors = { publicado: '#24654c', pendente: '#8b570d', proposto: '#63528d' };

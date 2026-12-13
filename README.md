@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout automático por notação, grupos aninhados, símbolos semânticos, um catálogo offline de tecnologias e logos locais e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
@@ -90,9 +90,9 @@ JSON em UTF-8, sem BOM. Não envie coordenadas, cores, SVG, fontes ou caminhos d
 | `summary` | Resumo arquitetural opcional na raiz, até 300 caracteres. |
 | `people` | Array opcional de até 20 pessoas: `id`, `name`, `responsibility`; `details`, `technology`, `status`, `icons` e `role: "user"` opcionais. Ficam fora do ambiente; relações podem conectá-las às instâncias e externos. |
 | `role` | Função visual opcional: `hosting` nos nós; `web`, `mobile`, `queue`, `database` ou `hosting` nas instâncias/externos. Não altera `kind`. |
-| `icons` | Array opcional de até quatro chaves distintas do catálogo: `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
+| `icons` | Array opcional de até quatro chaves distintas do catálogo. Consulte `nodiagranm catalog icons search TERMOS` para obter IDs exatos. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
 
-`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. O app mobile do exemplo usa **Ionic Vue + Capacitor**, uma stack explícita; o provedor da fila é RabbitMQ, autogerenciado nas máquinas virtuais Azure. O grupo de hospedagem não afirma uso de um serviço gerenciado específico.
+`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. As seis chaves existentes (`azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`) continuam válidas; o catálogo agora oferece mais de 2.100 IDs pesquisáveis. Veja [Catálogo local de tecnologias](docs/tecnologias.md) para consultar IDs, orientação arquitetural e termos das fontes.
 
 Exemplo de ampliação de uma instância v1:
 
@@ -107,6 +107,22 @@ Veja os modelos completos [horizontal](examples/tecnologias.json) e [vertical](e
 ```powershell
 node .\bin\nodiagranm.js .\examples\tecnologias.json
 ```
+
+### Catálogo offline de tecnologias
+
+O catálogo combina fichas de orientação arquitetural e uma biblioteca visual de logos. Consulte-o localmente para comparar opções e obter IDs exatos para o JSON:
+
+```powershell
+node .\bin\nodiagranm.js catalog search "banco distribuído" --kind decisions --json
+node .\bin\nodiagranm.js catalog show cassandra --json
+node .\bin\nodiagranm.js catalog icons search "Azure Service Bus" --json
+node .\bin\nodiagranm.js catalog categories --json
+node .\bin\nodiagranm.js catalog icons categories --json
+```
+
+Busca retorna no máximo 8 resultados por padrão e aceita até 20. As fichas descrevem usos, encaixes gerais por família, limitações, fatores de custo e links oficiais; não são ranking nem recomendação automática. Resultados de decisão separam a forma (`diagramRole`), a chave visual (`iconKey`) e se o símbolo representa o produto, fornecedor ou família (`iconScope`). Os resultados visuais sem ficha não têm recomendação arquitetural. Pesquise o ID e selecione-o explicitamente em `icons` ou `systems[].icon`; nenhuma marca ou tecnologia é inferida do texto do diagrama. O catálogo funciona offline e não adiciona dependência de runtime.
+
+O exemplo [catalogo-tecnologias.json](examples/catalogo-tecnologias.json) usa marcas Devicon e serviços concretos Azure em componentes com papéis distintos. A imagem correspondente é [catalogo-tecnologias.png](examples/catalogo-tecnologias.png). O exemplo é sintético, não constitui recomendação e não demonstra que o Nodiagranm valida a arquitetura. Contagens, inspeção visual, testes e desempenho estão em [docs/validacao-catalogo.md](docs/validacao-catalogo.md).
 
 IDs são únicos em todas as categorias e começam por letra, seguidos de letras ASCII, números, `_` ou `-` (até 64 caracteres). Campos desconhecidos são rejeitados para detectar erros de digitação. Aninhamento deve ser acíclico; relações podem formar ciclos, mas não ligar um elemento a ele mesmo ou ligar grupos. Setas mostram a direção `from → to`, sem afirmar ordem de execução.
 
@@ -228,6 +244,6 @@ A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidad
 
 ## Sistemas responsáveis e tecnologias explícitas
 
-`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` escolhe `entra`, `azure`, `vue`, `postgresql`, `rabbitmq`, `ionic` ou `capacitor`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
+`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` aceita uma chave local do catálogo, obtida com `nodiagranm catalog icons search TERMOS`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
 
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](docs/agrupamentos.md).
