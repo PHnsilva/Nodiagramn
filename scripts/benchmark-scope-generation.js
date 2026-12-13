@@ -14,6 +14,7 @@ const outputRoot = resolve('work/benchmark-scope-generation');
 const reportPath = resolve('docs/benchmark-geracao-escopo.json');
 const packageInfo = JSON.parse(await readFile(resolve('package.json'), 'utf8'));
 const resvgInfo = JSON.parse(await readFile(resolve('node_modules/@resvg/resvg-js/package.json'), 'utf8'));
+const editTokenReport = JSON.parse(await readFile(resolve('docs/benchmark-tokens.json'), 'utf8'));
 const commonTask = 'Com base no mesmo escopo, crie apenas os diagramas explicitamente pedidos. Preserve fatos, responsabilidades e relações; não invente decisões.';
 const toolDirective = 'Use Nodiagranm: emita JSON válido do contrato, sem coordenadas, e gere PNG pela CLI.';
 const directDirective = 'Sem Nodiagranm: emita SVG completo com formas, posições, rótulos e relações; gere PNG por rasterização local.';
@@ -231,8 +232,18 @@ const report = {
   },
   editBenchmark: {
     report: 'docs/benchmark-tokens.json',
-    latestRun: { fullTokens: 17896, incrementalTokens: 9430, allCasesSave: false, primaryFourContextTokens: { full: 14803, incremental: 5125, savingsPercent: 65.38 }, savingsPercent: 47.31 },
-    interpretation: 'A edição incremental reduz tokens nos quatro cenários focados, mas a consulta de um agrupamento completo com muitos membros aumenta o custo. Consulte --self para uma edição local; o caso amplo permanece exposto separadamente para quantificar o anti-padrão.'
+    latestRun: {
+      fullTokens: editTokenReport.aggregate.fullTokens,
+      incrementalTokens: editTokenReport.aggregate.incrementalTokens,
+      allCasesSave: editTokenReport.aggregate.allCasesSave,
+      primaryFourContextTokens: {
+        full: editTokenReport.aggregate.recommendedContexts.fullTokens,
+        incremental: editTokenReport.aggregate.recommendedContexts.incrementalTokens,
+        savingsPercent: editTokenReport.aggregate.recommendedContexts.savingsPercent
+      },
+      savingsPercent: editTokenReport.aggregate.savingsPercent
+    },
+    interpretation: 'Os quatro fluxos recomendados de edição reduziram tokens. O diagnóstico separado reproduz query --id lending --json sem --self num grupo sintético ampliado a 13 membros, alterando apenas seu status; o custo maior é um cenário de estresse, não estimativa do uso típico. Use --self para mudança local; o contexto completo é pertinente quando a alteração envolve membros ou relações.'
   }
 };
 

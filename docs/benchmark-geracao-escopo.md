@@ -46,7 +46,7 @@ A rasterização do SVG é mais rápida porque ela não calcula o layout. Esse n
 
 ## Criação versus edição
 
-O teste de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), com alterações em hospedagem, agrupamento módulo/processo, atividade e casos de uso. Os quatro fluxos recomendados economizaram 65,38% em conjunto, e cada um superou 50%. A edição incremental com consulta ampla custou 39,19% a mais que reconstruir o modelo completo; `query --self` reduz esse custo quando a mudança afeta apenas o elemento selecionado.
+O teste de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), com alterações em hospedagem, agrupamento módulo/processo, atividade e casos de uso. Os quatro fluxos recomendados economizaram 65,37% em conjunto, e cada um superou 50%. Um cenário de estresse reproduziu `query --id lending --json` sem `--self` num grupo sintético ampliado a 13 membros, embora só alterasse seu status; nesse caso, a edição incremental custou 39,23% a mais que reconstruir o modelo. Esse resultado não estima o uso típico. `--self` é suficiente quando a alteração é apenas no grupo; a consulta contextual continua adequada quando a tarefa exige examinar membros ou relações.
 
 Essa amostra não prova economia universal para qualquer diagrama, contexto, solicitação, revisão ou modelo. O método recomendado é usar `--self` em mudanças locais e medir o contexto ampliado quando uma alteração realmente envolver relações e dependências.
 

@@ -1,12 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtemp, writeFile, readdir, rm } from 'node:fs/promises';
+import { mkdtemp, writeFile, readFile, readdir, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
 const cli = resolve('bin/nodiagranm.js');
 const rasterizer = resolve('scripts/rasterize-svg.js');
+
+test('generation report reflects the current edit benchmark totals', async () => {
+  const edits = JSON.parse(await readFile('docs/benchmark-tokens.json', 'utf8'));
+  const generation = JSON.parse(await readFile('docs/benchmark-geracao-escopo.json', 'utf8'));
+  assert.deepEqual(generation.editBenchmark.latestRun, {
+    fullTokens: edits.aggregate.fullTokens,
+    incrementalTokens: edits.aggregate.incrementalTokens,
+    allCasesSave: edits.aggregate.allCasesSave,
+    primaryFourContextTokens: {
+      full: edits.aggregate.recommendedContexts.fullTokens,
+      incremental: edits.aggregate.recommendedContexts.incrementalTokens,
+      savingsPercent: edits.aggregate.recommendedContexts.savingsPercent
+    },
+    savingsPercent: edits.aggregate.savingsPercent
+  });
+});
 
 test('generation benchmark rejects invalid JSON and external SVG resources without output', async () => {
   const dir = await mkdtemp(join(tmpdir(), 'nodiagranm-benchmark-errors-'));

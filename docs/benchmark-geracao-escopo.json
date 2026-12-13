@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "measuredAt": "2026-12-13T04:40:39.120Z",
+  "measuredAt": "2026-12-13T04:54:31.693Z",
   "comparison": "Criação inicial por escopo com três contextos (monólito, processamento assíncrono e identidade), oito diagramas e PNGs locais; edições incrementais ficam em benchmark-tokens.json.",
   "runtimes": {
     "node": "v24.22.3",
@@ -71,10 +71,10 @@
           "directSvgTokens": 1581,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 624.15,
+          "toolRenderMs": 656.9,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 329.06,
+          "directRenderMs": 359.33,
           "toolPng": {
             "bytes": 163863,
             "width": 2495,
@@ -95,10 +95,10 @@
           "directSvgTokens": 1420,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 461.16,
+          "toolRenderMs": 467.89,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 317.65,
+          "directRenderMs": 336.06,
           "toolPng": {
             "bytes": 166873,
             "width": 1712,
@@ -133,10 +133,10 @@
           "directSvgTokens": 2682,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 806.97,
+          "toolRenderMs": 803.43,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 447.1,
+          "directRenderMs": 488.17,
           "toolPng": {
             "bytes": 311509,
             "width": 3887,
@@ -157,10 +157,10 @@
           "directSvgTokens": 2167,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 717.27,
+          "toolRenderMs": 733.8,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 372.99,
+          "directRenderMs": 388.74,
           "toolPng": {
             "bytes": 209015,
             "width": 1404,
@@ -181,10 +181,10 @@
           "directSvgTokens": 1405,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 507.65,
+          "toolRenderMs": 461.49,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 316.25,
+          "directRenderMs": 323.35,
           "toolPng": {
             "bytes": 173923,
             "width": 1590,
@@ -219,10 +219,10 @@
           "directSvgTokens": 2902,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 937.13,
+          "toolRenderMs": 860.73,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 421.06,
+          "directRenderMs": 411.49,
           "toolPng": {
             "bytes": 339598,
             "width": 4098,
@@ -243,10 +243,10 @@
           "directSvgTokens": 2611,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 784.23,
+          "toolRenderMs": 749.53,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 428.54,
+          "directRenderMs": 413.8,
           "toolPng": {
             "bytes": 243974,
             "width": 974,
@@ -267,10 +267,10 @@
           "directSvgTokens": 2002,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 525.1,
+          "toolRenderMs": 542.67,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 397.44,
+          "directRenderMs": 394.12,
           "toolPng": {
             "bytes": 258898,
             "width": 1590,
@@ -302,8 +302,8 @@
     "directCompleteObservedTextTokens": 17855,
     "savingsPercent": 70.1,
     "medianCliRenderMs": {
-      "tool": 670.71,
-      "directRasterizer": 385.22
+      "tool": 695.35,
+      "directRasterizer": 391.43
     },
     "note": "Mede a diferença entre os atuais artefatos corrigidos se cada rota os emitisse numa única passada; a fase seguinte inclui o custo conservador de retrabalho."
   },
@@ -419,16 +419,16 @@
   "editBenchmark": {
     "report": "docs/benchmark-tokens.json",
     "latestRun": {
-      "fullTokens": 17896,
+      "fullTokens": 17891,
       "incrementalTokens": 9430,
       "allCasesSave": false,
       "primaryFourContextTokens": {
-        "full": 14803,
+        "full": 14799,
         "incremental": 5125,
-        "savingsPercent": 65.38
+        "savingsPercent": 65.37
       },
-      "savingsPercent": 47.31
+      "savingsPercent": 47.29
     },
-    "interpretation": "A edição incremental reduz tokens nos quatro cenários focados, mas a consulta de um agrupamento completo com muitos membros aumenta o custo. Consulte --self para uma edição local; o caso amplo permanece exposto separadamente para quantificar o anti-padrão."
+    "interpretation": "Os quatro fluxos recomendados de edição reduziram tokens. O diagnóstico separado reproduz query --id lending --json sem --self num grupo sintético ampliado a 13 membros, alterando apenas seu status; o custo maior é um cenário de estresse, não estimativa do uso típico. Use --self para mudança local; o contexto completo é pertinente quando a alteração envolve membros ou relações."
   }
 }

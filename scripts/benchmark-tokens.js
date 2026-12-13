@@ -88,7 +88,7 @@ const scenarios = [
 const sensitivityScenarios = [{
   ...scenarios.find(item => item.id === 'modulo-processo'),
   id: 'modulo-processo-contexto-amplo',
-  label: 'Agrupamento consultado com todos os membros',
+  label: 'Consulta padrão sem --self em grupo sintético de 13 membros; só muda status',
   self: false,
   sensitivityCase: true
 }];
