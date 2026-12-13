@@ -20,11 +20,14 @@ export function validateUseCase(model) {
     if (key === 'useCases') validateIcon(item.icon, `${path}.icon`);
     if (key === 'useCases') validateSystemReference(item, path, systems);
   });
-  validateMembership(model.useCases, validateGroups(model.groups, new Set(ids), fail), fail);
+  const groups = validateGroups(model.groups, new Set(ids), fail);
+  validateMembership(model.useCases, groups, fail);
+  for (const key of groups.keys()) ids.add(key);
   const keys = new Set();
   model.relationships.forEach((rel, i) => {
     const path = `relationships[${i}]`;
-    object(rel, path, ['from', 'to', 'type', 'condition']);
+    object(rel, path, ['id', 'from', 'to', 'type', 'condition']);
+    if (rel.id !== undefined) id(rel.id, `${path}.id`, ids);
     if (!['association', 'include', 'extend'].includes(rel.type)) fail(`${path}.type: use association, include ou extend.`);
     for (const key of ['from', 'to']) if (!ids.has(rel[key])) fail(`${path}.${key}: referência ausente ou inválida.`);
     if (rel.from === rel.to) fail(`${path}: origem e destino devem ser diferentes.`);

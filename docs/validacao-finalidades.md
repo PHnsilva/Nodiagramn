@@ -29,7 +29,7 @@ Cinco processos novos por caso, APIs de rede do Node bloqueadas, configuração 
 | implantacao | 635 ms | 140,4 MiB | 143911 B · 1929×1367 |
 | denso | 816 ms | 163,3 MiB | 304345 B · 2766×1832 |
 
-Amostras e hashes em [benchmark-finalidades.json](benchmark-finalidades.json) e [benchmark-regressao-finalidades.json](benchmark-regressao-finalidades.json). Os testes preservam os hashes C4 de referência sem configuração. Não houve medição de economia de tokens; a issue #36 trata desse trabalho.
+Amostras e hashes em [benchmark-finalidades.json](benchmark-finalidades.json) e [benchmark-regressao-finalidades.json](benchmark-regressao-finalidades.json). Os testes preservam os hashes C4 de referência sem configuração. A medição reproduzível da edição incremental está em [benchmark-tokens.md](benchmark-tokens.md) e não deve ser generalizada para toda solicitação.
 
 ## Limites
 

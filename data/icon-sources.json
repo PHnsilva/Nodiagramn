@@ -1,0 +1,32 @@
+{
+  "devicon": {
+    "version": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE",
+    "sourceUrl": "https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+    "brandPolicyUrl": "https://github.com/devicons/devicon#license"
+  },
+  "aws-architecture-icons": {
+    "version": "2026-07-31",
+    "license": null,
+    "termsUrl": "https://aws.amazon.com/architecture/icons/",
+    "sourceUrl": "https://aws.amazon.com/architecture/icons/",
+    "packageUrl": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip"
+  },
+  "azure-architecture-icons": {
+    "version": "V25",
+    "license": null,
+    "termsUrl": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+    "packageUrl": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip",
+    "includedTermsFile": "third_party/AZURE-ICON-TERMS.pdf",
+    "includedFaqFile": "third_party/AZURE-ICON-FAQ.pdf"
+  },
+  "microsoft-entra-icons": {
+    "version": "2023-10",
+    "license": null,
+    "termsUrl": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
+    "sourceFile": "third_party/MICROSOFT-ICON-TERMS.docx",
+    "provenanceFile": "assets/icons/ENTRA-SOURCE.json"
+  }
+}

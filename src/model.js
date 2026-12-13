@@ -51,7 +51,7 @@ export function validate(model) {
       if (item.role !== undefined && !allowedRoles.includes(item.role)) fail(`${path}.role: use ${allowedRoles.join(', ')}.`);
       if (item.icons !== undefined) {
         list(item.icons, `${path}.icons`, 0, 4);
-        for (const key of item.icons) if (typeof key !== 'string' || !Object.hasOwn(technologyIcons, key)) fail(`${path}.icons: ícone desconhecido; use ${Object.keys(technologyIcons).join(', ')}.`);
+        for (const key of item.icons) if (typeof key !== 'string' || !Object.hasOwn(technologyIcons, key)) fail(`${path}.icons: ícone desconhecido; consulte "nodiagranm catalog icons search <termo>".`);
         if (new Set(item.icons).size !== item.icons.length) fail(`${path}.icons: ícone duplicado.`);
       }
       if (category === 'nodes') {
@@ -68,7 +68,8 @@ export function validate(model) {
     });
   }
   if (ids.size > 80) fail('entrada: limite de 80 elementos; divida o diagrama por escopo.');
-  validateMembership(model.instances, validateGroups(model.groups, new Set(ids.keys()), fail), fail);
+  const groups = validateGroups(model.groups, new Set(ids.keys()), fail);
+  validateMembership(model.instances, groups, fail);
   for (const { item, category } of ids.values()) {
     if (item.parent !== undefined && ids.get(item.parent)?.category !== 'nodes') fail(`${item.id}.parent: nó de implantação "${item.parent}" ausente ou inválido.`);
     if (category === 'nodes') {
@@ -82,10 +83,16 @@ export function validate(model) {
       }
     }
   }
+  const uniqueIds = new Set([...ids.keys(), ...groups.keys()]);
   const relations = new Set();
   model.relationships.forEach((rel, i) => {
     const path = `relationships[${i}]`;
-    object(rel, path, ['from', 'to', 'label', 'technology', 'status']);
+    object(rel, path, ['id', 'from', 'to', 'label', 'technology', 'status']);
+    if (rel.id !== undefined) {
+      if (typeof rel.id !== 'string' || !/^[a-zA-Z][a-zA-Z0-9_-]{0,63}$/u.test(rel.id)) fail(`${path}.id: ID inválido.`);
+      if (uniqueIds.has(rel.id)) fail(`${path}.id: ID duplicado "${rel.id}".`);
+      uniqueIds.add(rel.id);
+    }
     for (const key of ['from', 'to']) {
       text(rel[key], `${path}.${key}`, true, 64);
       if (!ids.has(rel[key])) fail(`${path}.${key}: referência "${rel[key]}" ausente.`);

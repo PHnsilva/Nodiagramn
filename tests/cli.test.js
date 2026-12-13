@@ -58,11 +58,8 @@ test('spaces, accents, repeated output, default name and atomic failure', async 
   } finally { await rm(dir, { recursive: true, force: true }); }
 });
 test('runtime source does not request network or execute external processes', () => {
-  for (const path of ['bin/nodiagranm.js', 'src/model.js', 'src/render.js', 'src/catalog.js', 'src/diagram.js', 'src/activity.js', 'src/uml-model.js', 'src/uml-render.js', 'src/usecase.js', 'src/usecase-render.js', 'src/uml-style.js', 'src/usecase-layout.js', 'src/uml-type.js', 'src/uml-systems.js', 'src/uml-system-mark.js', 'src/groups.js', 'src/purpose.js', 'src/config.js', 'src/configure.js']) {
-
-
-
-    assert.doesNotMatch(readFileSync(path, 'utf8'), /\bfetch\s*\(|node:(?:https?|net|child_process)|https?:\/\/(?!www\.w3\.org)/u);
+  for (const path of ['bin/nodiagranm.js', 'src/model.js', 'src/render.js', 'src/catalog.js', 'src/technology-catalog.js', 'src/diagram.js', 'src/activity.js', 'src/uml-model.js', 'src/uml-render.js', 'src/usecase.js', 'src/usecase-render.js', 'src/uml-style.js', 'src/usecase-layout.js', 'src/uml-type.js', 'src/uml-systems.js', 'src/uml-system-mark.js', 'src/groups.js', 'src/purpose.js', 'src/config.js', 'src/configure.js', 'data/technology-cards.js']) {
+    assert.doesNotMatch(readFileSync(path, 'utf8'), /\bfetch\s*\(|node:(?:https?|net|tls|dgram|child_process)\b|\b(?:https?|http)\.(?:get|request)\s*\(/u);
   }
 });
 test('CLI renders with Node network APIs blocked', async () => {

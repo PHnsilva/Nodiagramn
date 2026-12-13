@@ -1,6 +1,6 @@
 # Nodiagranm
 
-CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout automático por notação, grupos aninhados, símbolos semânticos, ícones locais de tecnologias e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
+CLI local que transforma uma descrição JSON concisa em **PNG de C4 de implantação, UML de atividades ou casos de uso**, com layout automático por notação, grupos aninhados, símbolos semânticos, um catálogo offline de tecnologias e logos locais e setas ortogonais rotuladas. Versão de desenvolvimento **0.2.0**, sem release publicada.
 
 
 O agente fornece os elementos e confere os fatos; o Nodiagranm calcula o layout e gera a imagem. A renderização funciona **offline depois da instalação**, sem conta, servidor, navegador ou integração com os sistemas ilustrados.
@@ -90,9 +90,9 @@ JSON em UTF-8, sem BOM. Não envie coordenadas, cores, SVG, fontes ou caminhos d
 | `summary` | Resumo arquitetural opcional na raiz, até 300 caracteres. |
 | `people` | Array opcional de até 20 pessoas: `id`, `name`, `responsibility`; `details`, `technology`, `status`, `icons` e `role: "user"` opcionais. Ficam fora do ambiente; relações podem conectá-las às instâncias e externos. |
 | `role` | Função visual opcional: `hosting` nos nós; `web`, `mobile`, `queue`, `database` ou `hosting` nas instâncias/externos. Não altera `kind`. |
-| `icons` | Array opcional de até quatro chaves distintas do catálogo: `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
+| `icons` | Array opcional de até quatro chaves distintas do catálogo. Consulte `nodiagranm catalog icons search TERMOS` para obter IDs exatos. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
 
-`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. O app mobile do exemplo usa **Ionic Vue + Capacitor**, uma stack explícita; o provedor da fila é RabbitMQ, autogerenciado nas máquinas virtuais Azure. O grupo de hospedagem não afirma uso de um serviço gerenciado específico.
+`role` escolhe o símbolo e o contorno do elemento (banco cilíndrico, fila em canal, web em janela e mobile em telefone); `icons` escolhe logos de tecnologias. São campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. As seis chaves existentes (`azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`) continuam válidas; o catálogo agora oferece mais de 2.100 IDs pesquisáveis. Veja [Catálogo local de tecnologias](docs/tecnologias.md) para consultar IDs, orientação arquitetural e termos das fontes.
 
 Exemplo de ampliação de uma instância v1:
 
@@ -107,6 +107,22 @@ Veja os modelos completos [horizontal](examples/tecnologias.json) e [vertical](e
 ```powershell
 node .\bin\nodiagranm.js .\examples\tecnologias.json
 ```
+
+### Catálogo offline de tecnologias
+
+O catálogo combina fichas de orientação arquitetural e uma biblioteca visual de logos. Consulte-o localmente para comparar opções e obter IDs exatos para o JSON:
+
+```powershell
+node .\bin\nodiagranm.js catalog search "banco distribuído" --kind decisions --json
+node .\bin\nodiagranm.js catalog show cassandra --json
+node .\bin\nodiagranm.js catalog icons search "Azure Service Bus" --json
+node .\bin\nodiagranm.js catalog categories --json
+node .\bin\nodiagranm.js catalog icons categories --json
+```
+
+Busca retorna no máximo 8 resultados por padrão e aceita até 20. As fichas descrevem usos, encaixes gerais por família, limitações, fatores de custo e links oficiais; não são ranking nem recomendação automática. Resultados de decisão separam a forma (`diagramRole`), a chave visual (`iconKey`) e se o símbolo representa o produto, fornecedor ou família (`iconScope`). Os resultados visuais sem ficha não têm recomendação arquitetural. Pesquise o ID e selecione-o explicitamente em `icons` ou `systems[].icon`; nenhuma marca ou tecnologia é inferida do texto do diagrama. O catálogo funciona offline e não adiciona dependência de runtime.
+
+O exemplo [catalogo-tecnologias.json](examples/catalogo-tecnologias.json) usa marcas Devicon e serviços concretos Azure em componentes com papéis distintos. A imagem correspondente é [catalogo-tecnologias.png](examples/catalogo-tecnologias.png). O exemplo é sintético, não constitui recomendação e não demonstra que o Nodiagranm valida a arquitetura. Contagens, inspeção visual, testes e desempenho estão em [docs/validacao-catalogo.md](docs/validacao-catalogo.md).
 
 IDs são únicos em todas as categorias e começam por letra, seguidos de letras ASCII, números, `_` ou `-` (até 64 caracteres). Campos desconhecidos são rejeitados para detectar erros de digitação. Aninhamento deve ser acíclico; relações podem formar ciclos, mas não ligar um elemento a ele mesmo ou ligar grupos. Setas mostram a direção `from → to`, sem afirmar ordem de execução.
 
@@ -130,9 +146,55 @@ A configuração global de finalidade e agrupamento tem [menu para pessoas e com
 node --test tests/*.test.js
 node scripts/benchmark.js
 node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
+npm.cmd run benchmark:generation
+npm.cmd run benchmark:tokens
 ```
 
 O primeiro comando testa também a CLI real. O benchmark executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Sem argumentos usa os exemplos simples, principal e denso; com argumentos usa os modelos indicados de `examples/`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md), com [validação de contextos arquiteturais](docs/validacao-contextos.md).
+
+`benchmark:generation` compara criação inicial por escopo com três contextos e oito PNGs: JSON + CLI Nodiagranm versus SVG completo + rasterizador local. Inclui uma análise conservadora do custo de uma rodada de retrabalho; metodologia e limitações em [docs/benchmark-geracao-escopo.md](docs/benchmark-geracao-escopo.md). `benchmark:tokens` compara reescrita completa e deltas em dez alterações dos quatro exemplos reais do repositório. A consulta por ID é local por padrão; `--related` acrescenta apenas elementos e relações diretamente ligados. Os dois benchmarks usam texto contado localmente, não tokens faturados do Codex; veja [docs/benchmark-tokens.md](docs/benchmark-tokens.md).
+
+## Evoluir um diagrama existente
+
+A issue [#36](https://github.com/PHnsilva/Nodiagranm/issues/36) acrescenta consulta por ID, revisões ligadas ao PNG, aplicação de deltas, prévia, histórico e reversão nas três notações. O JSON continua sendo a fonte editável; cada aplicação valida e renderiza o PNG novamente. O layout permanece automático e pode mudar quando o conteúdo mudar.
+
+```powershell
+New-Item -ItemType Directory -Force .\work | Out-Null
+Copy-Item .\examples\tecnologias.json .\work\implantacao-editavel.json
+node .\bin\nodiagranm.js track .\work\implantacao-editavel.json --no-config
+node .\bin\nodiagranm.js query .\work\implantacao-editavel.json --id mobile --json
+```
+
+`query --id` retorna apenas o elemento escolhido, em JSON compacto, sem coordenadas. Use `--related` quando a alteração depender de vizinhos ou relações diretas; `--self` permanece como alias compatível. Relações sem ID recebem um identificador `edge_` determinístico na consulta e esse ID é salvo na primeira edição. IDs explícitos são aceitos em todos os tipos de relação.
+
+Monte um delta com a revisão atual retornada pela consulta. Exemplo PowerShell que grava UTF-8 sem BOM:
+
+```powershell
+$current = node .\bin\nodiagranm.js query .\work\implantacao-editavel.json --json | ConvertFrom-Json
+$delta = @{
+  baseRevision = $current.revision
+  operations = @(@{
+    op = 'update'
+    collection = 'instances'
+    id = 'mobile'
+    set = @{ responsibility = 'Responsabilidade revisada após decisão arquitetural.'; status = 'proposto' }
+  })
+} | ConvertTo-Json -Depth 10
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'work\delta.json'), $delta, [System.Text.UTF8Encoding]::new($false))
+node .\bin\nodiagranm.js apply .\work\implantacao-editavel.json --delta .\work\delta.json --dry-run
+node .\bin\nodiagranm.js apply .\work\implantacao-editavel.json --delta .\work\delta.json --apply
+node .\bin\nodiagranm.js history .\work\implantacao-editavel.json
+```
+
+Escolha `--dry-run` ou `--apply` explicitamente. A prévia mostra diferenças do modelo, não grava arquivos e executa validação/renderização antes de qualquer escrita. `--apply` exige a mesma revisão base; se fonte ou PNG mudou, há conflito e os arquivos são preservados. Remoções referenciadas são recusadas por padrão. `cascade: true` remove relações/fluxos ligados ao elemento ou desfaz associação de grupo; não remove automaticamente dependências físicas, sistemas responsáveis ou raias. Se a validação detectar outra dependência, altere-a explicitamente no delta.
+
+Cada revisão e PNG são registrados em uma pasta lateral `modelo.json.nodiagranm/`, ignorada pelo Git. Ela guarda o hash semântico, o PNG, uma cópia do modelo, as preferências usadas, revisões anteriores e, durante gravações, os dados de recuperação. `history` lista as cópias. `revert modelo.json --to REV --if-revision REV_ATUAL --dry-run` confere uma reversão; repita com `--apply` para restaurar o conteúdo e gerar um PNG novo. O número da revisão sempre avança, inclusive após reversão, evitando reaproveitar uma revisão antiga.
+
+Se o JSON foi alterado manualmente depois do rastreamento, `query` informa o conflito. Revise as diferenças e execute `track modelo.json --rebase` para adotar explicitamente essa edição como nova revisão, preservar a cópia anterior e regenerar o PNG. Para um PNG existente que ainda não está rastreado, `track` pede inspeção e `--replace` antes de substituí-lo. Um PNG sem JSON não é interpretado: reconstrua e confira o modelo manualmente antes de `track`.
+
+Se o processo for interrompido no meio da gravação, aguarde o processo encerrar e execute `node .\bin\nodiagranm.js recover caminho\modelo.json`. A transação restaura o estado anterior de fonte, PNG e metadados. Não apague manualmente a trava nem os arquivos de recuperação.
+
+O teste da edição incremental e o roteiro de recuperação estão em [docs/evolucao-incremental.md](docs/evolucao-incremental.md). A comparação sintética de tokens, com contagem local reproduzível e limitações explícitas, está em [docs/benchmark-tokens.md](docs/benchmark-tokens.md). A dependência do tokenizer é exclusiva de desenvolvimento; não é carregada pela CLI.
 
 ## Escopo e continuidade
 
@@ -185,6 +247,6 @@ A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidad
 
 ## Sistemas responsáveis e tecnologias explícitas
 
-`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` escolhe `entra`, `azure`, `vue`, `postgresql`, `rabbitmq`, `ionic` ou `capacitor`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
+`systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` aceita uma chave local do catálogo, obtida com `nodiagranm catalog icons search TERMOS`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
 
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](docs/agrupamentos.md).

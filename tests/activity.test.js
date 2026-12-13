@@ -76,6 +76,102 @@ test('activity allows retry cycles and no lanes; validates empty lanes and contr
   assert.throws(() => validate(main), /raia vazia/u);
 });
 
+test('vertical retry cycle routes outside the lanes with a correctly directed arrow', async () => {
+  const source = { version: 1, diagram: 'activity', title: 'Retentativa', direction: 'vertical', lanes: [{ id: 'worker', name: 'Worker' }], nodes: [
+    { id: 'start', type: 'initial', lane: 'worker' },
+    { id: 'process', type: 'action', name: 'Processar', lane: 'worker' },
+    { id: 'retry', type: 'decision', name: 'Tentar de novo?', lane: 'worker' },
+    { id: 'finish', type: 'final', lane: 'worker' }
+  ], flows: [
+    { from: 'start', to: 'process' }, { from: 'process', to: 'retry' },
+    { from: 'retry', to: 'process', guard: 'sim' }, { from: 'retry', to: 'finish', guard: 'não' }
+  ] };
+  const result = await render(source), sourceBox = result.boxes.get('retry'), targetBox = result.boxes.get('process');
+  assert.match(result.svg, /data-feedback-flow="retry->process"/u);
+  const flowPath = result.svg.match(/<path data-feedback-flow="retry->process"[^>]*d="([^"]+)"/u)?.[1];
+  const arrowPath = result.svg.match(/<path data-feedback-arrow="retry->process" d="([^"]+)"/u)?.[1];
+  assert.ok(flowPath && arrowPath);
+  const points = [...flowPath.matchAll(/[ML]([\d.]+),([\d.]+)/gu)].map(match => ({ x: Number(match[1]), y: Number(match[2]) }));
+  const arrowTip = arrowPath.match(/L([\d.]+),([\d.]+) L[\d.]+,[\d.]+$/u);
+  assert.ok(arrowTip);
+  assert.ok(points.at(-1).x < points.at(-2).x, 'return flow approaches the target from the right');
+  assert.equal(Number(arrowTip[1]), targetBox.x + targetBox.width);
+  assert.equal(Number(arrowTip[2]), targetBox.y + targetBox.height / 2);
+  assert.ok(result.graph.width > sourceBox.x + sourceBox.width);
+  assert.ok(result.graph.width > targetBox.x + targetBox.width);
+});
+
+test('vertical feedback stays inside its logical group without stretching child lanes', async () => {
+  const source = { version: 1, diagram: 'activity', title: 'Retentativa agrupada', direction: 'vertical',
+    groups: [{ id: 'process', name: 'Processo principal', kind: 'business-process' }],
+    lanes: [{ id: 'worker', name: 'Execução' }, { id: 'review', name: 'Revisão' }],
+    nodes: [
+      { id: 'start', type: 'initial', lane: 'worker', group: 'process' },
+      { id: 'work', type: 'action', name: 'Processar solicitação', lane: 'worker', group: 'process' },
+      { id: 'retry', type: 'decision', name: 'Tentar novamente?', lane: 'review', group: 'process' },
+      { id: 'finish', type: 'final', lane: 'review', group: 'process' }
+    ],
+    flows: [
+      { from: 'start', to: 'work' }, { from: 'work', to: 'retry' },
+      { from: 'retry', to: 'work', guard: 'falha temporária' }, { from: 'retry', to: 'finish', guard: 'concluído' }
+    ] };
+  const result = await render(source), group = result.boxes.get('process');
+  const contained = box => box.x >= group.x && box.y >= group.y && box.x + box.width <= group.x + group.width + 0.1 && box.y + box.height <= group.y + group.height + 0.1;
+  for (const node of source.nodes) assert.ok(contained(result.boxes.get(node.id)), `node ${node.id}`);
+  for (const [id, box] of result.boxes) if (id.startsWith('$lane-g-')) assert.ok(contained(box), `lane ${id}`);
+  assert.equal(result.feedbackRoutes.length, 1);
+  const [route] = result.feedbackRoutes;
+  assert.equal(route.container, 'process');
+  for (const point of route.points) assert.ok(point.x >= group.x && point.x <= group.x + group.width && point.y >= group.y && point.y <= group.y + group.height);
+  assert.ok(route.labelBox.x + route.labelBox.width <= group.x + group.width);
+  for (const lane of source.lanes) {
+    const laneId = `$lane-g-${'process'.length}-process-${lane.id.length}-${lane.id}`, laneBox = result.boxes.get(laneId);
+    assert.ok(route.channel > laneBox.x + laneBox.width, `feedback channel stays outside ${lane.id}`);
+    assert.ok(route.labelBox.x >= laneBox.x + laneBox.width, `feedback label stays outside ${lane.id}`);
+  }
+});
+
+test('horizontal nested retry cycles use separate channels and non-overlapping labels', async () => {
+  const source = { version: 1, diagram: 'activity', title: 'Ciclos aninhados', direction: 'horizontal', nodes: [
+    { id: 'start', type: 'initial' }, { id: 'outerWork', type: 'action', name: 'Preparar processamento' },
+    { id: 'innerWork', type: 'action', name: 'Executar etapa interna' },
+    { id: 'innerDecision', type: 'decision', name: 'Etapa concluída?' },
+    { id: 'outerDecision', type: 'decision', name: 'Processo concluído?' }, { id: 'finish', type: 'final' }
+  ], flows: [
+    { from: 'start', to: 'outerWork' }, { from: 'outerWork', to: 'innerWork' }, { from: 'innerWork', to: 'innerDecision' },
+    { from: 'innerDecision', to: 'innerWork', guard: 'repetir somente a etapa interna' },
+    { from: 'innerDecision', to: 'outerDecision', guard: 'etapa concluída, continuar processo' },
+    { from: 'outerDecision', to: 'outerWork', guard: 'repetir o processamento completo' },
+    { from: 'outerDecision', to: 'finish', guard: 'processo concluído' }
+  ] };
+  const result = await render(source), inner = result.feedbackRoutes.find(route => route.from === 'innerDecision');
+  const outer = result.feedbackRoutes.find(route => route.from === 'outerDecision');
+  assert.ok(inner && outer);
+  const interval = route => [Math.min(route.points[0].x, route.points.at(-1).x), Math.max(route.points[0].x, route.points.at(-1).x)];
+  const [innerLeft, innerRight] = interval(inner), [outerLeft, outerRight] = interval(outer);
+  assert.ok(outerLeft < innerLeft && innerRight < outerRight, 'outer return interval contains inner interval');
+  assert.notEqual(inner.channel, outer.channel);
+  const a = inner.labelBox, b = outer.labelBox;
+  assert.ok(a.y + a.height <= b.y || b.y + b.height <= a.y || a.x + a.width <= b.x || b.x + b.width <= a.x, 'labels do not overlap');
+  for (const route of [inner, outer]) assert.ok(route.labelBox.y + route.labelBox.height <= result.graph.height);
+});
+
+test('vertical feedback labels for repeated guards stay in separate slots', async () => {
+  const source = { version: 1, diagram: 'activity', title: 'Retentativas com causas distintas', direction: 'vertical', nodes: [
+    { id: 'start', type: 'initial' }, { id: 'process', type: 'action', name: 'Processar solicitação' },
+    { id: 'retry', type: 'decision', name: 'Tentar novamente?' }, { id: 'finish', type: 'final' }
+  ], flows: [
+    { from: 'start', to: 'process' }, { from: 'process', to: 'retry' },
+    { from: 'retry', to: 'process', guard: 'repetir após uma falha temporária do serviço' },
+    { from: 'retry', to: 'process', guard: 'repetir depois de atualizar a credencial expirada' },
+    { from: 'retry', to: 'finish', guard: 'não repetir a operação' }
+  ] };
+  const result = await render(source), labels = result.feedbackRoutes.map(route => route.labelBox).filter(Boolean);
+  assert.equal(labels.length, 2);
+  assert.ok(labels[0].x + labels[0].width <= labels[1].x || labels[1].x + labels[1].width <= labels[0].x || labels[0].y + labels[0].height <= labels[1].y || labels[1].y + labels[1].height <= labels[0].y, 'guard labels do not overlap');
+  for (const box of labels) assert.ok(box.x + box.width <= result.graph.width && box.y + box.height <= result.graph.height);
+});
+
 for (const direction of ['horizontal', 'vertical']) test(`activity geometry, real shapes and deterministic PNG: ${direction}`, async () => {
   const source = { ...model(), direction };
   const first = await render(source), second = await render(source);

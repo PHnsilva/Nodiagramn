@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "diagram": "activity",
+  "title": "Arquivo de mídia · processamento",
+  "summary": "Retentativa transitória até três vezes; falha de validação encerra.",
+  "direction": "vertical",
+  "presentation": { "theme": "expressive", "icons": true },
+  "lanes": [
+    { "id": "photographer", "name": "Fotógrafo" },
+    { "id": "api", "name": "API" },
+    { "id": "worker", "name": "Worker" }
+  ],
+  "systems": [
+    { "id": "portal", "name": "Portal Vue", "icon": "vue" },
+    { "id": "queue", "name": "RabbitMQ", "icon": "rabbitmq" },
+    { "id": "workerService", "name": "Worker Node.js" },
+    { "id": "storage", "name": "Azure Blob Storage", "icon": "azure" },
+    { "id": "metadata", "name": "PostgreSQL", "icon": "postgresql" },
+    { "id": "mail", "name": "Servidor SMTP", "external": true }
+  ],
+  "nodes": [
+    { "id": "start", "type": "initial", "lane": "photographer" },
+    { "id": "upload", "type": "action", "name": "Enviar imagem", "lane": "photographer", "system": "portal" },
+    { "id": "save", "type": "action", "name": "Salvar original", "lane": "api", "system": "storage" },
+    { "id": "validate", "type": "action", "name": "Validar formato e tamanho", "lane": "worker", "system": "workerService" },
+    { "id": "valid", "type": "decision", "name": "Arquivo válido?", "lane": "worker" },
+    { "id": "invalidNotice", "type": "action", "name": "Avisar arquivo inválido", "lane": "worker", "system": "mail", "icon": "reject" },
+    { "id": "enqueue", "type": "action", "name": "Publicar tarefa", "lane": "api", "system": "queue" },
+    { "id": "process", "type": "action", "name": "Criar miniatura", "lane": "worker", "system": "workerService" },
+    { "id": "saveThumbnail", "type": "action", "name": "Salvar miniatura", "lane": "worker", "system": "storage" },
+    { "id": "processed", "type": "decision", "name": "Processamento concluído?", "lane": "worker" },
+    { "id": "saveMetadata", "type": "action", "name": "Gravar metadados", "lane": "worker", "system": "metadata" },
+    { "id": "retry", "type": "decision", "name": "Restam tentativas?", "lane": "worker" },
+    { "id": "failureNotice", "type": "action", "name": "Avisar falha final", "lane": "worker", "system": "mail", "icon": "reject" },
+    { "id": "successNotice", "type": "action", "name": "Avisar conclusão", "lane": "worker", "system": "mail", "icon": "notify" },
+    { "id": "merge", "type": "merge", "lane": "worker" },
+    { "id": "finish", "type": "final", "lane": "worker" }
+  ],
+  "flows": [
+    { "from": "start", "to": "upload" },
+    { "from": "upload", "to": "save" },
+    { "from": "save", "to": "enqueue" },
+    { "from": "enqueue", "to": "validate" },
+    { "from": "validate", "to": "valid" },
+    { "from": "valid", "to": "invalidNotice", "guard": "inválido" },
+    { "from": "invalidNotice", "to": "merge" },
+    { "from": "valid", "to": "process", "guard": "válido" },
+    { "from": "process", "to": "saveThumbnail" },
+    { "from": "saveThumbnail", "to": "processed" },
+    { "from": "processed", "to": "saveMetadata", "guard": "sucesso" },
+    { "from": "saveMetadata", "to": "successNotice" },
+    { "from": "successNotice", "to": "merge" },
+    { "from": "processed", "to": "retry", "guard": "falha transitória" },
+    { "from": "retry", "to": "process", "guard": "restam até três" },
+    { "from": "retry", "to": "failureNotice", "guard": "esgotadas" },
+    { "from": "failureNotice", "to": "merge" },
+    { "from": "merge", "to": "finish" }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "title": "Arquivo de mídia · implantação",
+  "summary": "Envio síncrono e transformação assíncrona de imagens.",
+  "environment": "Azure · proposta sintética",
+  "nodes": [
+    { "id": "azure", "name": "Microsoft Azure", "role": "hosting", "technology": "Cloud", "icons": ["azure"], "status": "proposto" },
+    { "id": "clients", "name": "Clientes", "technology": "Web e mobile" }
+  ],
+  "instances": [
+    { "id": "web", "parent": "clients", "kind": "container", "role": "web", "name": "Portal", "responsibility": "Envia imagens e consulta tarefas.", "technology": "Vue.js", "icons": ["vue"] },
+    { "id": "mobile", "parent": "clients", "kind": "container", "role": "mobile", "name": "Aplicativo", "responsibility": "Envia imagens pelo celular.", "technology": "Ionic + Capacitor", "icons": ["ionic", "capacitor"] },
+    { "id": "api", "parent": "azure", "kind": "container", "name": "API de mídia", "responsibility": "Autentica, grava originais e publica tarefas.", "technology": "Node.js" },
+    { "id": "queue", "parent": "azure", "kind": "container", "role": "queue", "name": "Tarefas", "responsibility": "Entrega tarefas aos workers.", "technology": "RabbitMQ", "icons": ["rabbitmq"] },
+    { "id": "worker", "parent": "azure", "kind": "container", "name": "Workers", "responsibility": "Valida arquivos e cria miniaturas.", "technology": "Node.js" },
+    { "id": "blob", "parent": "azure", "kind": "container", "role": "database", "name": "Originais", "responsibility": "Armazena arquivos enviados.", "technology": "Azure Blob Storage", "icons": ["azure"] },
+    { "id": "db", "parent": "azure", "kind": "container", "role": "database", "name": "Metadados", "responsibility": "Guarda formato e resultado.", "technology": "PostgreSQL", "icons": ["postgresql"] },
+    { "id": "cache", "parent": "azure", "kind": "container", "role": "database", "name": "Estado temporário", "responsibility": "Mantém estado recente das tarefas.", "technology": "Redis" }
+  ],
+  "externals": [
+    { "id": "entra", "name": "Microsoft Entra ID", "responsibility": "Autentica usuários." },
+    { "id": "smtp", "name": "Servidor SMTP", "responsibility": "Envia avisos ao fotógrafo." }
+  ],
+  "relationships": [
+    { "from": "web", "to": "api", "label": "HTTPS · envia e consulta" },
+    { "from": "mobile", "to": "api", "label": "HTTPS · envia e consulta" },
+    { "from": "api", "to": "entra", "label": "OIDC · autentica" },
+    { "from": "api", "to": "blob", "label": "HTTPS · grava original" },
+    { "from": "api", "to": "queue", "label": "AMQP · publica tarefa" },
+    { "from": "queue", "to": "worker", "label": "AMQP · entrega tarefa" },
+    { "from": "worker", "to": "blob", "label": "HTTPS · lê original e grava miniatura" },
+    { "from": "worker", "to": "db", "label": "SQL · grava metadados" },
+    { "from": "api", "to": "cache", "label": "Redis · consulta estado" },
+    { "from": "worker", "to": "cache", "label": "Redis · atualiza estado" },
+    { "from": "worker", "to": "smtp", "label": "SMTP · envia resultado" }
+  ]
+}

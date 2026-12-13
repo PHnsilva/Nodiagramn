@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Arquivo de mídia · objetivos",
+  "system": "Arquivo de mídia",
+  "presentation": { "theme": "expressive", "icons": true, "actorStyle": "outline" },
+  "actors": [
+    { "id": "photographer", "name": "Fotógrafo" },
+    { "id": "operator", "name": "Operador" }
+  ],
+  "useCases": [
+    { "id": "upload", "name": "Enviar imagens", "system": "portal" },
+    { "id": "status", "name": "Acompanhar processamento", "system": "portal" },
+    { "id": "authenticate", "name": "Autenticar usuário", "system": "identity" },
+    { "id": "validate", "name": "Validar arquivo", "system": "worker" },
+    { "id": "thumbnail", "name": "Criar miniatura", "system": "worker" },
+    { "id": "retry", "name": "Reenviar tarefa falha", "system": "worker" }
+  ],
+  "relationships": [
+    { "type": "association", "from": "photographer", "to": "upload" },
+    { "type": "association", "from": "photographer", "to": "status" },
+    { "type": "association", "from": "operator", "to": "retry" },
+    { "type": "include", "from": "upload", "to": "authenticate" },
+    { "type": "include", "from": "upload", "to": "validate" },
+    { "type": "include", "from": "upload", "to": "thumbnail" }
+  ],
+  "systems": [
+    { "id": "portal", "name": "Portal Vue", "icon": "vue" },
+    { "id": "identity", "name": "Microsoft Entra ID", "external": true },
+    { "id": "api", "name": "API Node.js" },
+    { "id": "worker", "name": "Worker Node.js" }
+  ]
+}

@@ -6,16 +6,34 @@ import { InputError } from '../src/model.js';
 import { resolveView } from '../src/diagram.js';
 import { readConfig } from '../src/config.js';
 import { configurationCommand } from '../src/configure.js';
+import { incrementalCommand } from '../src/incremental.js';
 
 const help = `nodiagranm 0.2.0 — C4 de implantação, UML de atividades e casos de uso offline
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
      node bin/nodiagranm.js config [--purpose ID] [--grouping ID] [--show|--reset] [--json]
      node bin/nodiagranm.js options [--purpose ID] [--json]
+     node bin/nodiagranm.js query modelo.json [--id ID] [--self|--related] [--json]
+     node bin/nodiagranm.js catalog search TERMOS [--kind decisions|icons|all] [--limit 8] [--json]
+     node bin/nodiagranm.js catalog show ID [--json]
+     node bin/nodiagranm.js catalog icons search TERMOS [--limit 8] [--json]
+     node bin/nodiagranm.js track modelo.json [-o saida.png] [--replace|--rebase]
+     node bin/nodiagranm.js apply modelo.json --delta alteracoes.json [--dry-run|--apply]
+     node bin/nodiagranm.js history modelo.json [--json]
+     node bin/nodiagranm.js revert modelo.json --to REV --if-revision REV [--dry-run|--apply]
+     node bin/nodiagranm.js recover modelo.json
   -o, --output  PNG (padrão: mesmo caminho da entrada, extensão .png)
   --check       Somente validar a estrutura da entrada
   --purpose ID  Finalidade desta execução; recomenda sem impedir outras escolhas
   --grouping ID Agrupamento desta execução; usa alternativa declarada no modelo
   --no-config   Ignorar preferências globais nesta execução
+  Edição incremental: query retorna só o ID pedido; --related inclui vizinhos diretos.
+  track registra revisão+PNG; apply valida o delta,
+  apresenta diff sem gravação (--dry-run) ou aplica (--apply); history/revert consultam e restauram;
+  recover restaura a última transação interrompida. Veja docs/evolucao-incremental.md.
+  Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
+  ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
+  Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
+  ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
   -h, --help    Mostrar ajuda
   -v, --version Mostrar versão
 Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
@@ -23,6 +41,8 @@ Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
 async function main(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(help);
   if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.2.0');
+  if (args[0] === 'catalog') return (await import('../src/technology-catalog.js')).technologyCatalogCommand(args.slice(1));
+  if (['query', 'track', 'apply', 'history', 'revert', 'recover'].includes(args[0])) return incrementalCommand(args);
   if (['config', 'options'].includes(args[0])) return configurationCommand(args[0], args.slice(1));
   let input, output, check = false, noConfig = false;
   const overrides = {};
