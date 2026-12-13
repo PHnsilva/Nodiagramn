@@ -32,13 +32,16 @@ export function validateActivity(model) {
     nodes.set(node.id, node);
   });
   for (const lane of lanes) if (!model.nodes.some(node => node.lane === lane)) fail(`${lane}: raia vazia.`);
-  validateMembership(model.nodes, validateGroups(model.groups, new Set(ids), fail), fail);
+  const groups = validateGroups(model.groups, new Set(ids), fail);
+  validateMembership(model.nodes, groups, fail);
+  for (const key of groups.keys()) ids.add(key);
   const initials = model.nodes.filter(n => n.type === 'initial'), finals = model.nodes.filter(n => n.type === 'final');
   if (initials.length !== 1 || !finals.length) fail('nodes: informe um initial e pelo menos um final de atividade.');
   const keys = new Set();
   model.flows.forEach((edge, i) => {
     const path = `flows[${i}]`;
-    object(edge, path, ['from', 'to', 'guard', 'label']);
+    object(edge, path, ['id', 'from', 'to', 'guard', 'label']);
+    if (edge.id !== undefined) id(edge.id, `${path}.id`, ids);
     for (const key of ['from', 'to']) if (!nodes.has(edge[key])) fail(`${path}.${key}: referência ausente ou inválida.`);
     if (edge.from === edge.to) fail(`${path}: origem e destino devem ser diferentes.`);
     text(edge.guard, `${path}.guard`, false, 100);

@@ -130,9 +130,52 @@ A configuração global de finalidade e agrupamento tem [menu para pessoas e com
 node --test tests/*.test.js
 node scripts/benchmark.js
 node scripts/benchmark.js tecnologias tecnologias-vertical cenarios/comercio cenarios/fila cenarios/sincronizacao cenarios/contingencia
+npm.cmd run benchmark:tokens
 ```
 
 O primeiro comando testa também a CLI real. O benchmark executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Sem argumentos usa os exemplos simples, principal e denso; com argumentos usa os modelos indicados de `examples/`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md), com [validação de contextos arquiteturais](docs/validacao-contextos.md).
+
+## Evoluir um diagrama existente
+
+A issue [#36](https://github.com/PHnsilva/Nodiagranm/issues/36) acrescenta consulta por ID, revisões ligadas ao PNG, aplicação de deltas, prévia, histórico e reversão nas três notações. O JSON continua sendo a fonte editável; cada aplicação valida e renderiza o PNG novamente. O layout permanece automático e pode mudar quando o conteúdo mudar.
+
+```powershell
+New-Item -ItemType Directory -Force .\work | Out-Null
+Copy-Item .\examples\tecnologias.json .\work\implantacao-editavel.json
+node .\bin\nodiagranm.js track .\work\implantacao-editavel.json --no-config
+node .\bin\nodiagranm.js query .\work\implantacao-editavel.json --id mobile --json
+```
+
+`query` mostra IDs e contexto relacionado sem coordenadas. Para uma alteração local de um campo, `--self` limita a resposta ao elemento escolhido; sem essa opção, a consulta inclui vizinhos, referências e relações próximas. Relações v1 sem ID recebem um identificador `edge_` determinístico na consulta; ao editá-las, esse ID fica salvo no JSON. IDs explícitos são aceitos em todos os tipos de relação.
+
+Monte um delta com a revisão atual retornada pela consulta. Exemplo PowerShell que grava UTF-8 sem BOM:
+
+```powershell
+$current = node .\bin\nodiagranm.js query .\work\implantacao-editavel.json --json | ConvertFrom-Json
+$delta = @{
+  baseRevision = $current.revision
+  operations = @(@{
+    op = 'update'
+    collection = 'instances'
+    id = 'mobile'
+    set = @{ responsibility = 'Responsabilidade revisada após decisão arquitetural.'; status = 'proposto' }
+  })
+} | ConvertTo-Json -Depth 10
+[System.IO.File]::WriteAllText((Join-Path (Get-Location) 'work\delta.json'), $delta, [System.Text.UTF8Encoding]::new($false))
+node .\bin\nodiagranm.js apply .\work\implantacao-editavel.json --delta .\work\delta.json --dry-run
+node .\bin\nodiagranm.js apply .\work\implantacao-editavel.json --delta .\work\delta.json --apply
+node .\bin\nodiagranm.js history .\work\implantacao-editavel.json
+```
+
+Escolha `--dry-run` ou `--apply` explicitamente. A prévia mostra diferenças do modelo, não grava arquivos e executa validação/renderização antes de qualquer escrita. `--apply` exige a mesma revisão base; se fonte ou PNG mudou, há conflito e os arquivos são preservados. Remoções referenciadas são recusadas por padrão. `cascade: true` remove relações/fluxos ligados ao elemento ou desfaz associação de grupo; não remove automaticamente dependências físicas, sistemas responsáveis ou raias. Se a validação detectar outra dependência, altere-a explicitamente no delta.
+
+Cada revisão e PNG são registrados em uma pasta lateral `modelo.json.nodiagranm/`, ignorada pelo Git. Ela guarda o hash semântico, o PNG, uma cópia do modelo, as preferências usadas, revisões anteriores e, durante gravações, os dados de recuperação. `history` lista as cópias. `revert modelo.json --to REV --if-revision REV_ATUAL --dry-run` confere uma reversão; repita com `--apply` para restaurar o conteúdo e gerar um PNG novo. O número da revisão sempre avança, inclusive após reversão, evitando reaproveitar uma revisão antiga.
+
+Se o JSON foi alterado manualmente depois do rastreamento, `query` informa o conflito. Revise as diferenças e execute `track modelo.json --rebase` para adotar explicitamente essa edição como nova revisão, preservar a cópia anterior e regenerar o PNG. Para um PNG existente que ainda não está rastreado, `track` pede inspeção e `--replace` antes de substituí-lo. Um PNG sem JSON não é interpretado: reconstrua e confira o modelo manualmente antes de `track`.
+
+Se o processo for interrompido no meio da gravação, aguarde o processo encerrar e execute `node .\bin\nodiagranm.js recover caminho\modelo.json`. A transação restaura o estado anterior de fonte, PNG e metadados. Não apague manualmente a trava nem os arquivos de recuperação.
+
+O teste da edição incremental e o roteiro de recuperação estão em [docs/evolucao-incremental.md](docs/evolucao-incremental.md). A comparação sintética de tokens, com contagem local reproduzível e limitações explícitas, está em [docs/benchmark-tokens.md](docs/benchmark-tokens.md). A dependência do tokenizer é exclusiva de desenvolvimento; não é carregada pela CLI.
 
 ## Escopo e continuidade
 
