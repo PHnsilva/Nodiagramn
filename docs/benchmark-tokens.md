@@ -1,31 +1,54 @@
-# Comparação de tokens — issue #36
+# Comparação de criação e alteração de diagramas — issue #36
 
-## Resultado
+## Resultado das alterações
 
-Nos quatro cenários focados, a consulta e edição por delta reduziram o texto contado em **65,37% no agregado**. Em um teste adicional que pediu o contexto completo de um agrupamento grande, a edição incremental consumiu mais tokens que a reconstrução completa. Somando os cinco cenários, a redução foi **47,29%**. Portanto, esta amostra não demonstra uma economia universal de 50%; o tamanho e a seleção do contexto mudam o resultado.
+O benchmark testa dez alterações nos exemplos versionados da ferramenta, cobrindo C4 de implantação, UML de atividades e UML de casos de uso. Não aumenta artificialmente os modelos. Em cada caso, a alteração por delta economizou mais de 50% dos tokens de texto contados, inclusive quando o custo de registrar uma revisão nova é incluído.
 
-| Contexto sintético | Completo | Incremental | Diferença |
-| --- | ---: | ---: | ---: |
-| Hospedagem e tecnologia, modelo com 16 instâncias | 3.791 | 1.649 | 56,50% menos |
-| Módulo/processo, grupo consultado com `--self` | 3.088 | 803 | 74,00% menos |
-| Atividade com 18 ações adicionadas e decisão alterada | 4.484 | 1.591 | 64,52% menos |
-| Casos de uso com 12 atores e casos sintéticos adicionados | 3.436 | 1.082 | 68,51% menos |
-| Sensibilidade: mesmo grupo com todos os 13 membros e relações | 3.092 | 4.305 | 39,23% mais |
+| Alteração | Reescrita completa | Delta após registro | Primeira edição, incluindo registro | Economia aquecida | Economia na primeira edição |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Implantação: responsabilidade e status do app móvel | 1.158 | 401 | 450 | 65,37% | 61,14% |
+| Implantação: status do grupo Empréstimo | 866 | 301 | 350 | 65,24% | 59,58% |
+| Atividades: rótulo da transição de recusa | 1.698 | 518 | 568 | 69,49% | 66,55% |
+| Casos de uso: nome do ator solicitante | 1.209 | 271 | 320 | 77,58% | 73,53% |
+| Implantação: adicionar worker consumidor da fila | 1.209 | 537 | 584 | 55,58% | 51,70% |
+| Implantação: remover app móvel e relações | 1.067 | 398 | 445 | 62,70% | 58,29% |
+| Atividades: inserir ação e duas transições | 1.746 | 622 | 673 | 64,38% | 61,45% |
+| Atividades: remover ação e redirecionar ramo | 1.670 | 588 | 639 | 64,79% | 61,74% |
+| Casos de uso: adicionar caso e associação | 1.259 | 463 | 515 | 63,22% | 59,09% |
+| Casos de uso: remover caso e relação | 1.181 | 302 | 355 | 74,43% | 69,94% |
+| **Agregado** | **13.063** | **4.401** | **4.899** | **66,31%** | **62,50%** |
 
-Os quatro cenários principais somaram 14.799 tokens no caminho completo e 5.125 com deltas. Incluindo o cenário de contexto amplo, foram 17.891 e 9.430, respectivamente. A saída PNG foi a mesma em cada par; os arquivos ficaram entre 285.991 e 549.939 bytes e esses bytes não foram convertidos em tokens.
+O agregado aquecido representa alterações em diagramas já rastreados. A coluna da primeira edição soma o custo de `track` uma vez por cenário isolado. Se várias alterações ocorrerem no mesmo diagrama, o registro inicial é pago uma vez, não em cada alteração.
+
+Cada par produziu o mesmo modelo semântico e PNG idêntico byte a byte. O benchmark normaliza apenas os IDs determinísticos que a ferramenta grava ao editar relações antigas sem ID.
+
+## O que foi medido
+
+Os dez casos usam `examples/tecnologias.json`, `examples/implantacao-agrupada.json`, `examples/atividades.json` e `examples/casos-de-uso.json`. Incluem atualização de campos, mudança de condição numa relação, adição e remoção de elementos, cascade de relações e substituição de uma transição por uma ação com duas novas transições.
+
+Na rota completa, o agente recebe o pedido e o JSON de origem, emite o JSON inteiro atualizado e executa validação e renderização local. Na rota incremental, recebe o mesmo pedido, consulta o ID necessário, emite um delta e recebe a prévia e o resultado de aplicação. O custo de `track` aparece separado na primeira edição. As duas rotas contam os comandos locais e as respostas textuais da CLI; o benchmark verifica também igualdade do modelo e do PNG.
+
+`query --id ID` agora retorna apenas o elemento escolhido por padrão. `--related` acrescenta referências, relações e vizinhos diretos quando a mudança precisa desse contexto; `--self` continua como alias compatível. Nas remoções, o teste usa consulta focada e `cascade:true` quando a própria operação remove relações referenciadas.
+
+## Criação inicial por escopo
+
+A criação inicial é medida separadamente em [benchmark-geracao-escopo.md](benchmark-geracao-escopo.md). Ela compara oito PNGs em três contextos de arquitetura com JSON + CLI Nodiagranm contra a emissão de SVG completo pelo agente e rasterização local. Não mistura os resultados de criação com os dez casos de edição desta página.
 
 ## Método reproduzível
 
-Execute `npm.cmd run benchmark:tokens`. O script cria cópias temporárias e totalmente sintéticas, expande os exemplos para quatro contextos médios, bloqueia APIs de rede nos processos da CLI, registra a revisão, consulta o ID, gera um delta, executa a prévia, aplica a mudança e consulta a revisão resultante. O caminho completo recebe o JSON original, o mesmo pedido, o modelo JSON inteiro alterado e as respostas de validação/renderização. O caminho incremental recebe o resultado real de `query`, o mesmo pedido, o JSON do delta, a prévia, a confirmação de gravação e a consulta final.
+Execute:
 
-A contagem soma segmentos de texto separados, sem supor que mensagens diferentes sejam uma única sequência. Inclui o texto do pedido, o contexto retornado pela consulta, o modelo completo ou delta emitido, os comandos locais representativos e as respostas textuais da ferramenta. `docs/benchmark-tokens.json` contém contagens, bytes, tamanho dos PNGs, decomposição por cenário e os indicadores de agregação. Execute novamente para regenerá-lo.
+```powershell
+npm.cmd run benchmark:tokens
+```
 
-Tokenizer fixado: `gpt-tokenizer` 4.1.2, pacote somente de desenvolvimento sob MIT, com encoding `o200k_base` e referência `gpt-4o`. A versão original do tokenizer OpenAI mapeia GPT-4o para `o200k_base`; a contagem local usa a implementação JS fixada e não chama API. Consulte [OpenAI — contagem com tiktoken](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken), [mapeamento de encodings do tiktoken](https://github.com/openai/tiktoken/blob/main/tiktoken/model.py) e [gpt-tokenizer 4.1.2](https://github.com/niieani/gpt-tokenizer/tree/v4.1.2). A licença e o uso estão registrados em [NOTICE](../third_party/NOTICE.md).
+O script bloqueia APIs de rede nos processos da CLI, usa cópias temporárias e reproduz as duas rotas. Ele atualiza [benchmark-tokens.json](benchmark-tokens.json) com contagens, tamanhos, decomposição por caso e o veredito dos limites de economia. O comando falha se algum caso aquecido ou de primeira edição cair abaixo de 50% ou se os modelos/PNGs divergirem.
 
-## Escopo e limitações
+Tokenizer fixado: `gpt-tokenizer` 4.1.2, `o200k_base`, referência GPT-4o. A contagem é local e não chama API. Fontes: [OpenAI — contagem com tiktoken](https://developers.openai.com/cookbook/examples/how_to_count_tokens_with_tiktoken), [mapeamento de encodings](https://github.com/openai/tiktoken/blob/main/tiktoken/model.py) e [gpt-tokenizer 4.1.2](https://github.com/niieani/gpt-tokenizer/tree/v4.1.2). Licenças e avisos estão em [NOTICE](../third_party/NOTICE.md).
 
-- A comparação mede texto para uma referência de tokenizer/modelo, não tokens faturados ou contagem do Codex em execução. Não inclui instruções de sistema/conversa ausentes da amostra, tokens ocultos de protocolo, contabilização multimodal da imagem nem revisão semântica fora do pedido comum.
-- A inclusão de contexto e retorno do CLI evita atribuir a economia somente à redução do JSON final. Ainda assim, comandos textuais são uma aproximação de chamadas estruturadas de ferramenta.
-- O cenário amplo mostra um custo real: consultar e retornar todos os membros repetidamente pode superar o modelo completo. `query --self` reduz contexto em mudanças locais; para mudar relações, dependências ou membros, use a consulta expandida e aceite seu custo.
-- A amostra cobre cinco combinações sintéticas. Não prova desempenho para qualquer arquitetura, tamanho, tipo de mudança, modelo, tokenizer ou conversa. O limite de 50% deve ser tratado como uma meta para medir por caso, não garantia.
-- O script e o tokenizer não são carregados pela CLI de renderização. A dependência de contagem aumenta o pacote instalado de desenvolvimento; a publicação do pacote próprio permanece `UNLICENSED` até decisão de Pedro.
+## Limites do resultado
+
+- São contagens reproduzíveis de texto com um tokenizer compatível com GPT-4o; não são faturamento do Codex nem medição de tokens ocultos de conversa, protocolo, roteamento ou imagens.
+- O resultado vale para os dez pedidos e exemplos listados. Ele não generaliza para todo tamanho de modelo, notação, tipo de alteração, conversa ou modelo de linguagem. Novas classes de alteração devem entrar no benchmark antes de serem apresentadas como eficientes em tokens.
+- A revisão semântica continua com o agente ou responsável do sistema. A CLI valida estrutura, aplica a alteração e renderiza o PNG; igualdade visual não prova que a mudança arquitetural descrita está correta.
+- Os bytes do PNG são informados no JSON de resultados, mas não entram na contagem de tokens.

@@ -73,16 +73,33 @@ test('dry-run and stale deltas never write; relationship legacy IDs become expli
     const model = await fixture('tecnologias.json'), source = join(root, 'model.json'), delta = join(root, 'delta.json');
     await save(source, model); check(run('track', source, '--no-config'));
     const query = JSON.parse(run('query', source, '--json').stdout);
-    const focused = JSON.parse(run('query', source, '--id', 'mobile', '--self', '--json').stdout);
-    const related = JSON.parse(run('query', source, '--id', 'mobile', '--json').stdout);
+    const focusedResult = run('query', source, '--id', 'mobile', '--json'); check(focusedResult);
+    const focused = JSON.parse(focusedResult.stdout);
+    const focusedText = run('query', source, '--id', 'mobile'); check(focusedText);
+    const selfAlias = JSON.parse(run('query', source, '--id', 'mobile', '--self', '--json').stdout);
+    const related = JSON.parse(run('query', source, '--id', 'mobile', '--related', '--json').stdout);
     assert.equal(focused.elements.length, 1);
+    assert.deepEqual(selfAlias.elements, focused.elements);
     assert.ok(related.elements.length > focused.elements.length);
+    assert.equal(focused.context, undefined);
+    assert.match(focusedText.stdout, /instances\/mobile/u);
+    assert.equal(focusedResult.stdout.trimEnd().includes('\n'), false);
+    const conflicting = run('query', source, '--id', 'mobile', '--self', '--related');
+    assert.notEqual(conflicting.status, 0); assert.match(conflicting.stderr, /Escolha --self ou --related/u);
     const edge = query.elements.find(entry => entry.collection === 'relationships');
     assert.match(edge.id, /^edge_[a-f0-9]{18}$/u);
     await save(delta, { baseRevision: query.revision, operations: [{ op: 'update', collection: 'relationships', id: edge.id, set: { label: 'HTTPS autenticado' } }] });
-    check(run('apply', source, '--delta', delta, '--dry-run'));
+    const preview = run('apply', source, '--delta', delta, '--dry-run', '--json'); check(preview);
+    const previewJson = JSON.parse(preview.stdout);
+    assert.equal(previewJson.baseRevision, query.revision);
+    assert.equal(previewJson.changes.length, 1);
+    assert.equal(preview.stdout.trimEnd().includes('\n'), false);
     assert.equal((await readFile(source, 'utf8')).includes('"id": "edge_'), false);
-    check(run('apply', source, '--delta', delta, '--apply'));
+    const applied = run('apply', source, '--delta', delta, '--apply', '--json'); check(applied);
+    const appliedJson = JSON.parse(applied.stdout);
+    assert.notEqual(appliedJson.revision, query.revision);
+    assert.deepEqual(Object.keys(appliedJson), ['revision']);
+    assert.equal(applied.stdout.trimEnd().includes('\n'), false);
     const changed = JSON.parse(await readFile(source, 'utf8'));
     assert.equal(changed.relationships.find(item => item.id === edge.id).label, 'HTTPS autenticado');
     const current = JSON.parse(run('query', source, '--json').stdout), before = await readFile(source), png = await readFile(join(root, 'model.png'));
@@ -139,7 +156,7 @@ test('compact deltas add and remove deployment groups/elements/relations and UML
   await temporary(async root => {
     const model = await fixture('atividades.json'), source = join(root, 'activity.json'), delta = join(root, 'activity-delta.json');
     await save(source, model); check(run('track', source, '--no-config'));
-    const base = JSON.parse(run('query', source, '--id', 'request', '--json').stdout);
+    const base = JSON.parse(run('query', source, '--id', 'request', '--related', '--json').stdout);
     const oldEdge = base.elements.find(item => item.collection === 'flows' && item.from === 'request' && item.to === 'analyse');
     await save(delta, { baseRevision: base.revision, operations: [
       { op: 'remove', collection: 'flows', id: oldEdge.id },

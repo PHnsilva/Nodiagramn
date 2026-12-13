@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 2,
+  "measuredAt": "2026-12-13T18:49:00.325Z",
+  "comparison": "Criação inicial por escopo com três contextos (monólito, processamento assíncrono e identidade), oito diagramas e PNGs locais; edições incrementais ficam em benchmark-tokens.json.",
+  "runtimes": {
+    "node": "v24.22.3",
+    "nodiagranmPackage": "0.2.0",
+    "directRasterizer": {
+      "package": "@resvg/resvg-js",
+      "version": "2.6.2"
+    }
+  },
+  "tokenizer": {
+    "package": "gpt-tokenizer",
+    "version": "4.1.2",
+    "encoding": "o200k_base",
+    "referenceModel": "gpt-4o",
+    "apiUsed": false
+  },
+  "accounting": {
+    "counted": [
+      "escopo uma vez por projeto",
+      "pedido comum",
+      "instrução de rota",
+      "JSON ou SVG completo de cada diagrama",
+      "comando e resposta textual por renderização",
+      "na rodada de retrabalho: reemissão integral dos artefatos, instrução de revisão/correção e segunda renderização"
+    ],
+    "excluded": [
+      "raciocínio interno e tokens de sistema/conversa omitidos",
+      "protocolo oculto de chamadas de ferramenta",
+      "pixels e bytes PNG e tokens multimodais das imagens",
+      "tempo de autoria/revisão humana não exposto pelo Codex"
+    ],
+    "note": "Contagem reproduzível de texto visível para gpt-tokenizer 4.1.2; não mede uso faturado ou tempo interno do Codex. No caminho direto, o agente precisa compor SVG com formas, posições, rótulos e relações. Ambos rasterizam offline, com Resvg."
+  },
+  "historicalFirstPass": {
+    "measuredAt": "2026-12-13T01:03:15.904Z",
+    "qualityAccepted": false,
+    "groups": {
+      "booking": {
+        "toolTokens": 889,
+        "directTokens": 2005
+      },
+      "media": {
+        "toolTokens": 2040,
+        "directTokens": 3382
+      },
+      "access": {
+        "toolTokens": 2171,
+        "directTokens": 3754
+      }
+    },
+    "aggregate": {
+      "toolTokens": 5100,
+      "directTokens": 9141,
+      "savingsPercent": 44.21
+    },
+    "status": "Não aceito como comparação final: a auditoria encontrou defeitos visuais/semânticos e a contagem não incluía retrabalho."
+  },
+  "scopes": [
+    {
+      "id": "booking",
+      "title": "Monólito pequeno",
+      "scopeTokens": 187,
+      "diagrams": [
+        {
+          "id": "booking-deployment",
+          "notation": "deployment",
+          "modelTokens": 308,
+          "directSvgTokens": 1581,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 602.53,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 308.32,
+          "toolPng": {
+            "bytes": 163863,
+            "width": 2495,
+            "height": 1077,
+            "sha256": "f2d774cd06ae39ce74c2610180537abdcb0af6fc439530be1d38cb8940c1c5db"
+          },
+          "directPng": {
+            "bytes": 102559,
+            "width": 1500,
+            "height": 820,
+            "sha256": "07dbae7260183ca66ccbff8490cbfa50dcb26b0164f3222326791077a3240494"
+          }
+        },
+        {
+          "id": "booking-usecase",
+          "notation": "usecase",
+          "modelTokens": 255,
+          "directSvgTokens": 1420,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 458.16,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 303.28,
+          "toolPng": {
+            "bytes": 166873,
+            "width": 1712,
+            "height": 2115,
+            "sha256": "a8c06fd5b17dc9e705323fee5d9fddf24b2e22dd7da73e18b3151dabca528b0b"
+          },
+          "directPng": {
+            "bytes": 127372,
+            "width": 2000,
+            "height": 1410,
+            "sha256": "6816ef8e9d501e8123d4ca5049d513c9f99d29c67fcf1a835851de8a18cf1113"
+          }
+        }
+      ],
+      "currentCorrectedSourceTotals": {
+        "toolArtifactAndRenderTokens": 649,
+        "directArtifactAndRenderTokens": 3053,
+        "toolCompleteObservedTextTokens": 889,
+        "directCompleteObservedTextTokens": 3298,
+        "savingsPercent": 73.04
+      }
+    },
+    {
+      "id": "media",
+      "title": "Processamento assíncrono",
+      "scopeTokens": 245,
+      "diagrams": [
+        {
+          "id": "media-deployment",
+          "notation": "deployment",
+          "modelTokens": 628,
+          "directSvgTokens": 2682,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 809.15,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 399.14,
+          "toolPng": {
+            "bytes": 311509,
+            "width": 3887,
+            "height": 1515,
+            "sha256": "1e8cf63d5171fb564674388fdb2469ec193de366c961e0f97b500ebc54bbba03"
+          },
+          "directPng": {
+            "bytes": 179724,
+            "width": 1960,
+            "height": 1000,
+            "sha256": "f557651cd0ec5726ea4fa9d744829a395566b6358065bc3a30b9b54b5da27503"
+          }
+        },
+        {
+          "id": "media-activity",
+          "notation": "activity",
+          "modelTokens": 707,
+          "directSvgTokens": 2167,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 701.77,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 364.88,
+          "toolPng": {
+            "bytes": 209011,
+            "width": 1437,
+            "height": 3347,
+            "sha256": "af62f4d61261940fb93f010d01928226e6a62a3025983923276ca12cb539d303"
+          },
+          "directPng": {
+            "bytes": 159950,
+            "width": 1500,
+            "height": 2250,
+            "sha256": "80e390fa321ddd79f7438d84528fb9716da7a07bb9d9b1b193e3e5d8ff465eef"
+          }
+        },
+        {
+          "id": "media-usecase",
+          "notation": "usecase",
+          "modelTokens": 289,
+          "directSvgTokens": 1405,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 447.78,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 297.17,
+          "toolPng": {
+            "bytes": 173923,
+            "width": 1590,
+            "height": 2162,
+            "sha256": "4e3c9eac6f8236fd0ba3f911d412b53a14d65be4fa2294d2352e982c18a7bb26"
+          },
+          "directPng": {
+            "bytes": 120972,
+            "width": 2000,
+            "height": 1280,
+            "sha256": "e0671d1772e3b0dac982973181927e086e776602b04df2d61f5ca8077561d887"
+          }
+        }
+      ],
+      "currentCorrectedSourceTotals": {
+        "toolArtifactAndRenderTokens": 1753,
+        "directArtifactAndRenderTokens": 6332,
+        "toolCompleteObservedTextTokens": 2051,
+        "directCompleteObservedTextTokens": 6635,
+        "savingsPercent": 69.09
+      }
+    },
+    {
+      "id": "access",
+      "title": "Identidade e provisionamento",
+      "scopeTokens": 271,
+      "diagrams": [
+        {
+          "id": "access-deployment",
+          "notation": "deployment",
+          "modelTokens": 668,
+          "directSvgTokens": 2902,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 851.16,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 405.24,
+          "toolPng": {
+            "bytes": 339598,
+            "width": 4098,
+            "height": 1496,
+            "sha256": "f5e534b7f71be0c5df95b0cfce775428963e73353dd4a977b8aaf25b2c3cb77a"
+          },
+          "directPng": {
+            "bytes": 194727,
+            "width": 1980,
+            "height": 1100,
+            "sha256": "5d65fbb693d34533aa57d51bca2302356172e304862e6993e74943dfdf2f5587"
+          }
+        },
+        {
+          "id": "access-activity",
+          "notation": "activity",
+          "modelTokens": 829,
+          "directSvgTokens": 2611,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 730.17,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 409.84,
+          "toolPng": {
+            "bytes": 243974,
+            "width": 974,
+            "height": 4437,
+            "sha256": "89e7ed6f2b251e24ef5b3475d5d7b4e0d9eb4bf6e0176f35a577e7fdb35f6403"
+          },
+          "directPng": {
+            "bytes": 186030,
+            "width": 1600,
+            "height": 2700,
+            "sha256": "520c55b8e9d075c989d603d76ca69cb40c5b326212a57cad54cb740d9be4ff2b"
+          }
+        },
+        {
+          "id": "access-usecase",
+          "notation": "usecase",
+          "modelTokens": 449,
+          "directSvgTokens": 2002,
+          "toolCommandTokens": 25,
+          "toolResponseTokens": 18,
+          "toolRenderMs": 509.31,
+          "directCommandTokens": 21,
+          "directResponseTokens": 5,
+          "directRenderMs": 357.32,
+          "toolPng": {
+            "bytes": 258898,
+            "width": 1590,
+            "height": 3074,
+            "sha256": "43f548473fcbdbc4a343458c16abf8b96e9f148898a85eeeeff3b1780e9ee903"
+          },
+          "directPng": {
+            "bytes": 179427,
+            "width": 2350,
+            "height": 1730,
+            "sha256": "54374d6f1f95735a682e90d9ecf795ede146a4eb02ceea6c918b274d8f18ac3a"
+          }
+        }
+      ],
+      "currentCorrectedSourceTotals": {
+        "toolArtifactAndRenderTokens": 2075,
+        "directArtifactAndRenderTokens": 7593,
+        "toolCompleteObservedTextTokens": 2399,
+        "directCompleteObservedTextTokens": 7922,
+        "savingsPercent": 69.72
+      }
+    }
+  ],
+  "currentCorrectedSourcesSinglePass": {
+    "diagramCount": 8,
+    "toolArtifactAndRenderTokens": 4477,
+    "directArtifactAndRenderTokens": 16978,
+    "toolCompleteObservedTextTokens": 5339,
+    "directCompleteObservedTextTokens": 17855,
+    "savingsPercent": 70.1,
+    "medianCliRenderMs": {
+      "tool": 652.15,
+      "directRasterizer": 361.1
+    },
+    "note": "Mede a diferença entre os atuais artefatos corrigidos se cada rota os emitisse numa única passada; a fase seguinte inclui o custo conservador de retrabalho."
+  },
+  "correctionAware": {
+    "interpretation": "Uma rodada de retrabalho é cobrada como reemissão integral de cada artefato dos oito diagramas, mais uma instrução de revisão/correção por escopo e uma nova renderização por artefato. É um limite superior reproduzível, não uma contagem dos patches exatos usados na sessão.",
+    "correctedDiagrams": 8,
+    "correctionsRequiredObserved": {
+      "toolModels": 3,
+      "directSvgFiles": 8,
+      "note": "A revisão também exigiu uma alteração única no roteamento do renderer Nodiagranm; código de manutenção da ferramenta não é debitado a cada uso."
+    },
+    "correctionPromptTokensPerScope": {
+      "tool": 70,
+      "direct": 66
+    },
+    "replacementArtifactTokens": {
+      "tool": 4133,
+      "direct": 16770
+    },
+    "repeatedRenderCallAndResponseTokens": {
+      "tool": 344,
+      "direct": 208
+    },
+    "groups": [
+      {
+        "id": "booking",
+        "title": "Monólito pequeno",
+        "correctionCycles": 1,
+        "fullArtifactReplacementsPerRoute": 2,
+        "repeatedRendersPerRoute": 2,
+        "tool": {
+          "initialObservedTokens": 889,
+          "correctionUpperBoundTokens": 719,
+          "afterReworkTokens": 1608
+        },
+        "direct": {
+          "initialObservedTokens": 2005,
+          "correctionUpperBoundTokens": 3119,
+          "afterReworkTokens": 5124
+        },
+        "savingsAfterReworkPercent": 68.62
+      },
+      {
+        "id": "media",
+        "title": "Processamento assíncrono",
+        "correctionCycles": 1,
+        "fullArtifactReplacementsPerRoute": 3,
+        "repeatedRendersPerRoute": 3,
+        "tool": {
+          "initialObservedTokens": 2040,
+          "correctionUpperBoundTokens": 1823,
+          "afterReworkTokens": 3863
+        },
+        "direct": {
+          "initialObservedTokens": 3382,
+          "correctionUpperBoundTokens": 6398,
+          "afterReworkTokens": 9780
+        },
+        "savingsAfterReworkPercent": 60.5
+      },
+      {
+        "id": "access",
+        "title": "Identidade e provisionamento",
+        "correctionCycles": 1,
+        "fullArtifactReplacementsPerRoute": 3,
+        "repeatedRendersPerRoute": 3,
+        "tool": {
+          "initialObservedTokens": 2171,
+          "correctionUpperBoundTokens": 2145,
+          "afterReworkTokens": 4316
+        },
+        "direct": {
+          "initialObservedTokens": 3754,
+          "correctionUpperBoundTokens": 7659,
+          "afterReworkTokens": 11413
+        },
+        "savingsAfterReworkPercent": 62.18
+      }
+    ],
+    "aggregate": {
+      "toolTokens": 9787,
+      "directTokens": 26317,
+      "savingsPercent": 62.81,
+      "additionalDirectTokensOverTool": 16530
+    },
+    "oneAdditionalFullCorrectionRoundProjection": {
+      "toolTokens": 4687,
+      "directTokens": 17176,
+      "additionalDirectTokensOverTool": 12489,
+      "note": "Projeção linear de mais uma reemissão integral dos oito artefatos; correções locais normalmente podem custar menos. Não prevê quantas rodadas seriam necessárias para igualar acabamento visual."
+    }
+  },
+  "visualAudit": {
+    "reviewedPngs": 16,
+    "result": "A Nodiagranm mantém hierarquia visual, ícones do catálogo, formas orientadas à tecnologia e rotas do layout automático. Os SVGs manuais ficaram legíveis após uma correção, mas ainda mostram menos consistência, não usam as marcas do catálogo e pediram revisão individual de todos os oito PNGs.",
+    "directIssuesFoundBeforeCorrection": [
+      "caso de uso sem suporte no escopo",
+      "associações e dependências ausentes ou ambíguas",
+      "rótulo cortado",
+      "conexões sobre texto e cruzamentos",
+      "diferença de apresentação entre os três contextos"
+    ],
+    "toolIssuesFoundBeforeCorrection": [
+      "duas entradas de UML exigiram ajuste semântico",
+      "o ciclo de retentativa em atividade exigiu roteamento de retorno fora do layout acíclico"
+    ],
+    "limitations": [
+      "A comparação visual é uma revisão humana descritiva, sem nota formal de qualidade.",
+      "Não foi possível recuperar o conteúdo integral de cada prompt/resposta da primeira passada; o retrabalho usa reemissão integral como limite superior.",
+      "O tempo reportado é só o tempo local de renderização, não o tempo de autoria ou raciocínio do modelo."
+    ]
+  },
+  "editBenchmark": {
+    "report": "docs/benchmark-tokens.json",
+    "latestRun": {
+      "fullTokens": 13063,
+      "incrementalTokens": 4401,
+      "allCasesSave": true,
+      "testedEdits": {
+        "count": 10,
+        "fullTokens": 13063,
+        "warmIncrementalTokens": 4401,
+        "warmSavingsPercent": 66.31,
+        "oneTimeBootstrapTokens": 498,
+        "coldStartIncrementalTokens": 4899,
+        "coldStartSavingsPercent": 62.5,
+        "allSave": true,
+        "allWarmAtLeast50Percent": true,
+        "allAtLeast50Percent": true
+      },
+      "savingsPercent": 66.31
+    },
+    "interpretation": "O benchmark compara dez alterações nos quatro exemplos versionados do repositório, sem expansão sintética: quatro edições C4 de implantação, três edições de atividade e três de casos de uso. Inclui atualização de campos e relações, adição, remoção, cascade e substituição de fluxo. query --id retorna o elemento focado; --related acrescenta relações e vizinhos diretos quando necessários. As dez alterações superaram 50% nas contagens aquecidas e de primeira edição; isso não generaliza para modelos ou operações ainda não medidos."
+  }
+}

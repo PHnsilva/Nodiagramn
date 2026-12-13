@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1410" viewBox="0 0 2000 1410">
+<defs><marker id="assoc" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><circle cx="4" cy="4" r="2" fill="#60768b"/></marker><marker id="dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#29836d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#20364b}.title{font-size:32px;font-weight:700}.system{font-size:25px;font-weight:700;fill:#2877ca}.case{fill:#eef5fc;stroke:#2877ca;stroke-width:2.4}.caseName{font-size:20px;font-weight:700}.assoc{fill:none;stroke:#60768b;stroke-width:1.8}.include{fill:none;stroke:#29836d;stroke-width:1.8;stroke-dasharray:7 5}.relLabel{font-size:15px;font-weight:700}.actorLine{fill:none;stroke:#2877ca;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.actor{font-size:20px;font-weight:700}.small{font-size:13px;fill:#536b80}</style>
+<rect width="100%" height="100%" fill="white"/><text class="title" x="40" y="52">Ateliê Comunitário · reservas</text>
+<rect x="360" y="115" width="1270" height="1150" rx="16" fill="#f7fafc" stroke="#29836d" stroke-width="3"/><rect x="360" y="115" width="1270" height="76" rx="16" fill="#e8f4ef"/><path d="M360 175v16h1270v-16" fill="#e8f4ef"/><text class="system" x="405" y="165">Portal de reservas</text>
+<!-- UML associations; actor outlines use the approved hollow silhouette. -->
+<path class="assoc" d="M258 413 690 260 M258 420 690 400 M258 427 690 540"/>
+<path class="assoc" d="M258 833 690 680 M258 847 690 960"/>
+<!-- include and extend dependencies -->
+<path class="include" marker-end="url(#dep)" d="M1210 680H1300V820H1210"/><text class="relLabel" x="1312" y="750">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1210 960H1390V820H1210"/><text class="relLabel" x="1402" y="890">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1210 1100H1490V960H1210"/><text class="relLabel" x="1502" y="1036">«extend»</text><text class="small" x="1502" y="1056">quando solicitar motivo</text>
+<!-- Actors -->
+<g fill="none" stroke="#2877ca" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="205" cy="394" r="20"/><path d="M171 466v-26q0-11 19-15l5-6h20l5 6q19 4 19 15v26q-34 8-68 0z"/></g><text class="actor" x="205" y="510" text-anchor="middle">Associado</text>
+<g fill="none" stroke="#b87316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="205" cy="814" r="20"/><path d="M171 886v-26q0-11 19-15l5-6h20l5 6q19 4 19 15v26q-34 8-68 0z"/></g><text class="actor" x="205" y="930" text-anchor="middle">Coordenador</text>
+<!-- Vertical UML use-case column -->
+<g><ellipse class="case" cx="950" cy="260" rx="260" ry="48"/><text class="caseName" x="950" y="267" text-anchor="middle">Consultar disponibilidade</text></g>
+<g><ellipse class="case" cx="950" cy="400" rx="260" ry="48"/><text class="caseName" x="950" y="407" text-anchor="middle">Solicitar reserva</text></g>
+<g><ellipse class="case" cx="950" cy="540" rx="260" ry="48"/><text class="caseName" x="950" y="547" text-anchor="middle">Cancelar reserva</text></g>
+<g><ellipse class="case" cx="950" cy="680" rx="260" ry="48"/><text class="caseName" x="950" y="687" text-anchor="middle">Aprovar solicitação</text></g>
+<g><ellipse class="case" cx="950" cy="820" rx="260" ry="48"/><text class="caseName" x="950" y="827" text-anchor="middle">Notificar decisão</text></g>
+<g><ellipse class="case" cx="950" cy="960" rx="260" ry="48"/><text class="caseName" x="950" y="967" text-anchor="middle">Recusar solicitação</text></g>
+<g><ellipse class="case" cx="950" cy="1100" rx="260" ry="48"/><text class="caseName" x="950" y="1094" text-anchor="middle">Informar justificativa</text></g>
+<text class="small" x="40" y="1365">«include»: comportamento obrigatório incluído · «extend»: comportamento opcional que aponta ao caso base</text>
+</svg>

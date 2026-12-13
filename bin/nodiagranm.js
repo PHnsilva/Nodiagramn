@@ -12,10 +12,10 @@ const help = `nodiagranm 0.2.0 — C4 de implantação, UML de atividades e caso
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
      node bin/nodiagranm.js config [--purpose ID] [--grouping ID] [--show|--reset] [--json]
      node bin/nodiagranm.js options [--purpose ID] [--json]
+     node bin/nodiagranm.js query modelo.json [--id ID] [--self|--related] [--json]
      node bin/nodiagranm.js catalog search TERMOS [--kind decisions|icons|all] [--limit 8] [--json]
      node bin/nodiagranm.js catalog show ID [--json]
      node bin/nodiagranm.js catalog icons search TERMOS [--limit 8] [--json]
-     node bin/nodiagranm.js query modelo.json [--id ID] [--json]
      node bin/nodiagranm.js track modelo.json [-o saida.png] [--replace|--rebase]
      node bin/nodiagranm.js apply modelo.json --delta alteracoes.json [--dry-run|--apply]
      node bin/nodiagranm.js history modelo.json [--json]
@@ -26,9 +26,12 @@ Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
   --purpose ID  Finalidade desta execução; recomenda sem impedir outras escolhas
   --grouping ID Agrupamento desta execução; usa alternativa declarada no modelo
   --no-config   Ignorar preferências globais nesta execução
-  Edição incremental: query consulta IDs; track registra revisão+PNG; apply valida o delta,
+  Edição incremental: query retorna só o ID pedido; --related inclui vizinhos diretos.
+  track registra revisão+PNG; apply valida o delta,
   apresenta diff sem gravação (--dry-run) ou aplica (--apply); history/revert consultam e restauram;
   recover restaura a última transação interrompida. Veja docs/evolucao-incremental.md.
+  Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
+  ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
   Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
   ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
   -h, --help    Mostrar ajuda

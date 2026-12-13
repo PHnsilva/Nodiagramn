@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Ateliê Comunitário · reservas",
+  "system": "Portal de reservas",
+  "actors": [
+    { "id": "member", "name": "Associado" },
+    { "id": "coordinator", "name": "Coordenador" }
+  ],
+  "useCases": [
+    { "id": "availability", "name": "Consultar disponibilidade" },
+    { "id": "request", "name": "Solicitar reserva" },
+    { "id": "cancel", "name": "Cancelar reserva" },
+    { "id": "approve", "name": "Aprovar solicitação" },
+    { "id": "refuse", "name": "Recusar solicitação" },
+    { "id": "notify", "name": "Notificar decisão" },
+    { "id": "justify", "name": "Informar justificativa" }
+  ],
+  "relationships": [
+    { "type": "association", "from": "member", "to": "availability" },
+    { "type": "association", "from": "member", "to": "request" },
+    { "type": "association", "from": "member", "to": "cancel" },
+    { "type": "association", "from": "coordinator", "to": "approve" },
+    { "type": "association", "from": "coordinator", "to": "refuse" },
+    { "type": "include", "from": "approve", "to": "notify" },
+    { "type": "include", "from": "refuse", "to": "notify" },
+    { "type": "extend", "from": "justify", "to": "refuse", "condition": "quando solicitar motivo" }
+  ],
+  "presentation": { "theme": "expressive", "icons": true, "actorStyle": "outline" }
+}
