@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "title": "Consulta de disponibilidade · Cache-Aside",
+  "summary": "Exemplo sintético: hit retorna o cache; miss consulta PostgreSQL como fonte de verdade e grava o resultado no Redis com TTL definido pelo sistema.",
+  "environment": "Aplicação de comércio · implantação ilustrativa",
+  "people": [
+    { "id": "customer", "name": "Cliente", "responsibility": "Consulta a disponibilidade de um item." }
+  ],
+  "nodes": [
+    { "id": "app", "name": "Aplicação", "role": "hosting", "description": "Interface e API do exemplo." },
+    { "id": "data", "name": "Dados", "role": "hosting", "description": "Cache derivado e persistência principal." }
+  ],
+  "instances": [
+    { "id": "web", "parent": "app", "kind": "container", "role": "web", "name": "Loja Web", "responsibility": "Envia a consulta de disponibilidade para a API.", "technology": "Vue.js", "icons": ["vue"] },
+    { "id": "api", "parent": "app", "kind": "container", "role": "hosting", "name": "API de catálogo", "responsibility": "Executa o fluxo Cache-Aside e responde à loja.", "technology": "Node.js", "icons": ["nodejs"] },
+    { "id": "redis", "parent": "data", "kind": "container", "role": "cache", "name": "Cache de disponibilidade", "responsibility": "Retorna valores em cache quando a chave existe.", "technology": "Redis", "details": "O valor é derivado; TTL e invalidação precisam ser definidos pelo sistema.", "icons": ["redis"] },
+    { "id": "postgres", "parent": "data", "kind": "container", "role": "database", "name": "Catálogo principal", "responsibility": "Fonte de verdade para os dados de disponibilidade.", "technology": "PostgreSQL", "icons": ["postgresql"] }
+  ],
+  "relationships": [
+    { "from": "customer", "to": "web", "label": "Consulta item", "technology": "HTTPS" },
+    { "from": "web", "to": "api", "label": "Busca disponibilidade", "technology": "HTTPS / JSON" },
+    { "from": "api", "to": "redis", "label": "Consultar chave (Cache-Aside)" },
+    { "from": "redis", "to": "api", "label": "Hit · retornar valor em cache" },
+    { "from": "api", "to": "postgres", "label": "Miss · ler fonte de verdade", "technology": "SQL" },
+    { "from": "postgres", "to": "api", "label": "Retornar registro" },
+    { "from": "api", "to": "redis", "label": "Preencher chave com TTL configurado" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "title": "Portal global · Cloudflare e AWS",
+  "summary": "Exemplo sintético de entrada na borda Cloudflare e serviços de aplicação/dados na AWS. DNS é separado do caminho HTTP; logos Cloudflare representam o fornecedor.",
+  "environment": "Cloudflare + AWS · implantação ilustrativa",
+  "people": [
+    { "id": "visitor", "name": "Visitante", "responsibility": "Abre o portal e solicita conteúdo ou operações da API." }
+  ],
+  "nodes": [
+    { "id": "edge", "name": "Cloudflare Edge", "role": "hosting", "description": "DNS, regras de WAF e runtime Workers.", "icons": ["cloudflare"] },
+    { "id": "aws", "name": "AWS Region", "role": "hosting", "description": "Balanceamento, compute de aplicação e recursos de dados.", "icons": ["aws-group-aws-cloud"] },
+    { "id": "runtime", "parent": "aws", "name": "Aplicação", "role": "hosting", "description": "Targets ECS executados com Fargate." },
+    { "id": "persistence", "parent": "aws", "name": "Persistência", "role": "hosting", "description": "Banco relacional e objetos de aplicação." }
+  ],
+  "instances": [
+    { "id": "dns", "parent": "edge", "kind": "container", "name": "DNS autoritativo", "responsibility": "Resolve o hostname publicado para a entrada proxied da Cloudflare.", "technology": "Cloudflare DNS", "icons": ["cloudflare"] },
+    { "id": "waf", "parent": "edge", "kind": "container", "name": "Filtro de entrada", "responsibility": "Aplica regras de WAF antes de encaminhar requisições permitidas.", "technology": "Cloudflare WAF", "icons": ["cloudflare"] },
+    { "id": "worker", "parent": "edge", "kind": "container", "role": "hosting", "name": "Roteador de borda", "responsibility": "Executa regras de borda e encaminha chamadas dinâmicas à AWS.", "technology": "Cloudflare Workers", "icons": ["cloudflare"] },
+    { "id": "alb", "parent": "aws", "kind": "container", "name": "Entrada HTTP", "responsibility": "Distribui requisições encaminhadas aos alvos da aplicação.", "technology": "AWS Application Load Balancer", "icons": ["aws-elastic-load-balancing"] },
+    { "id": "app", "parent": "runtime", "kind": "container", "role": "hosting", "name": "API do portal", "responsibility": "Executa operações e valida permissões do portal.", "technology": "Amazon ECS com AWS Fargate", "icons": ["aws-fargate"] },
+    { "id": "db", "parent": "persistence", "kind": "container", "role": "database", "name": "Dados do portal", "responsibility": "Persiste os dados transacionais da aplicação.", "technology": "Amazon RDS", "icons": ["aws-rds"] },
+    { "id": "s3", "parent": "persistence", "kind": "container", "role": "storage", "name": "Arquivos da aplicação", "responsibility": "Armazena objetos enviados e gerados pelo portal.", "technology": "Amazon S3", "icons": ["aws-simple-storage-service"] },
+    { "id": "r2", "parent": "edge", "kind": "container", "role": "storage", "name": "Objetos de borda", "responsibility": "Armazena objetos deste domínio no ecossistema Cloudflare.", "technology": "Cloudflare R2", "icons": ["cloudflare"] }
+  ],
+  "relationships": [
+    { "from": "visitor", "to": "dns", "label": "Resolve hostname", "technology": "DNS" },
+    { "from": "visitor", "to": "waf", "label": "Requisição HTTPS ao hostname proxied" },
+    { "from": "dns", "to": "waf", "label": "Registro proxied · configuração DNS" },
+    { "from": "waf", "to": "worker", "label": "Encaminha requisição permitida" },
+    { "from": "worker", "to": "alb", "label": "Encaminha chamadas dinâmicas", "technology": "HTTPS" },
+    { "from": "alb", "to": "app", "label": "Distribui para target" },
+    { "from": "app", "to": "db", "label": "Lê e persiste dados", "technology": "SQL" },
+    { "from": "app", "to": "s3", "label": "Grava arquivos da aplicação", "technology": "S3 API" },
+    { "from": "worker", "to": "r2", "label": "Acessa objetos de borda", "technology": "R2 API" }
+  ]
+}

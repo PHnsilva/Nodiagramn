@@ -47,7 +47,7 @@ export function validate(model) {
       text(item.name, `${path}.name`, true, 80);
       text(item.technology, `${path}.technology`, false, 80);
       status(item, path);
-      const allowedRoles = category === 'people' ? ['user'] : category === 'nodes' ? ['hosting'] : ['web', 'mobile', 'queue', 'database', 'hosting'];
+      const allowedRoles = category === 'people' ? ['user'] : category === 'nodes' ? ['hosting'] : ['web', 'mobile', 'queue', 'database', 'cache', 'storage', 'hosting'];
       if (item.role !== undefined && !allowedRoles.includes(item.role)) fail(`${path}.role: use ${allowedRoles.join(', ')}.`);
       if (item.icons !== undefined) {
         list(item.icons, `${path}.icons`, 0, 4);

@@ -50,7 +50,7 @@ export function wrap(value, width, size = 14, weight = 600) {
 
 function blocks(item, group = false) {
   const queue = !group && item.role === 'queue';
-  const profiles = { queue: [300, 360], web: [256, 304], mobile: [164, 188], database: [180, 216], user: [152, 196] };
+  const profiles = { queue: [300, 360], web: [256, 304], mobile: [164, 188], database: [180, 216], cache: [184, 248], storage: [184, 256], user: [152, 196] };
   const [minWidth, maxWidth] = profiles[item.role] ?? [180, WIDTH];
   const natural = Math.max(textWidth(item.name, 16, 700) + 58, textWidth(item.technology ?? '', 12) + 32, textWidth(item.responsibility ?? '', 14) + 32);
   const nodeWidth = group ? WIDTH : Math.ceil(Math.min(maxWidth, Math.max(minWidth, natural)));
@@ -64,7 +64,7 @@ function blocks(item, group = false) {
     { lines: wrap(item.details, width, queue ? 11 : 12), size: queue ? 11 : 12, color: '#526578' },
     { lines: item.status ? [item.status] : [], size: queue ? 11 : 12, color: colors[item.status] }
   ].filter(section => section.lines.length);
-  const topInset = !group && ['database', 'web', 'mobile'].includes(item.role) ? 30 : 0;
+  const topInset = !group && ['database', 'web', 'mobile', 'cache', 'storage'].includes(item.role) ? 30 : 0;
   let y = (queue ? 10 : 18) + topInset;
   const badges = [];
   sections.forEach((section, i) => {
@@ -114,6 +114,8 @@ function icon(type, x, y) {
     mobile: '<rect x="4" y="0" width="11" height="19" rx="2"/><path d="M7 3h5M8 16h3"/>',
     queue: '<rect x="0" y="3" width="4" height="13"/><rect x="7" y="3" width="4" height="13"/><rect x="14" y="3" width="4" height="13"/>',
     database: '<ellipse cx="9" cy="4" rx="8" ry="3"/><path d="M1 4v11c0 4 16 4 16 0V4M1 10c0 4 16 4 16 0"/>',
+    cache: '<path d="M2 3h13v4H2zM4 8h13v4H4zM2 13h13v4H2zM5 4v2m5-2v2m-3 5v2m5-2v2m-5 3v2m5-2v2"/>',
+    storage: '<path d="M2 5q7-5 14 0l-2 12H4zM2 5q7 5 14 0M4 10q5 3 10 0"/>',
     hosting: '<path d="M2 15h14c5 0 5-8 0-8C16-1 5-1 5 7c-7-1-7 8-3 8Z"/>'
   };
   if (symbols[type]) return `<g transform="translate(${x},${y})" ${base}>${symbols[type]}</g>`;
@@ -132,6 +134,16 @@ export function elementShape(role, x, y, w, h, fill, stroke, dashed = false) {
   } else if (role === 'queue') {
     shell = `<path d="M${x + 14},${y} H${x + w - 14} C${x + w + 4.6666666667},${y} ${x + w + 4.6666666667},${y + h} ${x + w - 14},${y + h} H${x + 14} C${x - 4.6666666667},${y + h} ${x - 4.6666666667},${y} ${x + 14},${y} Z" ${attrs}/>`;
     details = `<path d="M${x + 14},${y} C${x + 32.6666666667},${y} ${x + 32.6666666667},${y + h} ${x + 14},${y + h}" fill="none" stroke="${stroke}"/><path d="M${x + 9},${y + h / 2 - 10}v20m5-20v20m5-20v20" fill="none" stroke="${stroke}" stroke-width="2"/>`;
+  } else if (role === 'cache') {
+    // Beveled memory module with a visible row of cache slots; separate from the database cylinder.
+    shell = `<path d="M${x + 16},${y + 8} H${x + w - 24} L${x + w - 8},${y + 24} V${y + h - 18} L${x + w - 14},${y + h - 6} H${x + 14} L${x + 8},${y + h - 18} V${y + 20} Z" ${attrs}/>`;
+    const slotY = y + 13, slotWidth = 14, gap = 7, startX = x + 22;
+    const slotCount = Math.max(3, Math.min(7, Math.floor((w - 48) / (slotWidth + gap))));
+    details = `<path d="M${x + 18},${y + 29} H${x + w - 18}" fill="none" stroke="${stroke}"/>${Array.from({ length: slotCount }, (_, i) => `<rect x="${startX + i * (slotWidth + gap)}" y="${slotY}" width="${slotWidth}" height="9" rx="2" fill="none" stroke="${stroke}"/>`).join('')}`;
+  } else if (role === 'storage') {
+    // Tapered object-storage bucket with a curved rim, distinct from the database cylinder.
+    shell = `<path d="M${x + 14},${y + 16} Q${x + w / 2},${y - 4} ${x + w - 14},${y + 16} L${x + w - 12},${y + h - 20} Q${x + w / 2},${y + h + 3} ${x + 12},${y + h - 20} Z" ${attrs}/>`;
+    details = `<path d="M${x + 14},${y + 16} Q${x + w / 2},${y + 34} ${x + w - 14},${y + 16} M${x + 20},${y + 44} Q${x + w / 2},${y + 57} ${x + w - 20},${y + 44}" fill="none" stroke="${stroke}"/>`;
   } else {
     const radius = role === 'mobile' ? 26 : role === 'web' ? 3 : role === 'group' ? 4 : 9;
     shell = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${radius}" ${attrs}/>`;
@@ -258,7 +270,7 @@ export async function render(model) {
     if (node.id !== '$root') {
       const item = metadata.get(node.id);
       const group = item.type === 'node' || item.type === 'logical-group';
-      const palette = { web: ['#f0f6ff', '#2879d8'], mobile: ['#f0faf6', '#23836b'], queue: ['#fff6e9', '#db861b'], database: ['#f6f2fc', '#8056af'] };
+      const palette = { web: ['#f0f6ff', '#2879d8'], mobile: ['#f0faf6', '#23836b'], queue: ['#fff6e9', '#db861b'], database: ['#f6f2fc', '#8056af'], cache: ['#eef8f5', '#23836b'], storage: ['#f2f7fd', '#3e78ad'] };
       const fill = group ? ['#f4f8fb', '#f1f8f5', '#f3f5fa', '#f6f3fa'][depth % 4] : palette[item.role]?.[0] ?? (item.type === 'external' ? '#fff6e8' : '#ffffff');
       const stroke = item.status ? colors[item.status] : group ? '#93afa7' : palette[item.role]?.[1] ?? '#6c8ba1';
       if (!group) shapes.push(`<g data-depth="extrusion" transform="translate(5,6)">${elementShape(item.role, x, y, node.width, node.height, '#c8d4df', '#8296a8')}</g>`);

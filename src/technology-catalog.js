@@ -18,10 +18,11 @@ for (const card of technologyCards) if (card.iconKey) {
 
 function parseSearch(args, start, defaultKind) {
   const query = [];
-  let limit = 8, kind = defaultKind, category, json = false;
+  let limit = 8, kind = defaultKind, category, json = false, details = false;
   for (let i = start; i < args.length; i++) {
     const argument = args[i];
     if (argument === '--json' && !json) json = true;
+    else if (argument === '--details' && !details) details = true;
     else if (argument === '--limit') {
       const raw = args[++i];
       if (!raw || !/^\d+$/u.test(raw)) throw new InputError('--limit: informe um número entre 1 e 20.');
@@ -38,7 +39,7 @@ function parseSearch(args, start, defaultKind) {
   }
   const text = query.join(' ').trim();
   if (!text) throw new InputError('Informe termos para a busca do catálogo.');
-  return { query: text, limit, kind, category, json };
+  return { query: text, limit, kind, category, json, details };
 }
 
 function scoreEntry(entry, query, type, associated = '') {
@@ -76,9 +77,12 @@ function decisionMatches(query) {
     .sort((a, b) => b.score - a.score || a.card.name.localeCompare(b.card.name, 'pt-BR') || a.card.id.localeCompare(b.card.id));
 }
 
-function compactCard(card) {
-  return { kind: 'decision', id: card.id, name: card.name, category: card.category, summary: card.summary,
+function compactCard(card, details = false) {
+  const result = { kind: 'decision', id: card.id, name: card.name, category: card.category, summary: card.summary,
     diagramRole: card.diagramRole, iconKey: card.iconKey ?? null, iconScope: card.iconScope ?? null, tags: card.tags };
+  return details ? { ...result, whenToConsider: card.whenToConsider, architectureFit: card.architectureFit,
+    tradeoffs: card.tradeoffs, costModel: card.costModel, costFactors: card.costFactors,
+    docsUrl: card.docsUrl, pricingUrl: card.pricingUrl, licenseUrl: card.licenseUrl } : result;
 }
 function compactIcon(icon, cards) {
   return { kind: 'icon', id: icon.id, name: icon.name, category: icon.category, source: icon.source,
@@ -89,7 +93,7 @@ function search(args, start, defaultKind) {
   const options = parseSearch(args, start, defaultKind);
   const results = [];
   if (options.kind !== 'icons') for (const { card, score } of decisionMatches(options.query)) {
-    if (!options.category || normalize(card.category) === options.category) results.push({ score, value: compactCard(card) });
+    if (!options.category || normalize(card.category) === options.category) results.push({ score, value: compactCard(card, options.details) });
   }
   if (options.kind !== 'decisions') for (const { icon, cards, score } of iconMatches(options.query)) {
     if (!options.category || normalize(icon.category) === options.category) results.push({ score, value: compactIcon(icon, cards) });
@@ -156,7 +160,7 @@ function categories(visual, json) {
 
 export function technologyCatalogCommand(args) {
   if (!args.length || ['--help', '-h'].includes(args[0])) {
-    console.log('Uso: nodiagranm catalog search TERMOS [--kind decisions|icons|all] [--category ID] [--limit 8] [--json]\n     nodiagranm catalog show ID [--json]\n     nodiagranm catalog categories [--json]\n     nodiagranm catalog icons search TERMOS [--category ID] [--limit 8] [--json]\n     nodiagranm catalog icons show ID [--json]\nA busca devolve até 8 itens por padrão; limite máximo: 20. Ícones não equivalem a recomendações.');
+    console.log('Uso: nodiagranm catalog search TERMOS [--kind decisions|icons|all] [--category ID] [--limit 8] [--details] [--json]\n     nodiagranm catalog show ID [--json]\n     nodiagranm catalog categories [--json]\n     nodiagranm catalog icons search TERMOS [--category ID] [--limit 8] [--json]\n     nodiagranm catalog icons show ID [--json]\nA busca devolve até 8 itens por padrão; limite máximo: 20. --details inclui encaixe, limitações, custos e links nas fichas de decisão. Ícones não equivalem a recomendações.');
     return;
   }
   const [section, action, ...rest] = args;

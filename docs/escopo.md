@@ -58,3 +58,9 @@ O contrato opcional `diagram: "activity"` acrescenta ações, partições de res
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](agrupamentos.md).
 
 A issue #37 acrescenta [finalidade e agrupamento globais](finalidades.md): quatro finalidades, catálogo completo com recomendações, menu/JSON, sobrescrita por modelo/execução e alternativas com membros explícitos. A escolha fora da recomendação é permitida. O recurso atende as três notações atuais; as futuras devem reutilizar o mesmo contrato. A [edição incremental #36](evolucao-incremental.md) consulta e altera o JSON por IDs, registra histórico e re-renderiza o PNG; não é um editor gráfico nem interpreta PNG sem fonte.
+
+## Expansão semântica do catálogo — issue #45
+
+A revisão passa a distinguir `cache` e `storage` de banco, fila, web e mobile. O papel visual ausente ou `null` no catálogo indica que deve ser usada forma genérica; isso evita sugerir hospedagem para DNS, WAF, balanceadores, serviços de workflow ou registros. As fichas novas mantêm nome, família, documentação, fatores de custo, limitações e escopo de logo declarados. Logo Cloudflare/Google é de fornecedor quando não há símbolo oficial de produto incluído; Azure Blob usa um símbolo da família Storage.
+
+A expansão e seus limites estão em [tecnologias.md](tecnologias.md); a validação dos exemplos Cache-Aside, Cassandra, Blob Storage e Cloudflare + AWS está em [validacao-catalogo.md](validacao-catalogo.md). O catálogo continua finito e lexical: não escolhe arquitetura, não prova aptidão de uma tecnologia, não verifica dinamicamente links/preços e não tem formas específicas para data grid, armazenamento de arquivo compartilhado ou serviços de rede. A revisão semântica das entradas e dos PNGs permanece com o autor.

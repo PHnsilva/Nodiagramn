@@ -47,7 +47,7 @@ Na rodada inicial foram inspecionadas prévias dos dez exemplos a 900 px e o enr
 | [cli-local](../examples/cli-local.png) | Execução e arquivos locais documentados pela própria ferramenta, com conexões para leitura e gravação. |
 | [cenários](validacao-contextos.md) | Comércio, fila, sincronização e contingência preservam relações e status; os layouts horizontais têm larguras diferentes. A sincronização mantém ciclo permitido e rota de retorno ortogonal. |
 
-A CLI avisa quando a largura lógica excede 1350 px, sem reduzir fontes para encaixar o conteúdo. Grafos arbitrários ainda podem ter cruzamentos ou requerer revisão do recorte. Não se garante ausência universal de colisões. Este relatório documenta a rodada de C4 da issue #30; hoje a CLI também implementa as notações UML de atividades e casos de uso. O catálogo permanece finito: a expansão da issue #43 ampliou os ícones Azure e as famílias de decisão, sem cobrir todas as tecnologias, serviços ou stacks. Veja [o estado atual e seus limites](validacao-catalogo.md). Sem validação universal de emojis/alfabetos ou execução em outras plataformas.
+A CLI avisa quando a largura lógica excede 1350 px, sem reduzir fontes para encaixar o conteúdo. Grafos arbitrários ainda podem ter cruzamentos ou requerer revisão do recorte. Não se garante ausência universal de colisões. Este relatório documenta a rodada de C4 da issue #30; hoje a CLI também implementa as notações UML de atividades e casos de uso. O catálogo permanece finito: a issue #43 ampliou a base visual e a #45 amplia fichas de nuvem e papéis cache/armazenamento, sem cobrir todas as tecnologias, serviços ou stacks. Veja [o estado atual e seus limites](validacao-catalogo.md). Sem validação universal de emojis/alfabetos ou execução em outras plataformas.
 
 ## Desempenho e reprodução
 
@@ -74,6 +74,10 @@ Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenc
 A entrega de UML de atividades tem registro próprio em [validacao-atividades.md](validacao-atividades.md), incluindo regressão dos PNGs C4 e medição local.
 
 A entrega de casos de uso e a regressão combinada das três notações estão em [validacao-casos-de-uso.md](validacao-casos-de-uso.md).
+
+## Catálogo e papéis cache/armazenamento — issue #45 — 2026-12-13
+
+O relatório [validacao-catalogo.md](validacao-catalogo.md) registra 206 fichas, cobertura dos serviços cloud acrescentados, inspeção visual dos exemplos Redis Cache-Aside/Cassandra/Azure Blob/Cloudflare + AWS, dimensões, benchmark e lacunas identificadas. `npm.cmd test`: 171 testes aprovados, zero falhas. Os 26 modelos JSON em `examples/` foram regenerados com `--no-config`. Nenhuma dependência de runtime ou arquivo de ícone foi adicionado; o custo de pacote dos novos exemplos está discriminado no relatório. O benchmark é uma amostra local de renderização e não mede economia de tokens do Codex.
 
 ## Revisão dos PRs encadeados — 2026-12-12
 

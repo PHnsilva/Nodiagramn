@@ -13,7 +13,7 @@ const cli = resolve('bin/nodiagranm.js');
 const run = (...args) => spawnSync(process.execPath, [cli, ...args], { encoding: 'utf8', timeout: 30000 });
 
 test('architecture cards cover broad enterprise categories and resolve declared marks', () => {
-  assert.ok(technologyCards.length >= 150);
+  assert.ok(technologyCards.length >= 200);
   assert.ok(new Set(technologyCards.map(card => card.category)).size >= 15);
   assert.equal(new Set(technologyCards.map(card => card.id)).size, technologyCards.length);
   const icons = new Set(iconIndex.map(icon => icon.id));
@@ -25,7 +25,7 @@ test('architecture cards cover broad enterprise categories and resolve declared 
     assert.ok(card.iconKey === null || icons.has(card.iconKey), `${card.id}: ${card.iconKey}`);
     assert.ok([null, 'product', 'vendor', 'family'].includes(card.iconScope), card.id);
     assert.equal(card.iconScope === null, card.iconKey === null, card.id);
-    assert.ok(['database', 'queue', 'hosting', 'web', 'mobile', 'user'].includes(card.diagramRole), card.id);
+    assert.ok([null, 'database', 'queue', 'hosting', 'web', 'mobile', 'cache', 'storage', 'user'].includes(card.diagramRole), card.id);
     assert.ok(card.tags.length >= 3, card.id);
   }
 });
@@ -78,8 +78,36 @@ test('catalog searches are deterministic, narrow and capped for agent output', (
 
   const queue = run('catalog', 'search', 'Azure queue', '--json');
   assert.equal(queue.status, 0, queue.stderr);
-  assert.deepEqual(JSON.parse(queue.stdout).map(item => item.id), ['azure-service-bus']);
-  assert.equal(JSON.parse(queue.stdout)[0].diagramRole, 'queue');
+  assert.deepEqual(JSON.parse(queue.stdout).map(item => item.id), ['azure-storage-queue', 'azure-service-bus']);
+  assert.ok(JSON.parse(queue.stdout).every(item => item.diagramRole === 'queue'));
+
+  for (const [query, id, role] of [
+    ['Azure Managed Redis', 'azure-managed-redis', 'cache'],
+    ['Amazon ElastiCache', 'aws-elasticache', 'cache'],
+    ['Azure Blob Storage', 'azure-blob-storage', 'storage'],
+    ['Cloudflare R2', 'cloudflare-r2', 'storage'],
+    ['Cloudflare WAF', 'cloudflare-waf', null],
+    ['Cloudflare DNS', 'cloudflare-dns', null]
+  ]) {
+    const result = run('catalog', 'search', query, '--json');
+    assert.equal(result.status, 0, result.stderr);
+    const card = JSON.parse(result.stdout).find(item => item.id === id);
+    assert.ok(card, `${query}: ${id}`);
+    assert.equal(card.diagramRole, role, id);
+    assert.equal('docsUrl' in card, false, 'default search stays compact for agent context');
+    const details = run('catalog', 'show', id, '--json');
+    assert.equal(details.status, 0, details.stderr);
+    const fullCard = JSON.parse(details.stdout);
+    assert.ok(fullCard.docsUrl.startsWith('https://'), id);
+    assert.ok(fullCard.costFactors.length, id);
+  }
+
+  const expanded = run('catalog', 'search', 'Azure Managed Redis', '--details', '--json');
+  assert.equal(expanded.status, 0, expanded.stderr);
+  const expandedCard = JSON.parse(expanded.stdout).find(item => item.id === 'azure-managed-redis');
+  assert.ok(expandedCard.docsUrl.startsWith('https://'));
+  assert.ok(expandedCard.pricingUrl.startsWith('https://'));
+  assert.ok(expandedCard.tradeoffs && expandedCard.costFactors.length);
 
   const first = run('catalog', 'search', 'database', '--json');
   const second = run('catalog', 'search', 'database', '--json');
@@ -106,7 +134,7 @@ test('catalog searches are deterministic, narrow and capped for agent output', (
   }
 });
 
-test('decision card details separate architecture advice, cost links and icon permissions', () => {
+test('decision card details separate architecture advice, cost links and icon permissions', async () => {
   const result = run('catalog', 'show', 'cassandra', '--json');
   assert.equal(result.status, 0, result.stderr);
   const card = JSON.parse(result.stdout);
@@ -117,6 +145,17 @@ test('decision card details separate architecture advice, cost links and icon pe
   assert.equal(card.icon.terms.license, 'MIT');
   const provider = run('catalog', 'show', 'cloud-sql', '--json');
   assert.equal(JSON.parse(provider.stdout).iconScope, 'vendor');
+
+  const blob = run('catalog', 'show', 'azure-blob-storage', '--json');
+  assert.equal(blob.status, 0, blob.stderr);
+  assert.equal(JSON.parse(blob.stdout).diagramRole, 'storage');
+  assert.equal(JSON.parse(blob.stdout).iconScope, 'family', 'the icon represents an Azure storage family, not a claimed exact Blob mark');
+  const showcase = JSON.parse(await readFile('examples/catalogo-tecnologias.json', 'utf8'));
+  assert.equal(showcase.instances.find(item => item.id === 'database')?.role, 'database', 'Azure SQL stays a database');
+  assert.equal(showcase.instances.find(item => item.id === 'cache')?.role, 'cache', 'Redis is presented as cache');
+  for (const [id, role] of [['redis', 'cache'], ['aerospike', 'database'], ['hazelcast', null], ['apache-ignite', null], ['aws-efs', null], ['cloudflare-workers-kv', null]]) {
+    assert.equal(technologyCards.find(card => card.id === id)?.diagramRole, role, id);
+  }
 
   const visualOnly = iconIndex.find(icon => icon.source === 'aws-architecture-icons' && icon.category === 'category');
   const detail = run('catalog', 'icons', 'show', visualOnly.id, '--json');
