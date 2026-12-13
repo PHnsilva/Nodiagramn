@@ -236,14 +236,10 @@ const report = {
       fullTokens: editTokenReport.aggregate.fullTokens,
       incrementalTokens: editTokenReport.aggregate.incrementalTokens,
       allCasesSave: editTokenReport.aggregate.allCasesSave,
-      primaryFourContextTokens: {
-        full: editTokenReport.aggregate.recommendedContexts.fullTokens,
-        incremental: editTokenReport.aggregate.recommendedContexts.incrementalTokens,
-        savingsPercent: editTokenReport.aggregate.recommendedContexts.savingsPercent
-      },
+      testedEdits: editTokenReport.aggregate.testedEdits,
       savingsPercent: editTokenReport.aggregate.savingsPercent
     },
-    interpretation: 'Os quatro fluxos recomendados de edição reduziram tokens. O diagnóstico separado reproduz query --id lending --json sem --self num grupo sintético ampliado a 13 membros, alterando apenas seu status; o custo maior é um cenário de estresse, não estimativa do uso típico. Use --self para mudança local; o contexto completo é pertinente quando a alteração envolve membros ou relações.'
+    interpretation: 'O benchmark compara dez alterações nos quatro exemplos versionados do repositório, sem expansão sintética: quatro edições C4 de implantação, três edições de atividade e três de casos de uso. Inclui atualização de campos e relações, adição, remoção, cascade e substituição de fluxo. query --id retorna o elemento focado; --related acrescenta relações e vizinhos diretos quando necessários. As dez alterações superaram 50% nas contagens aquecidas e de primeira edição; isso não generaliza para modelos ou operações ainda não medidos.'
   }
 };
 

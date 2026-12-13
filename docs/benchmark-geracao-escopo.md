@@ -46,9 +46,9 @@ A rasterização do SVG é mais rápida porque ela não calcula o layout. Esse n
 
 ## Criação versus edição
 
-O teste de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), com alterações em hospedagem, agrupamento módulo/processo, atividade e casos de uso. Os quatro fluxos recomendados economizaram 65,37% em conjunto, e cada um superou 50%. Um cenário de estresse reproduziu `query --id lending --json` sem `--self` num grupo sintético ampliado a 13 membros, embora só alterasse seu status; nesse caso, a edição incremental custou 39,23% a mais que reconstruir o modelo. Esse resultado não estima o uso típico. `--self` é suficiente quando a alteração é apenas no grupo; a consulta contextual continua adequada quando a tarefa exige examinar membros ou relações.
+O benchmark de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), que compara dez atualizações estruturais ou de conteúdo nos exemplos do repositório, cobrindo C4 de implantação e as duas notações UML implementadas. O delta economizou 66,31% no agregado aquecido e 62,50% incluindo o registro inicial; todos os dez casos superaram 50% nas duas condições. Cada resultado foi conferido por igualdade semântica do JSON e igualdade byte a byte do PNG.
 
-Essa amostra não prova economia universal para qualquer diagrama, contexto, solicitação, revisão ou modelo. O método recomendado é usar `--self` em mudanças locais e medir o contexto ampliado quando uma alteração realmente envolver relações e dependências.
+O resultado se aplica às dez alterações medidas. Operações, diagramas ou tamanhos diferentes precisam de novos casos no benchmark antes de serem descritos como eficientes em tokens. A consulta `query --id` retorna só o elemento pedido por padrão; `--related` acrescenta contexto direto quando uma alteração precisa de vizinhos ou relações.
 
 ## Reproduzir
 

@@ -355,42 +355,44 @@ function parseFlags(args, schema) {
 }
 
 export async function queryCommand(args) {
-  const source = cliPath(args, 'query'), options = parseFlags(args, { '--id': 'id', '--self': true, '--json': true });
-  if (options['--self'] && !options['--id']) fail('query --self exige --id ID.');
+  const source = cliPath(args, 'query'), options = parseFlags(args, { '--id': 'id', '--self': true, '--related': true, '--json': true });
+  if ((options['--self'] || options['--related']) && !options['--id']) fail('query --self e --related exigem --id ID.');
+  if (options['--self'] && options['--related']) fail('Escolha --self ou --related, não ambos.');
   const { bytes, model } = await readSource(source), loaded = await readState(source), entries = elements(model);
   let selected = entries;
   if (options['--id']) {
     const target = entries.find(entry => entry.id === options['--id']);
     if (!target) fail(`ID "${options['--id']}" não existe no modelo.`);
     const ids = new Set([target.id]), edgeKey = edgeCollection(model);
-    if (options['--self']) selected = [target];
-    else {
-    if (target.collection === edgeKey) { ids.add(target.item.from); ids.add(target.item.to); }
-    else {
-      for (const field of ['parent', 'group', 'system', 'lane']) if (target.item[field]) ids.add(target.item[field]);
-      for (const entry of entries) for (const field of ['parent', 'group', 'system', 'lane']) if (entry.item[field] === target.id) ids.add(entry.id);
-    }
-    for (const entry of entries) if (entry.collection === 'groups' && ids.has(entry.id)) {
-      for (const member of entries) if (member.item.group === entry.id) ids.add(member.id);
-    }
-    const relatedEdges = entries.filter(entry => entry.collection === edgeKey && (ids.has(entry.item.from) || ids.has(entry.item.to)));
-    for (const edge of relatedEdges) { ids.add(edge.item.from); ids.add(edge.item.to); }
-    selected = entries.filter(entry => ids.has(entry.id) || relatedEdges.includes(entry));
-    }
+    let relatedEdges = [];
+    if (options['--related']) {
+      if (target.collection === edgeKey) {
+        ids.add(target.item.from); ids.add(target.item.to);
+      } else {
+        for (const field of ['parent', 'group', 'system', 'lane']) if (target.item[field]) ids.add(target.item[field]);
+        for (const entry of entries) {
+          if (['parent', 'group', 'system', 'lane'].some(field => entry.item[field] === target.id)) ids.add(entry.id);
+        }
+        relatedEdges = entries.filter(entry => entry.collection === edgeKey && (entry.item.from === target.id || entry.item.to === target.id));
+        for (const edge of relatedEdges) { ids.add(edge.item.from); ids.add(edge.item.to); }
+      }
+      if (target.collection === edgeKey) relatedEdges = [target];
+      selected = entries.filter(entry => ids.has(entry.id) || relatedEdges.includes(entry));
+    } else selected = [target];
   }
   const check = loaded ? await integrity(source, bytes, loaded.state) : undefined;
   const result = {
     diagram: model.diagram ?? 'deployment',
-    context: Object.fromEntries(Object.entries(model).filter(([key]) => !['version', ...collections(model)].includes(key))),
+    ...(options['--id'] ? {} : { context: Object.fromEntries(Object.entries(model).filter(([key]) => !['version', ...collections(model)].includes(key))) }),
     revision: loaded?.state.revision ?? null,
     baseRevision: loaded && check.ok ? loaded.state.revision : null,
     tracked: Boolean(loaded && check.ok), integrity: loaded ? check.reason ?? 'íntegra' : 'sem revisão rastreada',
-    elements: selected.map(entry => ({ collection: entry.collection, id: entry.id, ...entry.item })),
-    relationshipIds: `Relações legadas sem ID persistido recebem um identificador edge_ determinístico até a primeira edição.`
+    elements: selected.map(entry => ({ collection: entry.collection, id: entry.id, ...entry.item }))
   };
-  if (options['--json']) console.log(JSON.stringify(result, null, 2));
+  if (options['--json']) console.log(JSON.stringify(result));
   else {
-    console.log(`${result.diagram}: ${result.context.title}`);
+    const title = result.context?.title ?? model.title ?? model.name ?? (options['--id'] ? `ID ${options['--id']}` : result.diagram);
+    console.log(`${result.diagram}: ${title}`);
     console.log(`Revisão: ${result.revision ?? 'não rastreada'}`);
     console.log(`Integridade: ${result.integrity}`);
     for (const entry of result.elements) {
@@ -454,8 +456,11 @@ export async function applyCommand(args) {
   const newSource = bytesJson(changed), generation = tracked.state.generation + 1;
   if (!Number.isSafeInteger(generation)) fail('Limite de revisões atingido; arquive o modelo e inicie outra linha de edição.');
   const nextState = { ...tracked.state, generation, revision: revision(generation, semanticHash(newSource)), sourceHash: semanticHash(newSource), pngHash: hash(result.png) };
-  console.log(options['--json'] ? JSON.stringify({ baseRevision: tracked.state.revision, nextRevision: nextState.revision, changes }, null, 2) : `Revisão: ${tracked.state.revision} → ${nextState.revision}\n${formatDiff(changes)}\nPNG será renderizado novamente: ${tracked.state.outputPath}`);
-  if (options['--dry-run']) return console.log('Dry-run: nenhum arquivo foi alterado.');
+  if (options['--dry-run']) {
+    if (options['--json']) console.log(JSON.stringify({ baseRevision: tracked.state.revision, changes }));
+    else console.log(`Revisão: ${tracked.state.revision} → ${nextState.revision}\n${formatDiff(changes)}\nDry-run: nenhum arquivo foi alterado.`);
+    return;
+  }
   await commitFiles(source, [
     { path: source, contents: newSource },
     { path: tracked.state.outputPath, contents: result.png },
@@ -467,7 +472,8 @@ export async function applyCommand(args) {
     if (hash(livePng) !== tracked.state.pngHash) fail('Conflito: o PNG mudou enquanto o delta era preparado. Nenhum arquivo foi substituído.');
     await createHistory(source, bytes, livePng, liveState.bytes, liveState.state);
   } });
-  console.log(`Aplicado. Revisão atual: ${nextState.revision}`);
+  if (options['--json']) console.log(JSON.stringify({ revision: nextState.revision }));
+  else console.log(`Revisão: ${tracked.state.revision} → ${nextState.revision}\n${formatDiff(changes)}\nAplicado. PNG atualizado: ${tracked.state.outputPath}`);
 }
 
 export async function historyCommand(args) {

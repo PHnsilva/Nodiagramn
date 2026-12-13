@@ -17,7 +17,7 @@ IDs de elementos e grupos já fazem parte dos contratos. Relações antigas sem 
 ## Comandos
 
 ```text
-nodiagranm query modelo.json [--id ID] [--self] [--json]
+nodiagranm query modelo.json [--id ID] [--self|--related] [--json]
 nodiagranm track modelo.json [-o saida.png] [--replace] [--no-config]
 nodiagranm track modelo.json --rebase
 nodiagranm apply modelo.json --delta alteracoes.json [--dry-run|--apply] [--if-revision REV]
@@ -28,7 +28,7 @@ nodiagranm recover modelo.json
 
 | Comando | Comportamento |
 | --- | --- |
-| `query` | Exibe o contexto do modelo e os IDs. `--id` retorna o elemento com referências e vizinhos relevantes. `--self` retorna só o próprio elemento para alterações locais. `--json` facilita consumo pelo agente. A revisão só serve como base se o JSON e o PNG rastreados estiverem íntegros. |
+| `query` | Sem `--id`, exibe o contexto do modelo e os IDs. Com `--id`, retorna só o elemento pedido por padrão; `--related` acrescenta referências, relações e vizinhos diretos. `--self` é alias compatível para a consulta local. `--json` retorna uma linha compacta. A revisão só serve como base se o JSON e o PNG rastreados estiverem íntegros. |
 | `track` | Renderiza e registra um modelo sem revisão. Um PNG já existente exige `--replace`. `--no-config` fixa opções padrão para essa revisão. |
 | `track --rebase` | Adota uma alteração externa explícita no JSON rastreado, cria geração nova, arquiva os bytes existentes e renderiza o PNG outra vez. Mantém o PNG e as preferências já associados ao modelo. |
 | `apply --dry-run` | Exige a revisão base atual, aplica operações em memória, valida a notação e produz uma prévia textual. Não grava modelo, PNG, estado ou histórico. |

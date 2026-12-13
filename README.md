@@ -136,7 +136,7 @@ npm.cmd run benchmark:tokens
 
 O primeiro comando testa também a CLI real. O benchmark executa cinco processos novos por exemplo, bloqueando as APIs de rede do Node, e grava amostras e hashes em `work/benchmark/results.json`. Sem argumentos usa os exemplos simples, principal e denso; com argumentos usa os modelos indicados de `examples/`. Use `node scripts/create-dense-example.js` apenas para recriar o modelo denso sintético. A inspeção e os resultados estão em [docs/validacao.md](docs/validacao.md), com [validação de contextos arquiteturais](docs/validacao-contextos.md).
 
-`benchmark:generation` compara criação inicial por escopo com três contextos e oito PNGs: JSON + CLI Nodiagranm versus SVG completo + rasterizador local. Inclui uma análise conservadora do custo de uma rodada de retrabalho; metodologia e limitações em [docs/benchmark-geracao-escopo.md](docs/benchmark-geracao-escopo.md). `benchmark:tokens` mede edições completas versus `query` e deltas. Os dois usam texto contado localmente, não tokens faturados do Codex; veja [docs/benchmark-tokens.md](docs/benchmark-tokens.md). Para uma mudança local de um elemento sem relações, prefira `query --id <id> --self --json`; consulte contexto ampliado apenas quando a alteração precisar de vizinhos ou relações.
+`benchmark:generation` compara criação inicial por escopo com três contextos e oito PNGs: JSON + CLI Nodiagranm versus SVG completo + rasterizador local. Inclui uma análise conservadora do custo de uma rodada de retrabalho; metodologia e limitações em [docs/benchmark-geracao-escopo.md](docs/benchmark-geracao-escopo.md). `benchmark:tokens` compara reescrita completa e deltas em dez alterações dos quatro exemplos reais do repositório. A consulta por ID é local por padrão; `--related` acrescenta apenas elementos e relações diretamente ligados. Os dois benchmarks usam texto contado localmente, não tokens faturados do Codex; veja [docs/benchmark-tokens.md](docs/benchmark-tokens.md).
 
 ## Evoluir um diagrama existente
 
@@ -149,7 +149,7 @@ node .\bin\nodiagranm.js track .\work\implantacao-editavel.json --no-config
 node .\bin\nodiagranm.js query .\work\implantacao-editavel.json --id mobile --json
 ```
 
-`query` mostra IDs e contexto relacionado sem coordenadas. Para uma alteração local em um elemento, sem mudar suas relações, use `--self` para limitar a resposta ao elemento escolhido. Sem essa opção, a consulta inclui vizinhos, referências e relações próximas; esse contexto completo pode ser mais caro que reenviar o modelo quando o grupo é grande. Consulte o contexto ampliado apenas quando precisar alterar relações ou dependências. Relações v1 sem ID recebem um identificador `edge_` determinístico na consulta; ao editá-las, esse ID fica salvo no JSON. IDs explícitos são aceitos em todos os tipos de relação.
+`query --id` retorna apenas o elemento escolhido, em JSON compacto, sem coordenadas. Use `--related` quando a alteração depender de vizinhos ou relações diretas; `--self` permanece como alias compatível. Relações sem ID recebem um identificador `edge_` determinístico na consulta e esse ID é salvo na primeira edição. IDs explícitos são aceitos em todos os tipos de relação.
 
 Monte um delta com a revisão atual retornada pela consulta. Exemplo PowerShell que grava UTF-8 sem BOM:
 
