@@ -1,2 +1,16 @@
-Devicon https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6 (MIT)
-Original SVGs, unchanged: azure, vuejs, rabbitmq, postgresql, ionic, capacitor.
+## Devicon
+
+Full offline catalog imported at pinned commit `32fe1d3b3f36ad11f90ab94f7db59738139c2bf6` (MIT): https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6
+Original SVG files are copied unchanged. Preserve `third_party/DEVICON-LICENSE.txt` and follow the trademark policy linked from the upstream repository. Existing root paths and IDs remain compatibility aliases.
+
+## AWS Architecture Icons
+
+Official architecture icon package dated 2026-07-31. The source archive and icon usage terms are linked from https://aws.amazon.com/architecture/icons/; package URL and version are recorded in `data/icon-sources.json`. Source SVGs are copied unchanged. Use the marks only under the published architecture-icon terms; do not imply AWS endorsement.
+
+## Azure Architecture Icons
+
+Official Azure Public Service Icons V25. Package source and usage rules are listed at https://learn.microsoft.com/en-us/azure/architecture/icons/. Original terms and FAQ are preserved in `third_party/AZURE-ICON-TERMS.pdf` and `third_party/AZURE-ICON-FAQ.pdf`. Source SVGs are copied unchanged; preserve proportions and the required product identification.
+
+## Microsoft Entra ID
+
+Separate official icon set dated 2023-10. This is not Devicon and is not licensed under its MIT license. Preserve `third_party/MICROSOFT-ICON-TERMS.docx` and provenance/hashes in `ENTRA-SOURCE.json`; follow https://learn.microsoft.com/en-us/entra/architecture/architecture-icons.

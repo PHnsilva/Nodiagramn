@@ -51,7 +51,7 @@ export function validate(model) {
       if (item.role !== undefined && !allowedRoles.includes(item.role)) fail(`${path}.role: use ${allowedRoles.join(', ')}.`);
       if (item.icons !== undefined) {
         list(item.icons, `${path}.icons`, 0, 4);
-        for (const key of item.icons) if (typeof key !== 'string' || !Object.hasOwn(technologyIcons, key)) fail(`${path}.icons: ícone desconhecido; use ${Object.keys(technologyIcons).join(', ')}.`);
+        for (const key of item.icons) if (typeof key !== 'string' || !Object.hasOwn(technologyIcons, key)) fail(`${path}.icons: ícone desconhecido; consulte "nodiagranm catalog icons search <termo>".`);
         if (new Set(item.icons).size !== item.icons.length) fail(`${path}.icons: ícone duplicado.`);
       }
       if (category === 'nodes') {

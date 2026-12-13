@@ -1,0 +1,2 @@
+# Vendor icon sources are preserved verbatim; tolerate source whitespace in diffs.
+assets/icons/**/*.svg whitespace=-blank-at-eol,-blank-at-eof

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "measuredAt": "2026-12-13T05:34:10.670Z",
+  "measuredAt": "2026-12-13T18:49:00.325Z",
   "comparison": "Criação inicial por escopo com três contextos (monólito, processamento assíncrono e identidade), oito diagramas e PNGs locais; edições incrementais ficam em benchmark-tokens.json.",
   "runtimes": {
     "node": "v24.22.3",
@@ -71,10 +71,10 @@
           "directSvgTokens": 1581,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 613.73,
+          "toolRenderMs": 602.53,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 309.2,
+          "directRenderMs": 308.32,
           "toolPng": {
             "bytes": 163863,
             "width": 2495,
@@ -95,10 +95,10 @@
           "directSvgTokens": 1420,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 457.16,
+          "toolRenderMs": 458.16,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 310.04,
+          "directRenderMs": 303.28,
           "toolPng": {
             "bytes": 166873,
             "width": 1712,
@@ -133,10 +133,10 @@
           "directSvgTokens": 2682,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 782.24,
+          "toolRenderMs": 809.15,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 404.72,
+          "directRenderMs": 399.14,
           "toolPng": {
             "bytes": 311509,
             "width": 3887,
@@ -157,15 +157,15 @@
           "directSvgTokens": 2167,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 666.36,
+          "toolRenderMs": 701.77,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 356.15,
+          "directRenderMs": 364.88,
           "toolPng": {
-            "bytes": 209015,
-            "width": 1404,
+            "bytes": 209011,
+            "width": 1437,
             "height": 3347,
-            "sha256": "d42d7e7e25d8af66987439f6b02941440c1c2d9aab6732f92b0e9bee1124184b"
+            "sha256": "af62f4d61261940fb93f010d01928226e6a62a3025983923276ca12cb539d303"
           },
           "directPng": {
             "bytes": 159950,
@@ -181,10 +181,10 @@
           "directSvgTokens": 1405,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 448.57,
+          "toolRenderMs": 447.78,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 301.06,
+          "directRenderMs": 297.17,
           "toolPng": {
             "bytes": 173923,
             "width": 1590,
@@ -219,10 +219,10 @@
           "directSvgTokens": 2902,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 845.34,
+          "toolRenderMs": 851.16,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 421.56,
+          "directRenderMs": 405.24,
           "toolPng": {
             "bytes": 339598,
             "width": 4098,
@@ -243,10 +243,10 @@
           "directSvgTokens": 2611,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 730.99,
+          "toolRenderMs": 730.17,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 396,
+          "directRenderMs": 409.84,
           "toolPng": {
             "bytes": 243974,
             "width": 974,
@@ -267,10 +267,10 @@
           "directSvgTokens": 2002,
           "toolCommandTokens": 25,
           "toolResponseTokens": 18,
-          "toolRenderMs": 503.94,
+          "toolRenderMs": 509.31,
           "directCommandTokens": 21,
           "directResponseTokens": 5,
-          "directRenderMs": 352.67,
+          "directRenderMs": 357.32,
           "toolPng": {
             "bytes": 258898,
             "width": 1590,
@@ -302,8 +302,8 @@
     "directCompleteObservedTextTokens": 17855,
     "savingsPercent": 70.1,
     "medianCliRenderMs": {
-      "tool": 640.05,
-      "directRasterizer": 354.41
+      "tool": 652.15,
+      "directRasterizer": 361.1
     },
     "note": "Mede a diferença entre os atuais artefatos corrigidos se cada rota os emitisse numa única passada; a fase seguinte inclui o custo conservador de retrabalho."
   },

@@ -68,7 +68,7 @@ test('wrap preserves long tokens and accented text', () => {
   assert.equal(token.join(''), 'abcdefghijkWWWWW');
   for (const line of token) assert.ok(textWidth(line, 10) <= 30);
 });
-for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
+for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'catalogo-tecnologias', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
   const model = JSON.parse(await readFile(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
   const first = await render(model), second = await render(model);
   assert.deepEqual(first.png, second.png);
@@ -111,7 +111,7 @@ for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias
     assert.ok(first.svg.includes(`M${origin.x + p.x},${origin.y + p.y + header}`));
   }
 });
-test('horizontal default, vertical alternative, semantic symbols and closed local icon catalog', async () => {
+test('horizontal default, vertical alternative, semantic symbols and indexed local icon catalog', async () => {
   const model = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
   const horizontal = await render(model), vertical = await render({ ...model, direction: 'vertical' });
   assert.ok(horizontal.graph.width > horizontal.graph.height);
@@ -126,6 +126,19 @@ test('horizontal default, vertical alternative, semantic symbols and closed loca
   legacy.instances[0].technology = 'Azure Vue RabbitMQ';
   const plain = await render(legacy);
   assert.ok(!plain.svg.includes('azure-original'), 'no technology inferred from prose');
+});
+test('expanded brand and cloud service marks are embedded from the offline catalog', async () => {
+  const model = JSON.parse(await readFile(new URL('../examples/catalogo-tecnologias.json', import.meta.url), 'utf8'));
+  const { svg } = await render(model);
+  for (const marker of ['Vue.js', 'ASP.NET Core', 'Azure Service Bus', 'SQL Database', 'Redis']) assert.ok(svg.includes(marker), marker);
+  assert.ok(svg.includes('azure-service-azure-service-bus'), 'Azure service icon is embedded');
+  assert.ok(svg.includes('<title>Redis</title>'), 'Devicon logo is embedded');
+  const aws = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));
+  aws.instances[0].role = 'queue';
+  aws.instances[0].technology = 'Amazon SQS';
+  aws.instances[0].icons = ['aws-simple-queue-service'];
+  const awsSvg = (await render(aws)).svg;
+  assert.ok(awsSvg.includes('<title>Simple Queue Service</title>'), 'AWS service mark is embedded');
 });
 test('XML metacharacters stay text; no SVG injection', async () => {
   const model = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));

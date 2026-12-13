@@ -18,11 +18,11 @@ export function label(value) {
   const lines = umlWrap(value, 180, 14);
   return [{ text: lines.join('\n'), width: Math.max(...lines.map(line => umlWidth(line, 14))) + 12, height: lines.length * 19 + 12 }];
 }
-export async function layoutGraph(children, edges, direction) {
+export async function layoutGraph(children, edges, direction, padding = {}) {
   const graph = await new ELK().layout({ id: '$root', children, edges, layoutOptions: {
     'elk.algorithm': 'layered', 'elk.direction': direction === 'vertical' ? 'DOWN' : 'RIGHT',
     'elk.edgeRouting': 'ORTHOGONAL', 'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
-    'elk.padding': '[top=24,left=24,bottom=24,right=24]', 'elk.spacing.nodeNode': '40',
+    'elk.padding': `[top=24,left=24,bottom=${padding.bottom ?? 24},right=${padding.right ?? 24}]`, 'elk.spacing.nodeNode': '40',
     'elk.layered.spacing.nodeNodeBetweenLayers': '60', 'elk.spacing.edgeNode': '24',
     'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
     'elk.layered.considerModelOrder.groupModelOrder.cbGroupOrderStrategy': 'MODEL_ORDER',
@@ -57,56 +57,77 @@ function feedbackIndices(nodes, flows) {
   for (const node of nodes) if (colors.get(node.id) === 0) visit(node.id);
   return feedback;
 }
-function feedbackRoutes(model, boxes, indices, graph, partitions, direction) {
-  if (!indices.size) return { strokes: '', labels: '' };
-  const flows = model.flows;
-  const nodeBoxes = model.nodes.map(node => boxes.get(node.id));
-  const strokes = [], labels = [];
-  if (direction === 'vertical') {
-    const maxX = Math.max(...nodeBoxes.map(box => box.x + box.width));
-    let channelX = maxX + 32, widestLabel = 0;
-    for (const index of indices) {
-      const flow = flows[index], source = boxes.get(flow.from), target = boxes.get(flow.to);
-      const start = { x: source.x + source.width, y: source.y + source.height / 2 };
-      const end = { x: target.x + target.width, y: target.y + target.height / 2 };
-      const points = [start, { x: channelX, y: start.y }, { x: channelX, y: end.y }, end];
-      strokes.push(`<path data-feedback-flow="${flow.from}->${flow.to}" d="${points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ')}" fill="none" stroke="#526b7e" stroke-width="1.6"/><path data-feedback-arrow="${flow.from}->${flow.to}" d="${arrowHead(points)}" fill="none" stroke="#526b7e" stroke-width="1.6"/>`);
-      const value = [flow.guard ? `[${flow.guard}]` : '', flow.label].filter(Boolean).join('\n');
-      const entries = label(value);
-      if (entries.length) {
-        const entry = entries[0], x = channelX + 8, y = (start.y + end.y - entry.height) / 2;
-        labels.push(`<rect x="${x}" y="${y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), x + 6, y + 19, 14, true)}`);
-        widestLabel = Math.max(widestLabel, entry.width);
-      }
-      channelX += 26;
-    }
-    graph.width = Math.max(graph.width, channelX + widestLabel + 24);
-    for (const part of partitions) {
-      if (!part.logical) {
-        const box = boxes.get(part.id);
-        box.width = Math.max(box.width, graph.width - box.x - 16);
-      }
-    }
-  } else {
-    const maxY = Math.max(...nodeBoxes.map(box => box.y + box.height));
-    const channelY = maxY + 38;
-    for (const index of indices) {
-      const flow = flows[index], source = boxes.get(flow.from), target = boxes.get(flow.to);
-      const start = { x: source.x + source.width / 2, y: source.y + source.height };
-      const end = { x: target.x + target.width / 2, y: target.y + target.height };
-      const points = [start, { x: start.x, y: channelY }, { x: end.x, y: channelY }, end];
-      strokes.push(`<path data-feedback-flow="${flow.from}->${flow.to}" d="${points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ')}" fill="none" stroke="#526b7e" stroke-width="1.6"/><path data-feedback-arrow="${flow.from}->${flow.to}" d="${arrowHead(points)}" fill="none" stroke="#526b7e" stroke-width="1.6"/>`);
-      const value = [flow.guard ? `[${flow.guard}]` : '', flow.label].filter(Boolean).join('\n');
-      const entries = label(value);
-      if (entries.length) {
-        const entry = entries[0], x = (start.x + end.x - entry.width) / 2, y = channelY + 8;
-        labels.push(`<rect x="${x}" y="${y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), x + 6, y + 19, 14, true)}`);
-        graph.height = Math.max(graph.height, y + entry.height + 24);
-      }
-    }
-    graph.height = Math.max(graph.height, channelY + 30);
+function feedbackLayout(model, indices, direction) {
+  const nodes = new Map(model.nodes.map(node => [node.id, node])), containers = new Map(), reserves = new Map();
+  for (const index of indices) {
+    const flow = model.flows[index], from = nodes.get(flow.from), to = nodes.get(flow.to);
+    const container = from.group && from.group === to.group ? from.group : null;
+    const entry = label([flow.guard ? `[${flow.guard}]` : '', flow.label].filter(Boolean).join('\n'))[0] ?? null;
+    const step = direction === 'vertical' ? Math.max(26, (entry?.width ?? 0) + 24) : Math.max(28, (entry?.height ?? 0) + 16);
+    if (!containers.has(container)) containers.set(container, []);
+    containers.get(container).push({ index, entry, step });
+    reserves.set(container, (reserves.get(container) ?? (direction === 'vertical' ? 32 : 36)) + step);
   }
-  return { strokes: strokes.join(''), labels: labels.join('') };
+  return { containers, reserves };
+}
+function feedbackRoutes(model, boxes, feedback, graph, direction, partitions) {
+  if (!feedback.containers.size) return { strokes: '', labels: '', routes: [] };
+  const strokes = [], labels = [], routes = [];
+  for (const [container, entries] of feedback.containers) {
+    const containerNodes = model.nodes.filter(node => container === null || node.group === container).map(node => boxes.get(node.id));
+    const containerBox = container === null ? { x: 0, y: 0, width: graph.width, height: graph.height } : boxes.get(container);
+    const lanePrefix = container === null ? '$lane-u-' : `$lane-g-${container.length}-${container}-`;
+    const boundedParts = partitions.filter(part => container === null
+      ? (part.logical || !model.groups?.length || part.id.startsWith('$lane-u-'))
+      : !part.logical && part.id.startsWith(lanePrefix));
+    const routeBounds = boundedParts.map(part => boxes.get(part.id)).filter(Boolean);
+    const rightEdge = Math.max(...(routeBounds.length ? routeBounds : containerNodes).map(box => box.x + box.width));
+    const bottomEdge = Math.max(...(routeBounds.length ? routeBounds : containerNodes).map(box => box.y + box.height));
+    if (direction === 'vertical') {
+      let channelX = rightEdge + 16;
+      for (const { index, entry, step } of entries) {
+        const flow = model.flows[index], source = boxes.get(flow.from), target = boxes.get(flow.to);
+        const start = { x: source.x + source.width, y: source.y + source.height / 2 };
+        const end = { x: target.x + target.width, y: target.y + target.height / 2 };
+        const points = [start, { x: channelX, y: start.y }, { x: channelX, y: end.y }, end];
+        strokes.push(`<path data-feedback-flow="${flow.from}->${flow.to}" data-feedback-index="${index}" d="${points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ')}" fill="none" stroke="#526b7e" stroke-width="1.6"/><path data-feedback-arrow="${flow.from}->${flow.to}" d="${arrowHead(points)}" fill="none" stroke="#526b7e" stroke-width="1.6"/>`);
+        let labelBox = null;
+        if (entry) {
+          labelBox = { x: channelX + 8, y: (start.y + end.y - entry.height) / 2, width: entry.width, height: entry.height };
+          labels.push(`<g data-feedback-label="${index}"><rect x="${labelBox.x}" y="${labelBox.y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), labelBox.x + 6, labelBox.y + 19, 14, true)}</g>`);
+        }
+        routes.push({ index, from: flow.from, to: flow.to, container, points, channel: channelX, labelBox });
+        channelX += step;
+      }
+      if (entries.length) {
+        const last = routes.at(-1), right = Math.max(last.channel + 8, last.labelBox ? last.labelBox.x + last.labelBox.width : 0);
+        if (container !== null && right > containerBox.x + containerBox.width - 12) throw new InputError('Espaço de retorno excede o grupo; reduza as guardas ou divida o escopo.');
+        if (container === null) graph.width = Math.max(graph.width, right + 24);
+      }
+    } else {
+      let channelY = bottomEdge + 20;
+      for (const { index, entry, step } of entries) {
+        const flow = model.flows[index], source = boxes.get(flow.from), target = boxes.get(flow.to);
+        const start = { x: source.x + source.width / 2, y: source.y + source.height };
+        const end = { x: target.x + target.width / 2, y: target.y + target.height };
+        const points = [start, { x: start.x, y: channelY }, { x: end.x, y: channelY }, end];
+        strokes.push(`<path data-feedback-flow="${flow.from}->${flow.to}" data-feedback-index="${index}" d="${points.map((point, i) => `${i ? 'L' : 'M'}${point.x},${point.y}`).join(' ')}" fill="none" stroke="#526b7e" stroke-width="1.6"/><path data-feedback-arrow="${flow.from}->${flow.to}" d="${arrowHead(points)}" fill="none" stroke="#526b7e" stroke-width="1.6"/>`);
+        let labelBox = null;
+        if (entry) {
+          labelBox = { x: (start.x + end.x - entry.width) / 2, y: channelY + 8, width: entry.width, height: entry.height };
+          labels.push(`<g data-feedback-label="${index}"><rect x="${labelBox.x}" y="${labelBox.y}" width="${entry.width}" height="${entry.height}" rx="4" fill="white"/>${text(entry.text.split('\n'), labelBox.x + 6, labelBox.y + 19, 14, true)}</g>`);
+        }
+        routes.push({ index, from: flow.from, to: flow.to, container, points, channel: channelY, labelBox });
+        channelY += step;
+      }
+      if (entries.length) {
+        const last = routes.at(-1), bottom = Math.max(last.channel + 24, last.labelBox ? last.labelBox.y + last.labelBox.height : 0);
+        if (container !== null && bottom > containerBox.y + containerBox.height - 12) throw new InputError('Espaço de retorno excede o grupo; reduza o número de ciclos ou divida o escopo.');
+        if (container === null) graph.height = Math.max(graph.height, bottom + 24);
+      }
+    }
+  }
+  return { strokes: strokes.join(''), labels: labels.join(''), routes };
 }
 // Project a rectangular ELK endpoint onto the actual ellipse/diamond boundary,
 // preserving the axis of the adjacent segment.
@@ -166,6 +187,7 @@ export async function renderActivity(model) {
   const style = presentation(model), direction = model.direction ?? 'vertical';
   const data = new Map(model.nodes.map(n => [n.id, n]));
   const systems = new Map((model.systems ?? []).map(s => [s.id, s]));
+  const feedback = feedbackIndices(model.nodes, model.flows), feedbackPlan = feedbackLayout(model, feedback, direction);
   const make = node => {
     const marked = style.icons && Boolean(node.icon);
     const lines = umlWrap(node.name, node.type === 'decision' ? 120 : marked ? 184 : 212);
@@ -181,8 +203,10 @@ export async function renderActivity(model) {
   const partition = (id, name, items, logical, note = '') => {
     const lines = umlWrap(name, 244, 17), info = umlWrap(note, 244, 12, false);
     const top = 38 + lines.length * 22 + info.length * 17;
+    const reserve = logical ? feedbackPlan.reserves.get(id) ?? 0 : 0;
+    const right = 24 + (direction === 'vertical' ? reserve : 0), bottom = 24 + (direction === 'horizontal' ? reserve : 0);
     partitions.push({ id, lines, info, logical, headerHeight: 22 + lines.length * 22 + info.length * 17 });
-    return { id, children: items, layoutOptions: { 'elk.padding': `[top=${top},left=24,bottom=24,right=24]`, 'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})` } };
+    return { id, children: items, layoutOptions: { 'elk.padding': `[top=${top},left=24,bottom=${bottom},right=${right}]`, 'elk.nodeSize.constraints': 'MINIMUM_SIZE', 'elk.nodeSize.minimum': direction === 'vertical' ? `(${top + 52},292)` : `(292,${top + 52})` } };
   };
   const laneNodes = (nodes, groupId) => model.lanes?.length ? model.lanes.filter(lane => nodes.some(n => n.lane === lane.id)).map(lane => {
     const id = groupId === undefined ? lane.id : groupId === null
@@ -195,10 +219,11 @@ export async function renderActivity(model) {
     children = model.groups.map(g => partition(g.id, g.name, laneNodes(model.nodes.filter(n => n.group === g.id), g.id), true, [groupLabel(g), g.status, g.description].filter(Boolean).join(' · ')));
     children.push(...laneNodes(model.nodes.filter(n => !n.group), null));
   } else children = laneNodes(model.nodes);
-  const feedback = feedbackIndices(model.nodes, model.flows);
   const edges = model.flows.flatMap((f, i) => feedback.has(i) ? [] : [{ id: `$e${i}`, sources: [f.from], targets: [f.to], labels: label([f.guard ? `[${f.guard}]` : '', f.label].filter(Boolean).join('\n')) }]);
-  const graph = await layoutGraph(children, edges, direction), boxes = positions(graph);
-  const feedbackGraphics = feedbackRoutes(model, boxes, feedback, graph, partitions, direction);
+  const rootReserve = feedbackPlan.reserves.get(null) ?? 0;
+  const rootPadding = { right: 24 + (direction === 'vertical' ? rootReserve : 0), bottom: 24 + (direction === 'horizontal' ? rootReserve : 0) };
+  const graph = await layoutGraph(children, edges, direction, rootPadding), boxes = positions(graph);
+  const feedbackGraphics = feedbackRoutes(model, boxes, feedbackPlan, graph, direction, partitions);
   const background = [], shapes = [], headers = [];
   for (const [index, part] of [...partitions].sort((a,b) => Number(b.logical)-Number(a.logical)).entries()) {
     const [fill, headerFill, border] = style.theme === 'classic' ? ['#fff', '#f0f2f4', '#96a3af'] : part.logical ? ['#fafbfd', '#e8edf4', '#637b95'] : laneColors[index % laneColors.length];
@@ -221,5 +246,5 @@ export async function renderActivity(model) {
     shapes.push(`<g data-node="${n.id}" data-type="${n.type}">${shape}${marked ? glyph(n.icon, b.x + 14, titleCy - 11, stroke) : ''}${text(lines, cx + (marked ? 14 : 0), titleCy - (lines.length - 1) * 23 / 2 + 6, 18, true, true)}${systemMark(b.caption, b.x + 14, b.y + b.height - (b.caption?.height ?? 0), stroke, n.id)}</g>`);
   }
   const routes = paths(graph, boxes, data, model.flows);
-  return { ...image(model, graph, background.join('') + routes.strokes + feedbackGraphics.strokes + shapes.join('') + headers.join('') + routes.labels + feedbackGraphics.labels, 'UML · DIAGRAMA DE ATIVIDADES', 'Nodiagranm · círculo cheio: início · alvo: fim da atividade · losango: decisão/merge · barra: fork/join · [texto]: guarda'), boxes, routes: routes.routes };
+  return { ...image(model, graph, background.join('') + routes.strokes + feedbackGraphics.strokes + shapes.join('') + headers.join('') + routes.labels + feedbackGraphics.labels, 'UML · DIAGRAMA DE ATIVIDADES', 'Nodiagranm · círculo cheio: início · alvo: fim da atividade · losango: decisão/merge · barra: fork/join · [texto]: guarda'), boxes, routes: routes.routes, feedbackRoutes: feedbackGraphics.routes };
 }
