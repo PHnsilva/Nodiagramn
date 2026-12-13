@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2350" height="1730" viewBox="0 0 2350 1730">
+<defs><marker id="dep" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1 9 5 1 9" fill="none" stroke="#29836d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#20364b}.title{font-size:32px;font-weight:700}.system{font-size:25px;font-weight:700;fill:#2877ca}.case{fill:#eef5fc;stroke:#2877ca;stroke-width:2.4}.caseName{font-size:20px;font-weight:700}.tech{font-size:14px;fill:#536b80}.assoc{fill:none;stroke:#60768b;stroke-width:1.8}.include{fill:none;stroke:#29836d;stroke-width:1.8;stroke-dasharray:7 5}.relLabel{font-size:15px;font-weight:700}.actor{font-size:20px;font-weight:700}</style>
+<rect width="100%" height="100%" fill="white"/><text class="title" x="40" y="52">Acessos Microsoft 365 · objetivos</text>
+<rect x="400" y="115" width="1800" height="1485" rx="16" fill="#f7fafc" stroke="#29836d" stroke-width="3"/><rect x="400" y="115" width="1800" height="76" rx="16" fill="#e8f4ef"/><path d="M400 175v16h1800v-16" fill="#e8f4ef"/><text class="system" x="445" y="165">Portal de provisionamento</text>
+<!-- Associations are separate from use-case dependencies. -->
+<path class="assoc" d="M258 333 700 240 M258 812 700 690 M258 830 700 840 M258 1385 700 1440"/>
+<!-- include relationships point to the required behavior. -->
+<path class="include" marker-end="url(#dep)" d="M1300 240H1400V390H1300"/><text class="relLabel" x="1410" y="320">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 240H1500V540H1300"/><text class="relLabel" x="1510" y="400">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 690H1600V990H1300"/><text class="relLabel" x="1610" y="850">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 690H1700V1140H1300"/><text class="relLabel" x="1710" y="930">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 690H1800V1290H1300"/><text class="relLabel" x="1810" y="1000">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 840H1900V1140H1300"/><text class="relLabel" x="1910" y="1000">«include»</text>
+<path class="include" marker-end="url(#dep)" d="M1300 840H2000V1290H1300"/><text class="relLabel" x="2010" y="1070">«include»</text>
+<!-- Hollow outline actors -->
+<g fill="none" stroke="#2877ca" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="205" cy="274" r="20"/><path d="M171 346v-26q0-11 19-15l5-6h20l5 6q19 4 19 15v26q-34 8-68 0z"/></g><text class="actor" x="205" y="390" text-anchor="middle">Funcionário</text>
+<g fill="none" stroke="#b87316" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="205" cy="779" r="20"/><path d="M171 851v-26q0-11 19-15l5-6h20l5 6q19 4 19 15v26q-34 8-68 0z"/></g><text class="actor" x="205" y="895" text-anchor="middle">Gestora</text>
+<g fill="none" stroke="#27734c" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="205" cy="1344" r="20"/><path d="M171 1416v-26q0-11 19-15l5-6h20l5 6q19 4 19 15v26q-34 8-68 0z"/></g><text class="actor" x="205" y="1460" text-anchor="middle">Operador de identidade</text>
+<!-- Vertical UML use-case column. Captions identify the system responsible. -->
+<g><ellipse class="case" cx="1000" cy="240" rx="300" ry="55"/><text class="caseName" x="1000" y="235" text-anchor="middle">Solicitar acesso</text><text class="tech" x="1000" y="260" text-anchor="middle">Portal Vue</text></g>
+<g><ellipse class="case" cx="1000" cy="390" rx="300" ry="55"/><text class="caseName" x="1000" y="385" text-anchor="middle">Autenticar pessoa</text><text class="tech" x="1000" y="410" text-anchor="middle">Microsoft Entra ID · externo</text></g>
+<g><ellipse class="case" cx="1000" cy="540" rx="300" ry="55"/><text class="caseName" x="1000" y="535" text-anchor="middle">Verificar política</text><text class="tech" x="1000" y="560" text-anchor="middle">Serviço de políticas</text></g>
+<g><ellipse class="case" cx="1000" cy="690" rx="300" ry="55"/><text class="caseName" x="1000" y="685" text-anchor="middle">Aprovar acesso</text><text class="tech" x="1000" y="710" text-anchor="middle">Portal Vue</text></g>
+<g><ellipse class="case" cx="1000" cy="840" rx="300" ry="55"/><text class="caseName" x="1000" y="835" text-anchor="middle">Recusar acesso</text><text class="tech" x="1000" y="860" text-anchor="middle">Portal Vue</text></g>
+<g><ellipse class="case" cx="1000" cy="990" rx="300" ry="55"/><text class="caseName" x="1000" y="985" text-anchor="middle">Provisionar grupo</text><text class="tech" x="1000" y="1010" text-anchor="middle">Microsoft Graph · externo</text></g>
+<g><ellipse class="case" cx="1000" cy="1140" rx="300" ry="55"/><text class="caseName" x="1000" y="1135" text-anchor="middle">Registrar resultado</text><text class="tech" x="1000" y="1160" text-anchor="middle">PostgreSQL</text></g>
+<g><ellipse class="case" cx="1000" cy="1290" rx="300" ry="55"/><text class="caseName" x="1000" y="1285" text-anchor="middle">Notificar funcionário</text><text class="tech" x="1000" y="1310" text-anchor="middle">Servidor SMTP · externo</text></g>
+<g><ellipse class="case" cx="1000" cy="1440" rx="300" ry="55"/><text class="caseName" x="1000" y="1435" text-anchor="middle">Reenviar tarefa falha</text><text class="tech" x="1000" y="1460" text-anchor="middle">Worker de identidade</text></g>
+<text class="tech" x="40" y="1680">«include»: comportamento obrigatório incluído pelo caso de origem.</text>
+</svg>

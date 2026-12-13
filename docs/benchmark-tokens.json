@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-13T00:01:11.445Z",
+  "measuredAt": "2026-12-13T04:36:13.393Z",
   "tokenizer": {
     "package": "gpt-tokenizer",
     "version": "4.1.2",
@@ -30,8 +30,8 @@
         "inputTokens": 1858,
         "generatedTokens": 1838,
         "toolCallTokens": 42,
-        "toolResultTokens": 53,
-        "totalTokens": 3791,
+        "toolResultTokens": 54,
+        "totalTokens": 3792,
         "inputBytes": 6652,
         "outputBytes": 6526,
         "sourceJsonBytes": 6460,
@@ -57,7 +57,7 @@
         "previewTextTokens": 179,
         "outputPngBytes": 522906
       },
-      "tokenSavingsPercent": 56.5,
+      "tokenSavingsPercent": 56.51,
       "note": "delta menor neste caso",
       "sensitivityCase": false
     },
@@ -68,8 +68,8 @@
         "inputTokens": 1512,
         "generatedTokens": 1484,
         "toolCallTokens": 42,
-        "toolResultTokens": 50,
-        "totalTokens": 3088,
+        "toolResultTokens": 51,
+        "totalTokens": 3089,
         "inputBytes": 5177,
         "outputBytes": 5013,
         "sourceJsonBytes": 4985,
@@ -106,8 +106,8 @@
         "inputTokens": 2213,
         "generatedTokens": 2179,
         "toolCallTokens": 42,
-        "toolResultTokens": 50,
-        "totalTokens": 4484,
+        "toolResultTokens": 51,
+        "totalTokens": 4485,
         "inputBytes": 7234,
         "outputBytes": 7056,
         "sourceJsonBytes": 7042,
@@ -133,7 +133,7 @@
         "previewTextTokens": 125,
         "outputPngBytes": 285991
       },
-      "tokenSavingsPercent": 64.52,
+      "tokenSavingsPercent": 64.53,
       "note": "delta menor neste caso",
       "sensitivityCase": false
     },
@@ -144,8 +144,8 @@
         "inputTokens": 1688,
         "generatedTokens": 1654,
         "toolCallTokens": 42,
-        "toolResultTokens": 52,
-        "totalTokens": 3436,
+        "toolResultTokens": 53,
+        "totalTokens": 3437,
         "inputBytes": 5666,
         "outputBytes": 5486,
         "sourceJsonBytes": 5474,
@@ -171,7 +171,7 @@
         "previewTextTokens": 96,
         "outputPngBytes": 549939
       },
-      "tokenSavingsPercent": 68.51,
+      "tokenSavingsPercent": 68.52,
       "note": "delta menor neste caso",
       "sensitivityCase": false
     },
@@ -182,8 +182,8 @@
         "inputTokens": 1512,
         "generatedTokens": 1484,
         "toolCallTokens": 42,
-        "toolResultTokens": 54,
-        "totalTokens": 3092,
+        "toolResultTokens": 55,
+        "totalTokens": 3093,
         "inputBytes": 5177,
         "outputBytes": 5013,
         "sourceJsonBytes": 4985,
@@ -209,21 +209,36 @@
         "previewTextTokens": 112,
         "outputPngBytes": 399615
       },
-      "tokenSavingsPercent": -39.23,
+      "tokenSavingsPercent": -39.19,
       "note": "delta não economiza tokens neste caso",
       "sensitivityCase": true
     }
   ],
   "aggregate": {
-    "fullTokens": 17891,
+    "fullTokens": 17896,
     "incrementalTokens": 9430,
-    "savingsPercent": 47.29,
+    "savingsPercent": 47.31,
     "allCasesSave": false,
     "atLeast50PercentInAllCases": false,
+    "recommendedContexts": {
+      "count": 4,
+      "fullTokens": 14803,
+      "incrementalTokens": 5125,
+      "savingsPercent": 65.38,
+      "allSave": true,
+      "allAtLeast50Percent": true
+    },
     "primaryFourContextTokens": {
-      "full": 14799,
+      "full": 14803,
       "incremental": 5125,
-      "savingsPercent": 65.37
-    }
+      "savingsPercent": 65.38
+    },
+    "diagnosticSensitivityCases": [
+      {
+        "id": "modulo-processo-contexto-amplo",
+        "tokenSavingsPercent": -39.19,
+        "note": "delta não economiza tokens neste caso"
+      }
+    ]
   }
 }

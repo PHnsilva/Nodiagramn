@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="2700" viewBox="0 0 1600 2700">
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#526b82" stroke-width="1.8"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17344f}.title{font-size:34px;font-weight:700}.sub{font-size:19px;fill:#5b7187}.lane1{fill:#eef4ff;stroke:#6787b4;stroke-width:2}.lane2{fill:#fff5e7;stroke:#c39754;stroke-width:2}.lane3{fill:#f5f0fb;stroke:#8065a8;stroke-width:2}.lane4{fill:#eef8f3;stroke:#5c9b7d;stroke-width:2}.lane5{fill:#f1f7fa;stroke:#61869a;stroke-width:2}.head{font-size:23px;font-weight:700}.card{fill:#eff6ff;stroke:#2878d0;stroke-width:3}.queue{fill:#fff5e8;stroke:#eb7a14;stroke-width:3}.alert{fill:#fff0ed;stroke:#ca4c37;stroke-width:3}.ok{fill:#eaf8fb;stroke:#2790a1;stroke-width:3}.decision{fill:#fff6e8;stroke:#be7b20;stroke-width:3}.edge{fill:none;stroke:#526b82;stroke-width:2.5;marker-end:url(#a)}.label{font-size:17px;font-weight:700;fill:#286bb2}.detail{font-size:16px;fill:#52677d}.node{font-size:22px;font-weight:700}.actor{fill:#7652a5}</style>
+<rect width="1600" height="2700" fill="#fff"/><text class="title" x="48" y="56">Acessos Microsoft 365 · aprovação</text><text class="sub" x="50" y="88">Autenticar, verificar política, auditar a decisão e confirmar o provisionamento.</text>
+<rect class="lane1" x="50" y="130" width="1500" height="400"/><text class="head" x="78" y="174">Funcionário</text>
+<rect class="lane2" x="50" y="550" width="1500" height="180"/><text class="head" x="78" y="594">API</text>
+<rect class="lane3" x="50" y="750" width="1500" height="290"/><text class="head" x="78" y="794">Políticas</text>
+<rect class="lane4" x="50" y="1060" width="1500" height="320"/><text class="head" x="78" y="1104">Gestora</text>
+<rect class="lane5" x="50" y="1400" width="1500" height="1180"/><text class="head" x="78" y="1444">Provisionamento e auditoria</text>
+<!-- fluxo de controle -->
+<path class="edge" d="M800 225V250"/><path class="edge" d="M800 345V380"/><path class="edge" d="M800 465V590"/><path class="edge" d="M800 685V800"/><path class="edge" d="M800 890V920"/>
+<path class="edge" d="M750 1040V1110"/><path class="edge" d="M750 1205V1240"/>
+<path class="edge" d="M650 1290H450V1520H550"/><path class="edge" d="M850 1290H1100V1480"/>
+<path class="edge" d="M750 970H400V1520H550"/>
+<path class="edge" d="M400 1575V1640"/><path class="edge" d="M1100 1575V1610"/><path class="edge" d="M1100 1705V1740"/><path class="edge" d="M1100 1835V1870"/><path class="edge" d="M1100 1965V1990"/>
+<path class="edge" d="M1000 2070V2150H1050V2180"/><path class="edge" d="M1200 2070V2135H1150V2180"/>
+<path class="edge" d="M1100 2275V2310"/><path class="edge" d="M1100 2405V2470"/><path class="edge" d="M400 1735V2470H1080"/><path class="edge" d="M1100 2510V2550"/>
+<text class="label" x="820" y="1077">[permitido]</text><text class="label" x="480" y="1350">[recusado]</text><text class="label" x="890" y="1360">[aprovado]</text><text class="label" x="910" y="2114">[confirmado]</text><text class="label" x="1215" y="2110">[falhou]</text>
+<text class="label" x="230" y="1350">[não permitido]</text>
+<!-- autenticação e pedido -->
+<circle class="actor" cx="800" cy="210" r="15"/><rect class="card" x="610" y="250" width="380" height="95" rx="17"/><text class="node" x="800" y="291" text-anchor="middle">Autenticar</text><text class="detail" x="800" y="323" text-anchor="middle">Microsoft Entra ID · externo</text>
+<rect class="card" x="610" y="380" width="380" height="85" rx="17"/><text class="node" x="800" y="416" text-anchor="middle">Solicitar grupo</text><text class="detail" x="800" y="446" text-anchor="middle">Portal Vue</text>
+<rect class="card" x="610" y="590" width="380" height="95" rx="17"/><text class="node" x="800" y="631" text-anchor="middle">Registrar pedido</text><text class="detail" x="800" y="663" text-anchor="middle">PostgreSQL</text>
+<!-- regra e decisão gerencial -->
+<rect class="card" x="610" y="800" width="380" height="90" rx="17"/><text class="node" x="800" y="837" text-anchor="middle">Verificar política</text><text class="detail" x="800" y="868" text-anchor="middle">Serviço de políticas</text>
+<path class="decision" d="M800 920L920 970L800 1020L680 970Z"/><text class="node" x="800" y="978" text-anchor="middle">Grupo permitido?</text>
+<rect class="card" x="610" y="1110" width="280" height="95" rx="17"/><text class="node" x="750" y="1151" text-anchor="middle">Analisar pedido</text><text class="detail" x="750" y="1183" text-anchor="middle">Gestora</text>
+<path class="decision" d="M750 1240L850 1290L750 1340L650 1290Z"/><text class="node" x="750" y="1298" text-anchor="middle">Aprovado?</text>
+<!-- recusa e aprovação -->
+<rect class="alert" x="250" y="1480" width="300" height="95" rx="17"/><text class="node" x="400" y="1521" text-anchor="middle">Registrar recusa</text><text class="detail" x="400" y="1553" text-anchor="middle">Auditoria PostgreSQL</text>
+<rect class="alert" x="250" y="1640" width="300" height="95" rx="17"/><text class="node" x="400" y="1681" text-anchor="middle">Comunicar recusa</text><text class="detail" x="400" y="1713" text-anchor="middle">Servidor SMTP · externo</text>
+<rect class="card" x="950" y="1480" width="300" height="95" rx="17"/><text class="node" x="1100" y="1521" text-anchor="middle">Registrar aprovação</text><text class="detail" x="1100" y="1553" text-anchor="middle">Auditoria PostgreSQL</text>
+<rect class="queue" x="950" y="1610" width="300" height="95" rx="30"/><text class="node" x="1100" y="1651" text-anchor="middle">Publicar comando</text><text class="detail" x="1100" y="1683" text-anchor="middle">RabbitMQ</text>
+<rect class="card" x="950" y="1740" width="300" height="95" rx="17"/><text class="node" x="1100" y="1781" text-anchor="middle">Processar comando</text><text class="detail" x="1100" y="1813" text-anchor="middle">Worker Node.js</text>
+<rect class="card" x="950" y="1870" width="300" height="95" rx="17"/><text class="node" x="1100" y="1911" text-anchor="middle">Provisionar grupo</text><text class="detail" x="1100" y="1943" text-anchor="middle">Microsoft Graph · externo</text>
+<path class="decision" d="M1100 1990L1200 2040L1100 2090L1000 2040Z"/><text class="node" x="1100" y="2048" text-anchor="middle">Graph confirmou?</text>
+<rect class="card" x="950" y="2180" width="300" height="95" rx="17"/><text class="node" x="1100" y="2221" text-anchor="middle">Registrar resultado</text><text class="detail" x="1100" y="2253" text-anchor="middle">Auditoria PostgreSQL</text>
+<rect class="ok" x="950" y="2310" width="300" height="95" rx="17"/><text class="node" x="1100" y="2351" text-anchor="middle">Notificar resultado</text><text class="detail" x="1100" y="2383" text-anchor="middle">Servidor SMTP · externo</text>
+<path class="decision" d="M1100 2470L1120 2490L1100 2510L1080 2490Z"/><circle cx="1100" cy="2570" r="17" fill="white" stroke="#20364b" stroke-width="3"/><circle cx="1100" cy="2570" r="10" fill="#20364b"/>
+<text class="detail" x="50" y="2660">A decisão é auditada; o acesso só é dado após confirmação do Microsoft Graph.</text>
+</svg>

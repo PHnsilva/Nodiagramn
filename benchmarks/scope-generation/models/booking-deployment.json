@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "Ateliê Comunitário · implantação",
+  "summary": "Monólito modular proposto para reservas de ferramentas.",
+  "environment": "Produção proposta · cenário sintético",
+  "nodes": [
+    { "id": "vm", "name": "VM Linux única", "technology": "VPS", "status": "proposto" }
+  ],
+  "instances": [
+    { "id": "app", "parent": "vm", "kind": "container", "role": "web", "name": "Portal e API", "responsibility": "Consulta disponibilidade e administra reservas.", "technology": "Vue.js + Node.js", "icons": ["vue"], "status": "proposto" },
+    { "id": "db", "parent": "vm", "kind": "container", "role": "database", "name": "Reservas", "responsibility": "Armazena solicitações e decisões.", "technology": "PostgreSQL", "icons": ["postgresql"], "status": "proposto" }
+  ],
+  "externals": [
+    { "id": "smtp", "name": "Servidor SMTP", "responsibility": "Entrega avisos de decisão.", "technology": "SMTP" }
+  ],
+  "people": [
+    { "id": "member", "name": "Associado", "responsibility": "Consulta e solicita reservas.", "role": "user" },
+    { "id": "coordinator", "name": "Coordenador", "responsibility": "Aprova ou recusa solicitações.", "role": "user" }
+  ],
+  "relationships": [
+    { "from": "member", "to": "app", "label": "HTTPS · solicita reserva" },
+    { "from": "coordinator", "to": "app", "label": "HTTPS · decide pedido" },
+    { "from": "app", "to": "db", "label": "SQL · grava decisão" },
+    { "from": "app", "to": "smtp", "label": "SMTP · envia aviso" }
+  ]
+}

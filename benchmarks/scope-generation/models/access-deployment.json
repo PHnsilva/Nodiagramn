@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "title": "Acessos Microsoft 365 · implantação",
+  "summary": "A aprovação inicia o provisionamento assíncrono; a conclusão é confirmada pelo worker.",
+  "environment": "Azure · proposta sintética",
+  "nodes": [
+    { "id": "azure", "name": "Microsoft Azure", "role": "hosting", "technology": "Cloud", "icons": ["azure"], "status": "proposto" },
+    { "id": "runtime", "parent": "azure", "name": "Serviços", "technology": "Contêineres" },
+    { "id": "data", "parent": "azure", "name": "Persistência e mensageria" }
+  ],
+  "instances": [
+    { "id": "portal", "parent": "runtime", "kind": "container", "role": "web", "name": "Portal de acesso", "responsibility": "Recebe pedidos e mostra resultados.", "technology": "Vue.js", "icons": ["vue"] },
+    { "id": "api", "parent": "runtime", "kind": "container", "name": "API", "responsibility": "Registra e consulta solicitações.", "technology": "Node.js" },
+    { "id": "policy", "parent": "runtime", "kind": "container", "name": "Políticas", "responsibility": "Verifica grupos permitidos.", "technology": "Node.js" },
+    { "id": "worker", "parent": "runtime", "kind": "container", "name": "Provisionador", "responsibility": "Executa pedidos aprovados e confirma o resultado.", "technology": "Node.js" },
+    { "id": "queue", "parent": "data", "kind": "container", "role": "queue", "name": "Comandos", "responsibility": "Transporta tarefas de provisionamento.", "technology": "RabbitMQ", "icons": ["rabbitmq"] },
+    { "id": "audit", "parent": "data", "kind": "container", "role": "database", "name": "Pedidos e auditoria", "responsibility": "Armazena decisões e resultados.", "technology": "PostgreSQL", "icons": ["postgresql"] }
+  ],
+  "externals": [
+    { "id": "entra", "name": "Microsoft Entra ID", "responsibility": "Autentica funcionários." },
+    { "id": "graph", "name": "Microsoft Graph", "responsibility": "Provisiona grupos Microsoft 365." },
+    { "id": "smtp", "name": "Servidor SMTP", "responsibility": "Entrega notificações." }
+  ],
+  "people": [
+    { "id": "employee", "name": "Funcionário", "responsibility": "Solicita acesso.", "role": "user" },
+    { "id": "manager", "name": "Gestora", "responsibility": "Aprova ou recusa.", "role": "user" },
+    { "id": "operator", "name": "Operador de identidade", "responsibility": "Reenvia tarefa falha.", "role": "user" }
+  ],
+  "relationships": [
+    { "from": "employee", "to": "portal", "label": "HTTPS · solicita acesso" },
+    { "from": "manager", "to": "portal", "label": "HTTPS · decide pedido" },
+    { "from": "operator", "to": "portal", "label": "HTTPS · reenvia falha" },
+    { "from": "portal", "to": "entra", "label": "OIDC · autentica" },
+    { "from": "portal", "to": "api", "label": "HTTPS · registra pedido" },
+    { "from": "api", "to": "policy", "label": "HTTPS · verifica grupo" },
+    { "from": "api", "to": "audit", "label": "SQL · guarda pedido" },
+    { "from": "api", "to": "queue", "label": "AMQP · publica aprovação" },
+    { "from": "queue", "to": "worker", "label": "AMQP · entrega comando" },
+    { "from": "worker", "to": "graph", "label": "HTTPS · provisiona" },
+    { "from": "worker", "to": "audit", "label": "SQL · registra resultado" },
+    { "from": "worker", "to": "smtp", "label": "SMTP · notifica conclusão" }
+  ]
+}

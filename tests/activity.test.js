@@ -76,6 +76,31 @@ test('activity allows retry cycles and no lanes; validates empty lanes and contr
   assert.throws(() => validate(main), /raia vazia/u);
 });
 
+test('vertical retry cycle routes outside the lanes with a correctly directed arrow', async () => {
+  const source = { version: 1, diagram: 'activity', title: 'Retentativa', direction: 'vertical', lanes: [{ id: 'worker', name: 'Worker' }], nodes: [
+    { id: 'start', type: 'initial', lane: 'worker' },
+    { id: 'process', type: 'action', name: 'Processar', lane: 'worker' },
+    { id: 'retry', type: 'decision', name: 'Tentar de novo?', lane: 'worker' },
+    { id: 'finish', type: 'final', lane: 'worker' }
+  ], flows: [
+    { from: 'start', to: 'process' }, { from: 'process', to: 'retry' },
+    { from: 'retry', to: 'process', guard: 'sim' }, { from: 'retry', to: 'finish', guard: 'não' }
+  ] };
+  const result = await render(source), sourceBox = result.boxes.get('retry'), targetBox = result.boxes.get('process');
+  assert.match(result.svg, /data-feedback-flow="retry->process"/u);
+  const flowPath = result.svg.match(/<path data-feedback-flow="retry->process" d="([^"]+)"/u)?.[1];
+  const arrowPath = result.svg.match(/<path data-feedback-arrow="retry->process" d="([^"]+)"/u)?.[1];
+  assert.ok(flowPath && arrowPath);
+  const points = [...flowPath.matchAll(/[ML]([\d.]+),([\d.]+)/gu)].map(match => ({ x: Number(match[1]), y: Number(match[2]) }));
+  const arrowTip = arrowPath.match(/L([\d.]+),([\d.]+) L[\d.]+,[\d.]+$/u);
+  assert.ok(arrowTip);
+  assert.ok(points.at(-1).x < points.at(-2).x, 'return flow approaches the target from the right');
+  assert.equal(Number(arrowTip[1]), targetBox.x + targetBox.width);
+  assert.equal(Number(arrowTip[2]), targetBox.y + targetBox.height / 2);
+  assert.ok(result.graph.width > sourceBox.x + sourceBox.width);
+  assert.ok(result.graph.width > targetBox.x + targetBox.width);
+});
+
 for (const direction of ['horizontal', 'vertical']) test(`activity geometry, real shapes and deterministic PNG: ${direction}`, async () => {
   const source = { ...model(), direction };
   const first = await render(source), second = await render(source);

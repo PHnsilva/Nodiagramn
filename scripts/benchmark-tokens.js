@@ -181,7 +181,16 @@ try {
       savingsPercent: Number(((fullTotal - incrementalTotal) / fullTotal * 100).toFixed(2)),
       allCasesSave: results.every(item => item.tokenSavingsPercent > 0),
       atLeast50PercentInAllCases: results.every(item => item.tokenSavingsPercent >= 50),
-      primaryFourContextTokens: { full: primaryFullTotal, incremental: primaryIncrementalTotal, savingsPercent: Number(((primaryFullTotal - primaryIncrementalTotal) / primaryFullTotal * 100).toFixed(2)) }
+      recommendedContexts: {
+        count: primaryResults.length,
+        fullTokens: primaryFullTotal,
+        incrementalTokens: primaryIncrementalTotal,
+        savingsPercent: Number(((primaryFullTotal - primaryIncrementalTotal) / primaryFullTotal * 100).toFixed(2)),
+        allSave: primaryResults.every(item => item.tokenSavingsPercent > 0),
+        allAtLeast50Percent: primaryResults.every(item => item.tokenSavingsPercent >= 50)
+      },
+      primaryFourContextTokens: { full: primaryFullTotal, incremental: primaryIncrementalTotal, savingsPercent: Number(((primaryFullTotal - primaryIncrementalTotal) / primaryFullTotal * 100).toFixed(2)) },
+      diagnosticSensitivityCases: results.filter(item => item.sensitivityCase).map(item => ({ id: item.id, tokenSavingsPercent: item.tokenSavingsPercent, note: item.note }))
     }
   };
   const output = resolve('docs/benchmark-tokens.json');
