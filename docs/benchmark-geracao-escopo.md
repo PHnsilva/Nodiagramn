@@ -12,16 +12,13 @@ Foram comparadas três arquiteturas sintéticas e oito PNGs, usando os mesmos es
 
 A Nodiagranm recebeu o JSON compacto e gerou os PNGs pela CLI. A rota sem a ferramenta exigiu que o agente escrevesse SVG completo, com formas, coordenadas, textos, atores e relações, e depois o rasterizasse localmente.
 
-| Medida | Nodiagranm | SVG manual |
-| --- | ---: | ---: |
-| Criação dos artefatos corrigidos em uma passada | 5.339 tokens | 17.855 tokens |
-| Diferença nessa passada | — | **70,10% a mais** |
-| Após incluir uma rodada conservadora de correção para os oito PNGs | 9.787 tokens | 26.317 tokens |
-| Diferença após essa rodada | — | **16.530 tokens a mais** |
-| Mais uma rodada integral projetada | 4.687 tokens adicionais | 17.176 tokens adicionais |
-| Diferença projetada por rodada integral | — | **12.489 tokens adicionais** |
+| Medida | Nodiagranm | SVG manual | Comparação |
+| --- | ---: | ---: | --- |
+| Uma passada com os artefatos corrigidos | 5.339 tokens | 17.855 tokens | Nodiagranm usa **70,10% menos** que SVG manual |
+| Totais após uma rodada conservadora de correção dos oito PNGs | 9.787 tokens | 26.317 tokens | Nodiagranm usa **62,81% menos**; SVG manual usa 16.530 tokens a mais |
+| Custo projetado de mais uma rodada integral | 4.687 tokens adicionais | 17.176 tokens adicionais | SVG manual custa 12.489 tokens a mais por rodada |
 
-O cenário principal aceita o resultado depois de uma correção. O custo de correção foi calculado como **reemissão integral** dos oito modelos ou SVGs, mais uma instrução de revisão por escopo e uma nova renderização por diagrama. Esse limite conservador cobra a mesma rodada nos dois caminhos e inclui a nova exportação. A rota direta continuou visualmente inferior após a rodada; não foi prolongada até igualar o acabamento da ferramenta.
+O teste registra uma rodada de retrabalho, sem considerar os caminhos visualmente equivalentes. O custo foi calculado como **reemissão integral** dos oito modelos ou SVGs, mais uma instrução de revisão por escopo e uma nova renderização por diagrama. Esse limite conservador cobra a mesma rodada nos dois caminhos e inclui a nova exportação. A rota direta continuou visualmente inferior após a rodada; não foi prolongada até igualar o acabamento da ferramenta.
 
 As contagens são tokens do texto observável com `gpt-tokenizer` 4.1.2 (`o200k_base`), não uso faturado do Codex. A execução registrada usou Node 24.22.3, Nodiagranm 0.2.0 e Resvg 2.6.2; as versões aparecem também no JSON de resultados. A sessão não expõe o raciocínio interno nem o histórico integral das correções da primeira passada; por isso, a correção é apresentada como limite superior reproduzível, e não como contagem exata dos patches que o Codex teria emitido. PNGs e contabilização multimodal ficam fora.
 
@@ -42,14 +39,14 @@ Mediana de um processo novo por PNG, incluindo inicialização local e escrita d
 
 | Caminho | Mediana por PNG |
 | --- | ---: |
-| Nodiagranm (layout ELK, símbolos e PNG) | 668,50 ms |
-| SVG manual (rasterização Resvg) | 390,39 ms |
+| Nodiagranm (layout ELK, símbolos e PNG) | 670,71 ms |
+| SVG manual (rasterização Resvg) | 385,22 ms |
 
 A rasterização do SVG é mais rápida porque ela não calcula o layout. Esse número não inclui o tempo de autoria das formas, ajuste das coordenadas, inspeção ou correções do SVG; o benchmark não tem acesso ao tempo interno do modelo. Portanto, ele não mede o tempo total de trabalho. A contagem de fontes e a inspeção visual mostram o custo adicional da rota manual, mas não permitem atribuir segundos exatos ao raciocínio do Codex.
 
 ## Criação versus edição
 
-O teste de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), com alterações em hospedagem, agrupamento módulo/processo, atividade e casos de uso. Os quatro fluxos recomendados economizaram 65,38% em conjunto, e cada um superou 50%. Uma consulta desnecessariamente ampla do grupo custou 39,19% a mais; `query --self` remove esse custo quando a mudança afeta apenas o elemento selecionado.
+O teste de criação inicial não mistura alterações incrementais. A edição tem um relatório próprio em [benchmark-tokens.md](benchmark-tokens.md), com alterações em hospedagem, agrupamento módulo/processo, atividade e casos de uso. Os quatro fluxos recomendados economizaram 65,38% em conjunto, e cada um superou 50%. A edição incremental com consulta ampla custou 39,19% a mais que reconstruir o modelo completo; `query --self` reduz esse custo quando a mudança afeta apenas o elemento selecionado.
 
 Essa amostra não prova economia universal para qualquer diagrama, contexto, solicitação, revisão ou modelo. O método recomendado é usar `--self` em mudanças locais e medir o contexto ampliado quando uma alteração realmente envolver relações e dependências.
 
