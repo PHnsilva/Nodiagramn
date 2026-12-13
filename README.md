@@ -204,7 +204,7 @@ Planejado: demais notações nas próprias issues e [documentos longos em PDF co
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 
-O pacote está marcado `private: true` e `UNLICENSED`: a licença do código próprio está **pendente de decisão de Pedro**. A publicação deste PR não é uma release nem concede uma licença geral de reutilização. Fonte e dependências mantêm as próprias licenças. Os exemplos são originais e inteiramente sintéticos; sua licença de redistribuição também aguarda essa decisão, sem copiar material corporativo. Merge e publicação de versões ficam a cargo de Pedro.
+O pacote continua marcado `private: true`. O código e os exemplos originais seguem a [Licença Proprietária de Consulta (LPC) 1.0](LICENSE). Quer usar, adaptar ou integrar a ferramenta? Envie uma breve descrição para [PHnsilva1@gmail.com](mailto:PHnsilva1@gmail.com) e aguarde autorização expressa por escrito antes de começar. Como este repositório é público, também se aplicam as permissões limitadas concedidas pelos termos do GitHub. Fontes, dependências e avisos de terceiros mantêm suas licenças próprias. Merge e publicação de versões ficam a cargo de Pedro.
 
 Leia [escopo e critérios](docs/escopo.md), [decisões arquiteturais](docs/arquitetura.md) e [validação](docs/validacao.md). A sequência de novas notações está no backlog de issues.
 
