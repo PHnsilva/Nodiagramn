@@ -57,4 +57,4 @@ O contrato opcional `diagram: "activity"` acrescenta ações, partições de res
 
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](agrupamentos.md).
 
-A issue #37 acrescenta [finalidade e agrupamento globais](finalidades.md): quatro finalidades, catálogo completo com recomendações, menu/JSON, sobrescrita por modelo/execução e alternativas com membros explícitos. A escolha fora da recomendação é permitida. O recurso atende as três notações atuais; as futuras devem reutilizar o mesmo contrato. Não inclui editor gráfico nem o fluxo incremental da issue #36.
+A issue #37 acrescenta [finalidade e agrupamento globais](finalidades.md): quatro finalidades, catálogo completo com recomendações, menu/JSON, sobrescrita por modelo/execução e alternativas com membros explícitos. A escolha fora da recomendação é permitida. O recurso atende as três notações atuais; as futuras devem reutilizar o mesmo contrato. A [edição incremental #36](evolucao-incremental.md) consulta e altera o JSON por IDs, registra histórico e re-renderiza o PNG; não é um editor gráfico nem interpreta PNG sem fonte.
