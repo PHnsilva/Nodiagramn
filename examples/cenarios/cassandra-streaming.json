@@ -13,7 +13,7 @@
   ],
   "instances": [
     { "id": "api", "parent": "ingestion", "kind": "container", "role": "hosting", "name": "API de ingestão", "responsibility": "Valida e publica as leituras recebidas.", "technology": "Amazon ECS", "icons": ["aws-elastic-container-service"] },
-    { "id": "stream", "parent": "ingestion", "kind": "container", "role": "queue", "name": "Fluxo de telemetria", "responsibility": "Armazena eventos para consumo desacoplado.", "technology": "Amazon Kinesis Data Streams", "icons": ["aws-kinesis-data-streams"] },
+    { "id": "stream", "parent": "ingestion", "kind": "container", "role": "event-stream", "name": "Fluxo de telemetria", "responsibility": "Armazena eventos para consumo desacoplado.", "technology": "Amazon Kinesis Data Streams", "icons": ["aws-kinesis-data-streams"] },
     { "id": "consumer", "parent": "ingestion", "kind": "container", "role": "hosting", "name": "Consumidor", "responsibility": "Agrupa e grava as leituras processadas.", "technology": "Amazon ECS", "icons": ["aws-elastic-container-service"] },
     { "id": "cassandra", "parent": "compute", "kind": "container", "role": "database", "name": "Série de telemetria", "responsibility": "Persiste leituras organizadas por chave e intervalo.", "technology": "Apache Cassandra · autogerenciado em EC2", "details": "O exemplo não define topologia, consistência, fator de replicação nem política de reparo.", "icons": ["cassandra"] }
   ],

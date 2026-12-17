@@ -2,7 +2,7 @@
 
 Validação da configuração global de finalidade/agrupamento da issue #37: [relatório específico](validacao-finalidades.md), com testes, menu, imagens e medições das três notações. Este documento mantém os resultados da rodada visual de implantação.
 
-Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
+Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
 
 ## Ambiente e procedimento
 
@@ -98,3 +98,20 @@ Foram adicionadas regressões para ciclo vertical agrupado, ciclos horizontais a
 Validação automatizada: `npm.cmd test` — 166 aprovados, 0 falhas; `git diff --check` e `git diff --cached --check` sem erros. Desempenho, com `node scripts/benchmark.js`: cinco processos Node novos por caso; hashes PNG repetidos nas cinco amostras. Medianas de 454 ms (simples, pico 128,1 MiB), 617 ms (implantação, 157,5 MiB) e 794 ms (denso, 175,3 MiB). São medidas locais, sem controle de cache/carga, e não constituem SLA.
 
 Comparação reproduzível de criação inicial por escopo: `npm.cmd run benchmark:generation` cobriu três contextos e oito diagramas; observou 5.339 tokens de texto com Nodiagranm e 17.855 na referência SVG direta (70,10% menos nessa amostra). Incluindo uma rodada conservadora de reemissão dos artefatos corrigidos, foram 9.787 contra 26.317 (62,81% menos). A medição de edição incremental, executada separadamente por `npm.cmd run benchmark:tokens`, cobriu dez mudanças em C4/UML: 13.063 tokens em reescrita contra 4.401 em deltas (66,31% menos); com bootstrap inicial, 4.899 tokens (62,50% menos). Os dez casos medidos superaram 50%. As contagens usam texto observável com tokenizer local, não uso faturado do Codex, e não provam economia universal.
+
+## Formas e catálogo de serviços — PR #46 — 2026-12-17
+
+A suíte `node --test tests/*.test.js` aprovou 177 testes, com zero falhas. Os exemplos JSON foram renderizados com `--no-config`. A revisão visual incluiu os exemplos de rede, arquivos e grade, de armazenamento em bloco, arquivos e objetos e de Cloudflare com AWS. Foram corrigidos a faixa textual do armazenamento e o contorno próximo ao título. Os testes cobrem os novos papéis, a orientação automática e os ícones locais em C4 e UML.
+
+O benchmark usou `node scripts/benchmark.js simples implantacao denso cenarios/rede-arquivos-grade cenarios/armazenamento-tipos cenarios/cloudflare-aws-edge`. Cada caso executou cinco processos novos com a guarda de rede do Node. Os cinco hashes PNG coincidiram em cada caso.
+
+| Modelo | Mediana | Mín.–máx. | Pico RSS | PNG |
+| --- | ---: | ---: | ---: | ---: |
+| simples | 1.700 ms | 1.432–1.717 ms | 117,5 MiB | 558 × 809 |
+| implantação | 3.106 ms | 2.623–5.433 ms | 142,4 MiB | 1.929 × 1.367 |
+| denso | 2.573 ms | 1.979–4.028 ms | 164,7 MiB | 2.766 × 1.832 |
+| rede, arquivos e grade | 2.478 ms | 1.838–3.874 ms | 145,2 MiB | 1.031 × 2.511 |
+| tipos de armazenamento | 1.554 ms | 1.338–2.513 ms | 137,1 MiB | 1.157 × 1.628 |
+| Cloudflare e AWS | 2.275 ms | 1.701–2.992 ms | 162,2 MiB | 975 × 4.511 |
+
+O resultado bruto fica em `work/benchmark/results.json`. Os tempos dependem da carga e do ambiente local. A medição não estabelece uma garantia de desempenho ou economia de tokens. `npm.cmd pack --dry-run --json --ignore-scripts` mediu 8.426.738 bytes compactados e 16.252.960 bytes descompactados, com 2.301 entradas. Nenhum pacote foi publicado.

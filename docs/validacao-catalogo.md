@@ -1,51 +1,35 @@
 # Validação do catálogo tecnológico
 
-Implementação da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45), na branch `feat/catalog-cloud-roles-45`. Este relatório descreve a revisão local; não significa merge, release ou decisão de licença para o código próprio.
+Revisão da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) no [PR #46](https://github.com/PHnsilva/Nodiagramn/pull/46). O código próprio permanece UNLICENSED. Os exemplos são sintéticos.
 
-## Cobertura e peso
+## Cobertura
 
-- 206 fichas de orientação em 15 famílias; 158 associam um ícone e 48 ficam sem marca específica para evitar associação imprecisa.
-- 2.125 IDs visuais: 640 Devicon, 763 AWS Architecture Icons, 721 Azure V25 e 1 Microsoft Entra ID. O checkout mantém 2.126 SVGs, aproximadamente 6,97 MB.
-- A issue acrescenta 31 fichas: 8 AWS, 7 Azure, 8 Google Cloud e 8 Cloudflare. Não adiciona arquivos SVG, pacote visual ou dependência de runtime. O papel `cache` não classifica mais Redis como banco; `storage` diferencia armazenamento de objetos de banco e hospedagem.
-- `npm pack --dry-run --json` mediu 2.294 entradas, aproximadamente 8,13 MB compactados e 15,87 MB descompactados. A medição inclui os exemplos PNG do checkout; os quatro cenários novos acrescentam imagens de demonstração. O pacote está `private: true` e não foi publicado.
+- 212 fichas em 15 famílias, com 164 associações visuais e 48 fichas sem marca específica.
+- 2.125 IDs visuais, sendo 640 Devicon, 763 AWS Architecture Icons, 721 Azure V25 e 1 Microsoft Entra ID. O checkout contém 2.126 SVGs, aproximadamente 6,97 MB.
+- Foram acrescentadas fichas para Amazon FSx e EBS, Azure Files e Managed Disks, Google Cloud Filestore e Persistent Disk. Os vínculos visuais distinguem marcas de produto, família e fornecedor.
+- Os papéis explícitos distinguem grades, arquivos compartilhados, blocos, objetos, rede, segurança, fluxos e distribuição de eventos. A ficha sugere uma forma. A função efetiva precisa ser declarada no modelo.
+- O catálogo continua local e não acrescenta dependências de execução. A busca é lexical e limitada. A escolha arquitetural exige análise do contexto, da versão, dos requisitos e dos custos.
 
-As formas dedicadas representam banco, fila, cache em memória e armazenamento de objetos. Instâncias e dependências externas aceitam `cache` e `storage`; nós de implantação mantêm seu contrato anterior. Serviços de rede, segurança, DNS, data grid e armazenamento de arquivos compartilhados usam forma genérica até existir uma silhueta que comunique seu significado sem confundir com outro papel.
+## Marcas e fontes
 
-## Testes e links
+Os termos e avisos dos ativos empacotados estão em [icon-sources.json](../data/icon-sources.json), [SOURCE.txt](../assets/icons/SOURCE.txt) e [third_party](../third_party/NOTICE.md). As marcas continuam sujeitas às regras de seus titulares.
 
-Ambiente: Windows x64 10.0.26300, Node v24.22.3. Comando executado conforme o README e as instruções locais:
+A [biblioteca Google Cloud](https://cloud.google.com/icons) disponibiliza ícones para diagramas. A [orientação de marcas Google](https://about.google/brand-resource-center/guidance/) e a [política Cloudflare](https://www.cloudflare.com/trademark/) exigem atenção ao contexto de uso. A política Cloudflare exige autorização escrita para logos fora das exceções indicadas. O projeto não redistribui novos pacotes desses fornecedores. O recurso [de ícones locais](tecnologias.md#icones-locais-autorizados) permite associar um ativo autorizado a uma ficha e usá-lo em C4 ou UML.
 
-```powershell
-npm.cmd test
-```
+Em 2026-12-17, foram testados 19 SVGs do [pacote oficial de produtos Google Cloud](https://services.google.com/fh/files/misc/core-products-icons.zip) em diretório de trabalho ignorado pelo Git. Todos foram aceitos. A comparação em 128 px apresentou os mesmos pixels antes e depois da expansão das classes de pintura. O pacote não foi incluído no repositório. A revisão e a permissão de uso continuam sob responsabilidade de quem fornece o manifesto.
 
-Resultado: **171 testes aprovados, zero falhas** na suíte completa, mais as regressões focadas de busca detalhada e papéis corretos do exemplo. Os testes cobrem mínimo de fichas e famílias, IDs e arquivos dos ícones, papéis de banco/fila/cache/armazenamento, busca compacta versus `--details`, custos/links, modelos sem inferência de ícone e renderização offline dos exemplos. A biblioteca visual preserva suas fontes e avisos; nenhum ativo original foi alterado.
+## Auditoria de links
 
-Em 2026-12-13, verifiquei por HTTP HEAD as 31 páginas de documentação oficial das fichas novas; todas responderam 200. A auditoria apontou uma URL antiga de Google Cloud Armor e uma URL de preços desativada para Memorystore; ambas foram substituídas. Essa checagem foi pontual: não prova o conteúdo completo das páginas nem monitora alterações futuras de documentação, preços, termos ou disponibilidade regional.
+O comando local `node scripts/audit-catalog-links.mjs` verifica os campos e a estrutura HTTPS. Com `--online`, o script consulta apenas os endereços públicos e grava o relatório em `work/catalog-link-audit.json`.
 
-## Inspeção visual e desempenho
+Na primeira rodada, 23 endereços responderam 404. Foram corrigidos os caminhos de licenças e preços, com remoção de duas referências de preço sem página específica verificada. A rodada final encontrou 455 URLs únicas, 420 respostas bem-sucedidas e 35 resultados inconclusivos por bloqueio, limite ou tempo de resposta. Não houve erro estrutural. Uma resposta HTTP não confirma o conteúdo, o preço, o contrato ou a disponibilidade regional. A página de licenciamento Elastic e algumas páginas de preços Azure também foram consultadas na documentação oficial.
 
-Os 26 modelos JSON em `examples/` foram renderizados com `--no-config`, sem falhas. Inspecionei em resolução original os exemplos simples, denso e de catálogo, além dos quatro cenários novos:
+## Inspeção visual
 
-| Cenário | Conteúdo revisado | PNG | Mediana | Pico RSS |
-| --- | --- | ---: | ---: | ---: |
-| [Cache-Aside com Redis](../examples/cenarios/cache-aside-redis.png) | Redis como cache; PostgreSQL como fonte de verdade; leitura em hit, miss e preenchimento com TTL | 2.675 × 1.410 · 224.183 B | 1.059 ms | 157,2 MiB |
-| [Cassandra e eventos](../examples/cenarios/cassandra-streaming.png) | Kinesis desacopla ingestão e consumo; Cassandra autogerenciado em compute AWS, sem alegação de oferta gerenciada | 3.183 × 1.265 · 231.943 B | 1.354 ms | 184,7 MiB |
-| [Azure Blob Storage](../examples/cenarios/azure-blob-storage.png) | Armazenamento de objetos separado do banco relacional de metadados; símbolo declarado como família Azure Storage | 2.546 × 1.566 · 245.482 B | 1.074 ms | 189,0 MiB |
-| [Cloudflare e AWS](../examples/cenarios/cloudflare-aws-edge.png) | DNS fora do caminho HTTP; borda Cloudflare e serviços AWS exibidos em ambientes distintos | 5.504 × 1.437 · 381.357 B | 1.192 ms | 190,3 MiB |
+Os exemplos [rede, arquivos e grade](../examples/cenarios/rede-arquivos-grade.png) e [bloco, arquivos e objetos](../examples/cenarios/armazenamento-tipos.png) demonstram as formas e os rótulos. A inspeção identificou uma linha do contorno de armazenamento próxima ao título. A linha foi movida para a faixa superior e há regressão automatizada.
 
-Os quatro exemplos não exibiram texto cortado, logo cobrindo conteúdo ou forma que contradissesse o papel declarado. Os cinco hashes PNG de cada cenário foram iguais. O benchmark executou cinco processos novos por modelo, com guarda de rede das APIs do Node; tempos incluem importação, layout, rasterização e gravação. Hardware e métricas detalhadas estão no resultado local em `work/benchmark/results.json`, que não é publicado.
+O exemplo de rede, arquivos e grade também usa `direction: auto`, resultando em 1.031 × 2.511 px. A forma horizontal permanece disponível no modelo. O cenário [Cloudflare com AWS](../examples/cenarios/cloudflare-aws-edge.png) usa `direction: auto`. A imagem resultante tem 975 × 4.511 px. A orientação horizontal anterior tinha cerca de 5.500 px de largura. A alternativa melhora a leitura na largura do PR e produz uma imagem mais alta. A orientação horizontal continua sendo o padrão. Para grafos ainda extensos, a divisão por escopo pode ser necessária.
 
-Limitação observada: o exemplo misto Cloudflare/AWS tem 5.504 px de largura. A miniatura de um PR reduz bastante a legibilidade; para revisão detalhada é preciso abrir o PNG original. O layout continua automático e a CLI avisa sobre diagramas amplos, mas ainda não garante que qualquer grafo seja legível em uma miniatura de PR.
+## Verificação e desempenho
 
-## Limitações identificadas e próximos incrementos
-
-1. **Logos incompletos por fornecedor:** o índice atual tem logos oficiais de AWS e Azure, mas não um pacote de ícones de produto Google Cloud nem Cloudflare. Para essas fichas, a marca genérica do fornecedor é indicada como tal; não deve ser apresentada como logo de serviço. Blob Storage usa ícone Azure da família Storage.
-2. **Formas semânticas ainda parciais:** faltam silhuetas específicas para data grid, filesystem compartilhado, rede/balanceador, DNS e segurança. O trabalho desta issue reduz a confusão entre cache, banco e object storage, mas não tenta representar todos os serviços como formas especializadas.
-3. **Busca não é recomendação:** a busca é local, determinística e lexical, limita resultados a 8 por padrão/20 no máximo e não reconhece equivalências de arquitetura, adequação ao escopo, compatibilidade ou versões. A pessoa/agente precisa consultar fontes e declarar a tecnologia e o papel no modelo.
-4. **Cobertura curada, não exaustiva:** as 206 fichas abrangem famílias comuns, mas não há uma medição independente de popularidade empresarial nem promessa de catálogo completo. Esta ampliação prioriza serviços relacionados aos cenários pedidos e quatro provedores; novas famílias devem ter seleção e evidência específicas.
-5. **Dados de custo/licença envelhecem:** cada ficha guarda fatores e links, não valores, cotação, elegibilidade de tier ou estado de licença em tempo real. Confirmar termos, preço, região, quota e compatibilidade nas páginas atuais antes de decidir.
-6. **Links só têm verificação pontual:** esta rodada verificou as páginas de documentação das 31 fichas novas, não monitorou o universo de links das 206 fichas. Falta um verificador periódico opcional que seja explicitamente separado da CLI offline.
-7. **Escala visual:** diagramas com muitos elementos ou fornecedores podem ultrapassar a largura confortável de revisão no PR. O renderer não deve esconder detalhes nem reduzir tipografia automaticamente; agrupamento, recorte ou orientação podem exigir outra revisão do escopo.
-
-A base de ícones permanece modular e local; ampliar orientação arquitetural não exige baixar milhares de logos nem carregar o índice visual inteiro no prompt. As próximas ampliações devem primeiro fechar lacunas demonstradas nos escopos e manter a busca compacta, os papéis explícitos, a proveniência e o funcionamento offline.
+Os testes e o benchmark da revisão estão registrados em [validacao.md](validacao.md). O benchmark executa processos novos, bloqueia as APIs de rede do Node e mede tempo, memória, tamanho e repetibilidade. As medições locais não representam garantia de desempenho ou de economia de tokens.

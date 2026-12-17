@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "direction": "auto",
   "title": "Portal global · Cloudflare e AWS",
   "summary": "Exemplo sintético de entrada na borda Cloudflare e serviços de aplicação/dados na AWS. DNS é separado do caminho HTTP; logos Cloudflare representam o fornecedor.",
   "environment": "Cloudflare + AWS · implantação ilustrativa",
@@ -13,10 +14,10 @@
     { "id": "persistence", "parent": "aws", "name": "Persistência", "role": "hosting", "description": "Banco relacional e objetos de aplicação." }
   ],
   "instances": [
-    { "id": "dns", "parent": "edge", "kind": "container", "name": "DNS autoritativo", "responsibility": "Resolve o hostname publicado para a entrada proxied da Cloudflare.", "technology": "Cloudflare DNS", "icons": ["cloudflare"] },
-    { "id": "waf", "parent": "edge", "kind": "container", "name": "Filtro de entrada", "responsibility": "Aplica regras de WAF antes de encaminhar requisições permitidas.", "technology": "Cloudflare WAF", "icons": ["cloudflare"] },
+    { "id": "dns", "parent": "edge", "kind": "container", "role": "network", "name": "DNS autoritativo", "responsibility": "Resolve o hostname publicado para a entrada proxied da Cloudflare.", "technology": "Cloudflare DNS", "icons": ["cloudflare"] },
+    { "id": "waf", "parent": "edge", "kind": "container", "role": "security", "name": "Filtro de entrada", "responsibility": "Aplica regras de WAF antes de encaminhar requisições permitidas.", "technology": "Cloudflare WAF", "icons": ["cloudflare"] },
     { "id": "worker", "parent": "edge", "kind": "container", "role": "hosting", "name": "Roteador de borda", "responsibility": "Executa regras de borda e encaminha chamadas dinâmicas à AWS.", "technology": "Cloudflare Workers", "icons": ["cloudflare"] },
-    { "id": "alb", "parent": "aws", "kind": "container", "name": "Entrada HTTP", "responsibility": "Distribui requisições encaminhadas aos alvos da aplicação.", "technology": "AWS Application Load Balancer", "icons": ["aws-elastic-load-balancing"] },
+    { "id": "alb", "parent": "aws", "kind": "container", "role": "network", "name": "Entrada HTTP", "responsibility": "Distribui requisições encaminhadas aos alvos da aplicação.", "technology": "AWS Application Load Balancer", "icons": ["aws-elastic-load-balancing"] },
     { "id": "app", "parent": "runtime", "kind": "container", "role": "hosting", "name": "API do portal", "responsibility": "Executa operações e valida permissões do portal.", "technology": "Amazon ECS com AWS Fargate", "icons": ["aws-fargate"] },
     { "id": "db", "parent": "persistence", "kind": "container", "role": "database", "name": "Dados do portal", "responsibility": "Persiste os dados transacionais da aplicação.", "technology": "Amazon RDS", "icons": ["aws-rds"] },
     { "id": "s3", "parent": "persistence", "kind": "container", "role": "storage", "name": "Arquivos da aplicação", "responsibility": "Armazena objetos enviados e gerados pelo portal.", "technology": "Amazon S3", "icons": ["aws-simple-storage-service"] },

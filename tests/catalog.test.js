@@ -25,7 +25,7 @@ test('architecture cards cover broad enterprise categories and resolve declared 
     assert.ok(card.iconKey === null || icons.has(card.iconKey), `${card.id}: ${card.iconKey}`);
     assert.ok([null, 'product', 'vendor', 'family'].includes(card.iconScope), card.id);
     assert.equal(card.iconScope === null, card.iconKey === null, card.id);
-    assert.ok([null, 'database', 'queue', 'hosting', 'web', 'mobile', 'cache', 'storage', 'user'].includes(card.diagramRole), card.id);
+    assert.ok([null, 'database', 'queue', 'hosting', 'web', 'mobile', 'cache', 'storage', 'user', 'data-grid', 'filesystem', 'network', 'security', 'event-stream', 'pubsub', 'block-storage'].includes(card.diagramRole), card.id);
     assert.ok(card.tags.length >= 3, card.id);
   }
 });
@@ -86,8 +86,8 @@ test('catalog searches are deterministic, narrow and capped for agent output', (
     ['Amazon ElastiCache', 'aws-elasticache', 'cache'],
     ['Azure Blob Storage', 'azure-blob-storage', 'storage'],
     ['Cloudflare R2', 'cloudflare-r2', 'storage'],
-    ['Cloudflare WAF', 'cloudflare-waf', null],
-    ['Cloudflare DNS', 'cloudflare-dns', null]
+    ['Cloudflare WAF', 'cloudflare-waf', 'security'],
+    ['Cloudflare DNS', 'cloudflare-dns', 'network']
   ]) {
     const result = run('catalog', 'search', query, '--json');
     assert.equal(result.status, 0, result.stderr);
@@ -153,7 +153,10 @@ test('decision card details separate architecture advice, cost links and icon pe
   const showcase = JSON.parse(await readFile('examples/catalogo-tecnologias.json', 'utf8'));
   assert.equal(showcase.instances.find(item => item.id === 'database')?.role, 'database', 'Azure SQL stays a database');
   assert.equal(showcase.instances.find(item => item.id === 'cache')?.role, 'cache', 'Redis is presented as cache');
-  for (const [id, role] of [['redis', 'cache'], ['aerospike', 'database'], ['hazelcast', null], ['apache-ignite', null], ['aws-efs', null], ['cloudflare-workers-kv', null]]) {
+  for (const [id, role] of [['redis', 'cache'], ['aerospike', 'database'], ['hazelcast', 'data-grid'], ['apache-ignite', 'data-grid'], ['aws-efs', 'filesystem'], ['aws-waf', 'security'], ['aws-application-load-balancer', 'network'], ['cloudflare-workers-kv', null], ['apache-kafka', 'event-stream'], ['aws-kinesis', 'event-stream'], ['google-pubsub', 'pubsub'], ['aws-sns', 'pubsub']]) {
+    assert.equal(technologyCards.find(card => card.id === id)?.diagramRole, role, id);
+  }
+  for (const [id, role] of [['aws-fsx', 'filesystem'], ['azure-files', 'filesystem'], ['google-filestore', 'filesystem'], ['aws-ebs', 'block-storage'], ['azure-managed-disks', 'block-storage'], ['google-persistent-disk', 'block-storage']]) {
     assert.equal(technologyCards.find(card => card.id === id)?.diagramRole, role, id);
   }
 

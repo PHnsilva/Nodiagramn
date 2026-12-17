@@ -1,6 +1,6 @@
 # Escopo, requisitos e aceite do MVP
 
-Fonte de escopo: [issue #1](https://github.com/PHnsilva/nodiagranm/issues/1). A base inicial tinha apenas um README (`9a453403da39984db97c05dc9df1502b46308294`). O MVP não amplia o catálogo para outras notações. A [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30) acrescenta disposição horizontal/vertical, símbolos semânticos, logos locais explícitos, pessoas contextuais e resumo na versão de desenvolvimento 0.2.0.
+Fonte de escopo: [issue #1](https://github.com/PHnsilva/Nodiagramn/issues/1). A base inicial tinha apenas um README (`9a453403da39984db97c05dc9df1502b46308294`). O MVP não amplia o catálogo para outras notações. A [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30) acrescenta disposição horizontal/vertical, símbolos semânticos, logos locais explícitos, pessoas contextuais e resumo na versão de desenvolvimento 0.2.0.
 
 ## Objetivo e casos de uso
 

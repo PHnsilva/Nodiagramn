@@ -2,6 +2,7 @@ import iconIndex from '../data/icon-index.json' with { type: 'json' };
 import { technologyCards } from '../data/technology-cards.js';
 import iconSources from '../data/icon-sources.json' with { type: 'json' };
 import { InputError } from './model.js';
+import { localTechnologyIcons, localIconForCard, technologyIconName } from './catalog.js';
 
 const normalize = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/gu, ' ').trim();
@@ -10,10 +11,13 @@ const tokens = value => [...new Set(normalize(value).split(/\s+/u).filter(token 
   .map(token => token.length > 5 && token.endsWith('s') && !token.endsWith('ss') ? token.slice(0, -1) : token))];
 const cardsById = new Map(technologyCards.map(card => [card.id, card]));
 const iconsById = new Map(iconIndex.map(icon => [icon.id, icon]));
+const allIcons = () => [...iconIndex, ...localTechnologyIcons()];
 const cardsByIcon = new Map();
-for (const card of technologyCards) if (card.iconKey) {
-  if (!cardsByIcon.has(card.iconKey)) cardsByIcon.set(card.iconKey, []);
-  cardsByIcon.get(card.iconKey).push(card);
+for (const card of technologyCards) {
+  const key = localIconForCard(card.id)?.id ?? card.iconKey;
+  if (!key) continue;
+  if (!cardsByIcon.has(key)) cardsByIcon.set(key, []);
+  cardsByIcon.get(key).push(card);
 }
 
 function parseSearch(args, start, defaultKind) {
@@ -63,7 +67,8 @@ function scoreEntry(entry, query, type, associated = '') {
 }
 
 function iconMatches(query) {
-  return iconIndex.map(icon => {
+  return allIcons().map(original => {
+    const icon = { ...original, name: technologyIconName(original.id) ?? original.name };
     const cards = cardsByIcon.get(icon.id) ?? [];
     const associated = cards.flatMap(card => [card.name, card.summary, card.whenToConsider, ...(card.tags ?? [])]).join(' ');
     return { icon, cards, ...scoreEntry(icon, query, 'icon', associated) };
@@ -78,8 +83,9 @@ function decisionMatches(query) {
 }
 
 function compactCard(card, details = false) {
+  const local = localIconForCard(card.id);
   const result = { kind: 'decision', id: card.id, name: card.name, category: card.category, summary: card.summary,
-    diagramRole: card.diagramRole, iconKey: card.iconKey ?? null, iconScope: card.iconScope ?? null, tags: card.tags };
+    diagramRole: card.diagramRole, iconKey: local?.id ?? card.iconKey ?? null, iconScope: local?.scope ?? card.iconScope ?? null, tags: card.tags };
   return details ? { ...result, whenToConsider: card.whenToConsider, architectureFit: card.architectureFit,
     tradeoffs: card.tradeoffs, costModel: card.costModel, costFactors: card.costFactors,
     docsUrl: card.docsUrl, pricingUrl: card.pricingUrl, licenseUrl: card.licenseUrl } : result;
@@ -106,18 +112,19 @@ function search(args, start, defaultKind) {
 }
 
 function cardDetail(card) {
-  const icon = card.iconKey ? iconsById.get(card.iconKey) : undefined;
-  const source = icon ? iconSources[icon.source] : undefined;
-  return { ...card, icon: icon ? { id: icon.id, name: icon.name, file: icon.file, source: icon.source, terms: source } : undefined };
+  const local = localIconForCard(card.id);
+  const icon = local ?? (card.iconKey ? iconsById.get(card.iconKey) : undefined);
+  const source = icon?.sourceDetails ?? (icon ? iconSources[icon.source] : undefined);
+  return { ...card, ...(local ? { iconKey: local.id, iconScope: local.scope } : {}), icon: icon ? { id: icon.id, name: icon.name, file: icon.file, source: icon.source, terms: source } : undefined };
 }
 function iconDetail(icon) {
   const cards = cardsByIcon.get(icon.id) ?? [];
-  return { ...icon, architectureCards: cards.map(card => card.id), sourceDetails: iconSources[icon.source] };
+  return { ...icon, name: technologyIconName(icon.id) ?? icon.name, architectureCards: cards.map(card => card.id), sourceDetails: icon.sourceDetails ?? iconSources[icon.source] };
 }
 
 function show(id, json, visualOnly = false) {
   const card = cardsById.get(id);
-  const icon = iconsById.get(id);
+  const icon = iconsById.get(id) ?? localTechnologyIcons().find(entry => entry.id === id);
   if (!visualOnly && card) {
     const value = cardDetail(card);
     if (json) console.log(JSON.stringify(value));
@@ -132,6 +139,7 @@ function show(id, json, visualOnly = false) {
       if (value.pricingUrl) console.log(`Preços: ${value.pricingUrl}`);
       if (value.licenseUrl) console.log(`Licença/termos: ${value.licenseUrl}`);
       if (value.icon) console.log(`Logo ${value.iconScope === 'vendor' ? 'do fornecedor' : value.iconScope === 'family' ? 'da família tecnológica' : 'do produto'}: ${value.icon.id} (${value.icon.source}); selecione explicitamente em icons.`);
+      if (value.icon?.terms?.notice) console.log(`Aviso do ícone: ${value.icon.terms.notice}`);
     }
     return;
   }
@@ -143,6 +151,7 @@ function show(id, json, visualOnly = false) {
       console.log(`Arquivo local: ${value.file}`);
       console.log(`Fonte: ${value.source} ${value.sourceDetails.version ?? ''}`.trim());
       console.log(`Termos: ${value.sourceDetails.termsUrl ?? value.sourceDetails.licenseUrl ?? 'consulte a documentação de origem'}`);
+      if (value.sourceDetails.notice) console.log(`Aviso: ${value.sourceDetails.notice}`);
       console.log(value.architectureCards.length ? `Fichas relacionadas: ${value.architectureCards.slice(0, 6).join(', ')}` : 'Sem ficha arquitetural revisada; a marca não é uma recomendação de arquitetura.');
     }
     return;
@@ -152,7 +161,7 @@ function show(id, json, visualOnly = false) {
 
 function categories(visual, json) {
   const groups = new Map();
-  for (const entry of visual ? iconIndex : technologyCards) groups.set(entry.category, (groups.get(entry.category) ?? 0) + 1);
+  for (const entry of visual ? allIcons() : technologyCards) groups.set(entry.category, (groups.get(entry.category) ?? 0) + 1);
   const result = [...groups].map(([category, count]) => ({ category, count })).sort((a, b) => a.category.localeCompare(b.category, 'pt-BR'));
   if (json) console.log(JSON.stringify(result));
   else for (const item of result) console.log(`${item.category}: ${item.count}`);

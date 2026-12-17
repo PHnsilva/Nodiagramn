@@ -4,8 +4,8 @@ import { readFile } from 'node:fs/promises';
 import { validate, InputError } from '../src/model.js';
 const example = JSON.parse(await readFile(new URL('../examples/implantacao.json', import.meta.url), 'utf8'));
 test('accepts nested deployment, instances, external and all statuses', () => assert.equal(validate(example), example));
-test('accepts explicit cache and storage roles on components without changing the deployment-node contract', () => {
-  for (const role of ['cache', 'storage']) {
+test('accepts explicit semantic roles on components without changing the deployment-node contract', () => {
+  for (const role of ['cache', 'storage', 'data-grid', 'filesystem', 'network', 'security', 'event-stream', 'pubsub', 'block-storage']) {
     const model = structuredClone(example);
     model.instances[0].role = role;
     assert.equal(validate(model), model);

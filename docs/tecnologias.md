@@ -4,7 +4,7 @@ O catálogo serve a dois usos: consulta técnica durante a definição de uma ar
 
 ## O que contém
 
-Esta revisão contém 206 fichas em 15 famílias e 2.125 IDs visuais indexados. 158 fichas associam um logo e 48 mantêm `iconKey: null` por falta de correspondência suficientemente precisa. O checkout inclui 2.126 arquivos SVG e aproximadamente 6,97 MB de vetores. A consulta e a renderização são locais; não há SLM, API, busca remota nem nova dependência de execução. O incremento da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) acrescenta 31 fichas de serviços AWS, Azure, Google Cloud e Cloudflare sem empacotar novos ativos.
+Esta revisão contém 212 fichas em 15 famílias e 2.125 IDs visuais indexados. 164 fichas associam um logo e 48 mantêm `iconKey: null` por falta de correspondência suficientemente precisa. O checkout inclui 2.126 arquivos SVG e aproximadamente 6,97 MB de vetores. A consulta e a renderização são locais, sem SLM, API, busca remota ou nova dependência de execução. A [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) inclui serviços AWS, Azure, Google Cloud e Cloudflare, além de armazenamento em arquivos e bloco.
 
 As fichas fornecem descrição, quando considerar a tecnologia, encaixe geral da família, limitações, fatores que afetam custo e links para documentação, preço ou termos. Os encaixes são orientações amplas: por exemplo, a ficha de banco relacional descreve características da família, sem provar que uma tecnologia é adequada a um sistema específico. Os fatores de custo não são estimativas nem preços. Confirme recursos, versões, regiões, contratos, licenças, quotas e preços atuais nos sites oficiais.
 
@@ -48,9 +48,49 @@ Os arquivos originais são copiados sem alteração e acompanhados pelo manifest
 | Azure Public Service Icons | Pacote oficial V25 de serviços Azure. | Termos e FAQ originais em [AZURE-ICON-TERMS.pdf](../third_party/AZURE-ICON-TERMS.pdf) e [AZURE-ICON-FAQ.pdf](../third_party/AZURE-ICON-FAQ.pdf). Preserve proporções, não altere as marcas e mantenha o nome do produto conforme a documentação oficial. |
 | Microsoft Entra ID | Ícone oficial pré-existente, versão indicada como 2023-10. | Não está sob MIT do Devicon. Preserve [MICROSOFT-ICON-TERMS.docx](../third_party/MICROSOFT-ICON-TERMS.docx) e a [proveniência e hashes](../assets/icons/ENTRA-SOURCE.json); mantenha “Microsoft Entra ID” junto à marca. |
 
-O catálogo não inclui uma coleção de ícones de serviços Google Cloud nem logos de produto Cloudflare. Para Google Cloud e Cloudflare, as fichas novas usam a marca genérica do fornecedor, marcada com `iconScope: "vendor"`; ela não deve ser apresentada como logo oficial de um produto específico. O símbolo Azure de Blob Storage representa a família Storage, não é reivindicado como logo exclusivo do Blob. AWS EFS, DNS, WAF, balanceadores e outros componentes sem papel visual específico usam cartão genérico ou família conforme indicado na ficha. Marcas e ícones identificam tecnologias declaradas, não parceria, recomendação, implantação existente ou endosso.
+O catálogo não redistribui os pacotes oficiais de serviços Google Cloud ou Cloudflare. As fichas usam a marca genérica do fornecedor, marcada com `iconScope: "vendor"`. O símbolo Azure de Blob Storage representa a família Storage. Formas próprias distinguem EFS e arquivos compartilhados, rede, segurança, grades de dados, fluxos e distribuição de eventos. Marcas e ícones identificam tecnologias declaradas sem indicar parceria ou endosso.
 
-Os papéis visuais são intencionalmente mais restritos que as categorias do catálogo. Aerospike usa a forma de banco; Hazelcast, Apache Ignite, Durable Objects, DNS, WAF, balanceadores e KV sem silhueta adequada ficam genéricos. Ainda não existe uma forma dedicada para data grid, armazenamento de arquivo compartilhado ou serviços de rede. 48 fichas não têm marca associada; buscar automaticamente um logo semelhante arriscaria atribuir a tecnologia errada.
+Os papéis visuais são mais restritos que as categorias do catálogo. Aerospike usa a forma de banco. Hazelcast e Apache Ignite sugerem `data-grid` quando o componente exerce essa função. EFS, FSx, Azure Files e Filestore sugerem `filesystem`. EBS, discos gerenciados Azure e Persistent Disk sugerem `block-storage`. DNS e balanceadores sugerem `network`, e WAF sugere `security`. Kafka, Kinesis e Event Hubs sugerem `event-stream`, enquanto SNS, Pub/Sub e EventBridge sugerem `pubsub`. Descreva a função real no diagrama, especialmente para serviços que oferecem mais de uma modalidade. Durable Objects e Workers KV permanecem genéricos. 48 fichas não têm marca associada.
+
+## Ícones locais autorizados
+
+O pacote oficial de [ícones Google Cloud](https://cloud.google.com/icons) é disponibilizado para diagramas, com orientações adicionais na [política de marcas Google](https://about.google/brand-resource-center/guidance/). A [política Cloudflare](https://www.cloudflare.com/trademark/) exige autorização escrita para os logos fora das exceções descritas. Confira a permissão aplicável antes de usar ou redistribuir qualquer marca. O manifesto registra a procedência declarada pelo usuário e não concede direitos.
+
+Crie uma pasta local com o manifesto e os SVGs autorizados. Exemplo de manifesto para um ícone obtido da fonte indicada
+
+```json
+{
+  "version": 1,
+  "icons": [{
+    "id": "local-cloud-sql",
+    "name": "Cloud SQL",
+    "file": "cloud-sql.svg",
+    "cardId": "cloud-sql",
+    "scope": "product",
+    "sourceUrl": "https://cloud.google.com/icons",
+    "termsUrl": "https://about.google/brand-resource-center/guidance/",
+    "notice": "Registre aqui os avisos e a autorização aplicáveis."
+  }]
+}
+```
+
+`cardId` e `scope` são opcionais e devem aparecer juntos. A ficha vinculada passa a apresentar o ícone local nesta execução. `scope` aceita `product`, `family` ou `vendor`. Use o ID retornado em `icons` ou `systems[].icon` e passe o mesmo manifesto em cada execução, inclusive na edição incremental.
+
+```powershell
+node .\bin\nodiagranm.js --icon-pack .\meus-icones\manifesto.json catalog show cloud-sql --json
+node .\bin\nodiagranm.js --icon-pack .\meus-icones\manifesto.json .\entrada.json -o .\saida.png
+```
+
+O manifesto aceita até 100 ícones e 256 KiB. Cada SVG deve ficar dentro da pasta do manifesto, ter até 128 KiB, conter `viewBox` e usar formas vetoriais, gradientes e referências internas. Classes CSS simples de pintura são convertidas em atributos na memória. Scripts, seletores CSS complexos, imagens externas, entidades XML e caminhos fora da pasta são rejeitados. SVGs com recursos não suportados exigem preparação local conforme os termos da marca. Os arquivos não são copiados, enviados ou alterados pela CLI.
+
+## Auditoria de links
+
+```powershell
+node .\scripts\audit-catalog-links.mjs
+node .\scripts\audit-catalog-links.mjs --online
+```
+
+O primeiro comando verifica a estrutura local. O segundo é uma ferramenta de manutenção optativa que consulta os endereços públicos e grava o resultado em `work/catalog-link-audit.json`. Respostas 401, 403, 429 e falhas de rede são inconclusivas. A resposta HTTP não valida conteúdo, preços, licenças ou disponibilidade regional. A CLI de diagramas continua offline.
 
 ## Manutenção
 

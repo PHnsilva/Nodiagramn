@@ -20,7 +20,7 @@ As dimensões variam automaticamente por função e conteúdo: fila em faixa hor
 Pré-requisitos gratuitos: [Git](https://git-scm.com/downloads/win) e [Node.js 24 LTS ou superior com npm](https://nodejs.org/en/download). Este MVP foi validado no Windows x64 com Node 24.22.3. O instalador do Node deve disponibilizar `node` e `npm.cmd` no PowerShell; reabra o terminal após instalar.
 
 ```powershell
-git clone https://github.com/PHnsilva/nodiagranm.git
+git clone https://github.com/PHnsilva/Nodiagramn.git
 Set-Location .\nodiagranm
 node --version
 npm.cmd --version
@@ -86,10 +86,10 @@ JSON em UTF-8, sem BOM. Não envie coordenadas, cores, SVG, fontes ou caminhos d
 | `description` | Texto opcional em nós de implantação. |
 | `details` | Detalhe opcional em instâncias e externos. |
 | `status` | Opcional: `publicado`, `pendente` ou `proposto`; não é inferido nem herdado. |
-| `direction` | Opcional na raiz: `horizontal` (padrão) ou `vertical`. A entrada v1 anterior continua válida; a disposição visual padrão mudou. |
+| `direction` | Opcional na raiz. `horizontal` é o padrão. `vertical` fixa a direção. `auto` compara as duas disposições quando a horizontal fica ampla e seleciona a vertical se reduzir a largura sem exceder o limite de altura relativo. |
 | `summary` | Resumo arquitetural opcional na raiz, até 300 caracteres. |
 | `people` | Array opcional de até 20 pessoas: `id`, `name`, `responsibility`; `details`, `technology`, `status`, `icons` e `role: "user"` opcionais. Ficam fora do ambiente; relações podem conectá-las às instâncias e externos. |
-| `role` | Função visual opcional: `hosting` nos nós; `web`, `mobile`, `queue`, `database`, `cache`, `storage` ou `hosting` nas instâncias/externos. Sem papel específico, omita o campo e use a forma genérica. Não altera `kind`. |
+| `role` | Função visual opcional. Nós aceitam `hosting`. Instâncias e externos aceitam `web`, `mobile`, `queue`, `database`, `cache`, `storage`, `hosting`, `data-grid`, `filesystem`, `network`, `security`, `event-stream`, `pubsub` ou `block-storage`. Sem papel específico, omita o campo para usar a forma genérica. Não altera `kind`. |
 | `icons` | Array opcional de até quatro chaves distintas do catálogo. Consulte `nodiagranm catalog icons search TERMOS` para obter IDs exatos. Aceito em nós, instâncias, externos e pessoas. Sem caminhos, URLs ou SVG de entrada. |
 
 `role` escolhe o símbolo e o contorno do elemento: banco cilíndrico, cache em módulo de memória, armazenamento em recipiente, fila em canal, web em janela e mobile em telefone. Papéis como DNS, WAF, balanceadores e plataformas sem uma silhueta própria usam a forma genérica. `icons` escolhe logos de tecnologias; são campos independentes e explícitos: escrever “Azure” em `technology` não acrescenta um logo. Nomes e tecnologias permanecem em texto, junto à legenda automática dos símbolos, tecnologias e status usados. Pessoas são contexto complementar, não instâncias de implantação. As seis chaves existentes (`azure`, `vue`, `rabbitmq`, `postgresql`, `ionic`, `capacitor`) continuam válidas; o catálogo agora oferece mais de 2.100 IDs pesquisáveis. Veja [Catálogo local de tecnologias](docs/tecnologias.md) para consultar IDs, orientação arquitetural, papéis, escopos de logo e termos das fontes.
@@ -122,7 +122,11 @@ node .\bin\nodiagranm.js catalog icons categories --json
 
 Busca retorna no máximo 8 resultados por padrão e aceita até 20. O resultado padrão é compacto; use `--details` para incluir encaixe, limitações, fatores de custo e links oficiais nas fichas de decisão, ou `catalog show ID` para uma ficha completa. Essas informações são orientação por família, não ranking nem recomendação automática. Resultados de decisão separam a forma (`diagramRole`), a chave visual (`iconKey`) e se o símbolo representa o produto, fornecedor ou família (`iconScope`). Os resultados visuais sem ficha não têm recomendação arquitetural. Pesquise o ID e selecione-o explicitamente em `icons` ou `systems[].icon`; nenhuma marca ou tecnologia é inferida do texto do diagrama. O catálogo funciona offline e não adiciona dependência de runtime.
 
+Para usar ícones locais cuja utilização foi autorizada, passe `--icon-pack manifesto.json` em qualquer comando. O manifesto pode associar um ícone a uma ficha do catálogo. O formato, as restrições de SVG e os termos de marcas estão em [Catálogo local](docs/tecnologias.md#icones-locais-autorizados).
+
 O exemplo [catalogo-tecnologias.json](examples/catalogo-tecnologias.json) usa marcas Devicon e serviços concretos Azure em componentes com papéis distintos. Os cenários de [Cache-Aside com Redis](examples/cenarios/cache-aside-redis.json), [Cassandra](examples/cenarios/cassandra-streaming.json), [Azure Blob Storage](examples/cenarios/azure-blob-storage.json) e [Cloudflare com AWS](examples/cenarios/cloudflare-aws-edge.json) mostram as novas silhuetas e serviços. Todos são sintéticos, não constituem recomendação e não demonstram validação da arquitetura pelo Nodiagranm. Contagens, inspeção visual, testes e desempenho estão em [docs/validacao-catalogo.md](docs/validacao-catalogo.md).
+
+Os exemplos de [rede e arquivos compartilhados](examples/cenarios/rede-arquivos-grade.json) e [armazenamento em bloco, arquivos e objetos](examples/cenarios/armazenamento-tipos.json) mostram papéis adicionais.
 
 IDs são únicos em todas as categorias e começam por letra, seguidos de letras ASCII, números, `_` ou `-` (até 64 caracteres). Campos desconhecidos são rejeitados para detectar erros de digitação. Aninhamento deve ser acíclico; relações podem formar ciclos, mas não ligar um elemento a ele mesmo ou ligar grupos. Setas mostram a direção `from → to`, sem afirmar ordem de execução.
 
@@ -156,7 +160,7 @@ O primeiro comando testa também a CLI real. O benchmark executa cinco processos
 
 ## Evoluir um diagrama existente
 
-A issue [#36](https://github.com/PHnsilva/Nodiagranm/issues/36) acrescenta consulta por ID, revisões ligadas ao PNG, aplicação de deltas, prévia, histórico e reversão nas três notações. O JSON continua sendo a fonte editável; cada aplicação valida e renderiza o PNG novamente. O layout permanece automático e pode mudar quando o conteúdo mudar.
+A issue [#36](https://github.com/PHnsilva/Nodiagramn/issues/36) acrescenta consulta por ID, revisões ligadas ao PNG, aplicação de deltas, prévia, histórico e reversão nas três notações. O JSON continua sendo a fonte editável; cada aplicação valida e renderiza o PNG novamente. O layout permanece automático e pode mudar quando o conteúdo mudar.
 
 ```powershell
 New-Item -ItemType Directory -Force .\work | Out-Null
@@ -198,9 +202,9 @@ O teste da edição incremental e o roteiro de recuperação estão em [docs/evo
 
 ## Escopo e continuidade
 
-Implementado nesta branch: **UML de casos de uso** ([issue #3](https://github.com/PHnsilva/Nodiagranm/issues/3)), **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/nodiagranm/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
+Implementado nesta branch: **UML de casos de uso** ([issue #3](https://github.com/PHnsilva/Nodiagramn/issues/3)), **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagramn/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/Nodiagramn/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
 
-Planejado: demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/nodiagranm/issues/28). PNG permanece o artefato padrão dos diagramas.
+Planejado: demais notações nas próprias issues e [documentos longos em PDF com Markdown editável #28](https://github.com/PHnsilva/Nodiagramn/issues/28). PNG permanece o artefato padrão dos diagramas.
 
 Cada projeto seleciona o conjunto mínimo de diagramas que esclareça suas decisões e perguntas; não há quantidade obrigatória nem exigência de todas as notações por sistema.
 

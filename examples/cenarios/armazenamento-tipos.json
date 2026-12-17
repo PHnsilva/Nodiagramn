@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "title": "Armazenamento · bloco, arquivos e objetos",
+  "summary": "Exemplo sintético de uma aplicação em VM usando três modalidades de armazenamento com responsabilidades diferentes.",
+  "environment": "Região AWS · exemplo",
+  "nodes": [
+    { "id": "region", "name": "AWS", "role": "hosting", "description": "Recursos de computação e armazenamento.", "icons": ["aws-group-aws-cloud"] }
+  ],
+  "instances": [
+    { "id": "app", "parent": "region", "kind": "container", "role": "hosting", "name": "Aplicação", "technology": "Amazon EC2", "icons": ["aws-ec2"], "responsibility": "Processa arquivos e publica os resultados." },
+    { "id": "disk", "parent": "region", "kind": "container", "role": "block-storage", "name": "Volume da VM", "technology": "Amazon EBS", "icons": ["aws-elastic-block-store"], "responsibility": "Mantém o volume de bloco anexado à instância." },
+    { "id": "files", "parent": "region", "kind": "container", "role": "filesystem", "name": "Arquivos compartilhados", "technology": "Amazon EFS", "icons": ["aws-resource-res-storage-amazon-elastic-file-system-file-system"], "responsibility": "Disponibiliza arquivos por NFS." },
+    { "id": "objects", "parent": "region", "kind": "container", "role": "storage", "name": "Resultados", "technology": "Amazon S3", "icons": ["aws-simple-storage-service"], "responsibility": "Armazena objetos gerados pela aplicação." }
+  ],
+  "relationships": [
+    { "from": "app", "to": "disk", "label": "Lê e grava blocos" },
+    { "from": "app", "to": "files", "label": "Acessa arquivos", "technology": "NFS" },
+    { "from": "app", "to": "objects", "label": "Publica objetos", "technology": "S3 API" }
+  ]
+}
