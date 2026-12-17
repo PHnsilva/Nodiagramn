@@ -1,6 +1,6 @@
 # UML de casos de uso
 
-Implementa a [issue #3](https://github.com/PHnsilva/Nodiagranm/issues/3), como subconjunto de [UML 2.5.1 da OMG](https://www.omg.org/spec/UML/2.5.1). Mostra atores externos, um limite do sistema, casos em elipses, associações e dependências include/extend. Não implementa generalização, pontos de extensão nomeados, narrativas textuais de UC ou ordem de execução.
+Implementa a [issue #3](https://github.com/PHnsilva/Nodiagramn/issues/3), como subconjunto de [UML 2.5.1 da OMG](https://www.omg.org/spec/UML/2.5.1). Mostra atores externos, um limite do sistema, casos em elipses, associações e dependências include/extend. Não implementa generalização, pontos de extensão nomeados, narrativas textuais de UC ou ordem de execução.
 
 ```json
 {

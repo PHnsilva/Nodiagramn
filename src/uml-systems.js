@@ -1,7 +1,6 @@
 import { technologyIcons } from './catalog.js';
 import { object, text, list, id, fail } from './uml-model.js';
 
-export const systemIcons = Object.freeze({ ...technologyIcons, entra: { name: 'Microsoft Entra ID', file: 'entra.svg' } });
 export function validateSystems(value, ids) {
   if (value === undefined) return new Map();
   list(value, 'systems', 0, 20);
@@ -10,7 +9,7 @@ export function validateSystems(value, ids) {
     const path = `systems[${i}]`;
     object(system, path, ['id', 'name', 'icon', 'mark', 'external']);
     id(system.id, `${path}.id`, ids); text(system.name, `${path}.name`, true, 80);
-    if (system.icon !== undefined && (typeof system.icon !== 'string' || !Object.hasOwn(systemIcons, system.icon))) fail(`${path}.icon: tecnologia fora do catálogo local.`);
+    if (system.icon !== undefined && (typeof system.icon !== 'string' || !(system.icon === 'entra' || Object.hasOwn(technologyIcons, system.icon)))) fail(`${path}.icon: tecnologia fora do catálogo local.`);
     if (system.mark !== undefined && (typeof system.mark !== 'string' || !/^[A-Z0-9]{1,3}$/u.test(system.mark))) fail(`${path}.mark: use de 1 a 3 letras maiúsculas ou números.`);
     if (system.icon !== undefined && system.mark !== undefined) fail(`${path}: escolha icon ou mark.`);
     if (system.external !== undefined && typeof system.external !== 'boolean') fail(`${path}.external: use true ou false.`);

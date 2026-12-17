@@ -1,47 +1,35 @@
 # Validação do catálogo tecnológico
 
-Implementação associada à [issue #43](https://github.com/PHnsilva/Nodiagramn/issues/43). Este relatório registra apenas verificações realizadas na branch de trabalho; não representa merge ou release.
+Revisão da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) no [PR #46](https://github.com/PHnsilva/Nodiagramn/pull/46). O código próprio permanece UNLICENSED. Os exemplos são sintéticos.
 
-## Conteúdo verificado
+## Cobertura
 
-- 175 fichas de orientação em 15 categorias. 126 fichas têm associação explícita a um logo; 49 permanecem sem marca específica para evitar associações imprecisas.
-- 2.125 IDs no índice visual: 640 Devicon (639 originais mais a chave de compatibilidade `vue`), 763 AWS Architecture Icons, 721 Azure V25 e 1 Microsoft Entra ID.
-- 2.126 arquivos SVG no checkout, total de 6.968.408 bytes. Busca e renderização não carregam todos os SVGs; a renderização lê apenas os IDs declarados.
-- `npm pack --dry-run --json`: 2.261 arquivos, 7.140.409 bytes empacotados e 14.593.856 bytes descompactados. O pacote segue `private: true` e não foi publicado. Nenhuma dependência de runtime foi adicionada.
-- O escopo visual é deliberadamente separado das fichas. O ícone não associado não gera descrição nem recomendação. A marca Google Cloud disponível é genérica do Devicon; não foi incluído pacote de logos de produtos Google Cloud.
+- 212 fichas em 15 famílias, com 164 associações visuais e 48 fichas sem marca específica.
+- 2.125 IDs visuais, sendo 640 Devicon, 763 AWS Architecture Icons, 721 Azure V25 e 1 Microsoft Entra ID. O checkout contém 2.126 SVGs, aproximadamente 6,97 MB.
+- Foram acrescentadas fichas para Amazon FSx e EBS, Azure Files e Managed Disks, Google Cloud Filestore e Persistent Disk. Os vínculos visuais distinguem marcas de produto, família e fornecedor.
+- Os papéis explícitos distinguem grades, arquivos compartilhados, blocos, objetos, rede, segurança, fluxos e distribuição de eventos. A ficha sugere uma forma. A função efetiva precisa ser declarada no modelo.
+- O catálogo continua local e não acrescenta dependências de execução. A busca é lexical e limitada. A escolha arquitetural exige análise do contexto, da versão, dos requisitos e dos custos.
 
-## Testes automatizados
+## Marcas e fontes
 
-Ambiente: Windows 10.0.26300 x64, Node v24.22.3.
+Os termos e avisos dos ativos empacotados estão em [icon-sources.json](../data/icon-sources.json), [SOURCE.txt](../assets/icons/SOURCE.txt) e [third_party](../third_party/NOTICE.md). As marcas continuam sujeitas às regras de seus titulares.
 
-```powershell
-node --test tests/*.test.js
-```
+A [biblioteca Google Cloud](https://cloud.google.com/icons) disponibiliza ícones para diagramas. A [orientação de marcas Google](https://about.google/brand-resource-center/guidance/) e a [política Cloudflare](https://www.cloudflare.com/trademark/) exigem atenção ao contexto de uso. A política Cloudflare exige autorização escrita para logos fora das exceções indicadas. O projeto não redistribui novos pacotes desses fornecedores. O recurso [de ícones locais](tecnologias.md#icones-locais-autorizados) permite associar um ativo autorizado a uma ficha e usá-lo em C4 ou UML.
 
-Resultado: **160 testes aprovados, zero falhas**. A suíte verifica quantidade/categorias, referências para chaves e arquivos, limite de tamanho, consultas determinísticas limitadas a 8 por padrão e no máximo 20, filtros e erros. Também confirma que detalhes de ficha e ícone são distintos, que as seis chaves antigas mantêm seus nomes e que logos Devicon, Azure e AWS são incorporados à renderização a partir de arquivos locais. A guarda bloqueia APIs de rede do Node durante os cenários cobertos; ela não substitui um firewall do sistema.
+Em 2026-12-17, foram testados 19 SVGs do [pacote oficial de produtos Google Cloud](https://services.google.com/fh/files/misc/core-products-icons.zip) em diretório de trabalho ignorado pelo Git. Todos foram aceitos. A comparação em 128 px apresentou os mesmos pixels antes e depois da expansão das classes de pintura. O pacote não foi incluído no repositório. A revisão e a permissão de uso continuam sob responsabilidade de quem fornece o manifesto.
 
-Os 22 modelos JSON de exemplo foram renderizados novamente com `--no-config`, incluindo as imagens C4, UML e o novo exemplo do catálogo. A suíte também renderiza exemplos e confere geometria, limites, relações e repetibilidade dos PNGs.
+## Auditoria de links
+
+O comando local `node scripts/audit-catalog-links.mjs` verifica os campos e a estrutura HTTPS. Com `--online`, o script consulta apenas os endereços públicos e grava o relatório em `work/catalog-link-audit.json`.
+
+Na primeira rodada, 23 endereços responderam 404. Foram corrigidos os caminhos de licenças e preços, com remoção de duas referências de preço sem página específica verificada. A rodada final encontrou 455 URLs únicas, 420 respostas bem-sucedidas e 35 resultados inconclusivos por bloqueio, limite ou tempo de resposta. Não houve erro estrutural. Uma resposta HTTP não confirma o conteúdo, o preço, o contrato ou a disponibilidade regional. A página de licenciamento Elastic e algumas páginas de preços Azure também foram consultadas na documentação oficial.
 
 ## Inspeção visual
 
-Foram examinados em resolução original os exemplos [simples](../examples/simples.png), [denso](../examples/denso.png) e [catalogo-tecnologias](../examples/catalogo-tecnologias.png). Não observei logos cobrindo textos, corte de conteúdo ou falha de proporção entre web, fila, banco e componentes de hospedagem. O exemplo novo mostra Vue.js, .NET, Azure, Azure Service Bus, Azure SQL Database e Redis com seus nomes; sua fila e banco mantêm formas semânticas próprias.
+Os exemplos [rede, arquivos e grade](../examples/cenarios/rede-arquivos-grade.png) e [bloco, arquivos e objetos](../examples/cenarios/armazenamento-tipos.png) demonstram as formas e os rótulos. A inspeção identificou uma linha do contorno de armazenamento próxima ao título. A linha foi movida para a faixa superior e há regressão automatizada.
 
-O PNG do catálogo mede 3.699 × 1.182 px (237.979 B), o denso 2.766 × 1.832 px (304.345 B) e o simples 558 × 809 px (43.526 B). A imagem do catálogo é ampla e a CLI avisa para abrir PNGs acima de 1.350 unidades na resolução original; a miniatura de um PR não permite ler todos os detalhes. Essa limitação deve ser considerada ao escolher a quantidade de elementos.
+O exemplo de rede, arquivos e grade também usa `direction: auto`, resultando em 1.031 × 2.511 px. A forma horizontal permanece disponível no modelo. O cenário [Cloudflare com AWS](../examples/cenarios/cloudflare-aws-edge.png) usa `direction: auto`. A imagem resultante tem 975 × 4.511 px. A orientação horizontal anterior tinha cerca de 5.500 px de largura. A alternativa melhora a leitura na largura do PR e produz uma imagem mais alta. A orientação horizontal continua sendo o padrão. Para grafos ainda extensos, a divisão por escopo pode ser necessária.
 
-## Desempenho de renderização
+## Verificação e desempenho
 
-Comando executado: `node scripts/benchmark.js simples denso catalogo-tecnologias`. Cinco processos novos por modelo, incluindo importação, layout, rasterização e gravação; APIs de rede do Node bloqueadas. Windows 10.0.26300, Node v24.22.3, Intel Core i3-10100F, 8 processadores lógicos e 15,86 GiB de RAM.
-
-| Exemplo | Entrada | Mediana | Pico RSS | PNG |
-| --- | ---: | ---: | ---: | ---: |
-| Simples | 348 B | 450 ms | 119,4 MiB | 43.526 B · 558 × 809 |
-| Denso | 5.144 B | 791 ms | 166,0 MiB | 304.345 B · 2.766 × 1.832 |
-| Catálogo | 2.852 B | 702 ms | 159,6 MiB | 237.979 B · 3.699 × 1.182 |
-
-Os cinco PNGs de cada caso tiveram hashes iguais. O resultado mede esta máquina e estes três exemplos; não é SLA nem demonstra economia universal de tokens. O índice de busca usa correspondência textual determinística, não busca semântica nem modelo SLM.
-
-## Limites
-
-As fichas são orientação editorial por família, não recomendação feita com base em um sistema específico. Não há benchmark comparativo dos produtos, cálculo de preço ou verificação automática de links. Confirmar versão, licença, termos, quotas e preços nas fontes oficiais antes de uma decisão.
-
-A coleção é extensa, mas não contém todas as tecnologias existentes nem um logo correto para cada uma. Atualizações devem preservar os SVGs e termos originais, substituir apenas fontes fixadas após nova revisão e manter marcas sem associação precisa como visuais não recomendados. Em particular, uma fila, banco, cache ou data grid isolados não provam o uso de arquitetura space-based; validar o fluxo, o processamento, a distribuição do estado, a consistência e o comportamento de falha.
+Os testes e o benchmark da revisão estão registrados em [validacao.md](validacao.md). O benchmark executa processos novos, bloqueia as APIs de rede do Node e mede tempo, memória, tamanho e repetibilidade. As medições locais não representam garantia de desempenho ou de economia de tokens.
