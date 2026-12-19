@@ -2,7 +2,7 @@
 
 Validação da configuração global de finalidade/agrupamento da issue #37: [relatório específico](validacao-finalidades.md), com testes, menu, imagens e medições das três notações. Este documento mantém os resultados da rodada visual de implantação.
 
-Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos; o código próprio permanece UNLICENSED.
+Rodada de 2026-12-06 para a [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30). A versão é de desenvolvimento, sem release publicada. Todos os modelos e dados usados são sintéticos. A licença vigente consta em [LICENSE](../LICENSE).
 
 ## Ambiente e procedimento
 
@@ -69,7 +69,7 @@ Amostras, métricas e SHA-256 completos em [benchmark.json](benchmark.json) e [b
 
 ## Integridade pública e custos
 
-Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenciais, dados corporativos ou material enviado a geradores. Logos obtidos diretamente do repositório oficial Devicon, por commit fixo, sob MIT; fonte OFL e licenças de dependências preservadas. Marcas identificam tecnologias declaradas, sem afirmar afiliação. Execução inteiramente local, sem API, serviço remoto, infraestrutura ou cobrança por diagrama. Escolha de licença própria e publicação de release continuam pendentes.
+Código, modelos e exemplos genéricos; sem caminhos pessoais absolutos, credenciais, dados corporativos ou material enviado a geradores. Logos obtidos diretamente do repositório oficial Devicon, por commit fixo, sob MIT; fonte OFL e licenças de dependências preservadas. Marcas identificam tecnologias declaradas, sem afirmar afiliação. Execução inteiramente local, sem API, serviço remoto, infraestrutura ou cobrança por diagrama. A licença vigente consta em [LICENSE](../LICENSE). A publicação de release continua pendente.
 
 A entrega de UML de atividades tem registro próprio em [validacao-atividades.md](validacao-atividades.md), incluindo regressão dos PNGs C4 e medição local.
 
@@ -87,7 +87,7 @@ Foram reproduzidos e corrigidos oito achados de revisão nos PRs #33, #35 e #38:
 
 Desempenho: cinco processos novos por modelo, guarda de rede do Node ativa; hash PNG repetível em todas as amostras. Windows 10.0.26300, Node v24.22.3, Intel Core i3-10100F. Medianas/pico RSS: simples 467 ms/115,6 MiB; implantação 635 ms/140,4 MiB; denso 816 ms/163,3 MiB; atividade agrupada 731 ms/185,0 MiB; casos de uso sem grupos 614 ms/180,2 MiB; casos por módulo 650 ms/186,6 MiB; casos por processo 529 ms/185,6 MiB; implantação agrupada 604 ms/138,0 MiB; configuração UC 545 ms/187,3 MiB; configuração atividade 697 ms/192,3 MiB; configuração implantação 571 ms/134,7 MiB. O clássico de casos de uso mediu 577 ms/178,7 MiB. Tempos locais, não SLA nem comparação entre versões.
 
-Os resultados brutos ficaram em `work/benchmark/results.json` e não são parte da publicação. Não foram alterados fontes/licenças de terceiros nem a licença própria pendente (`UNLICENSED`).
+Os resultados brutos ficaram em `work/benchmark/results.json` e não são parte da publicação. As fontes e licenças de terceiros foram preservadas. A licença própria definida posteriormente consta em [LICENSE](../LICENSE).
 
 ## Correção de ciclos de retentativa UML — PR #42 — 2026-12-13
 

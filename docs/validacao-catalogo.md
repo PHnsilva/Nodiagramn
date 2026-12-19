@@ -1,6 +1,6 @@
 # Validação do catálogo tecnológico
 
-Revisão da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) no [PR #46](https://github.com/PHnsilva/Nodiagramn/pull/46). O código próprio permanece UNLICENSED. Os exemplos são sintéticos.
+Revisão da [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) no [PR #46](https://github.com/PHnsilva/Nodiagramn/pull/46). O código e os exemplos originais seguem a [LPC 1.0](../LICENSE). Os exemplos são sintéticos.
 
 ## Cobertura
 
