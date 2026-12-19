@@ -200,6 +200,10 @@ Se o processo for interrompido no meio da gravação, aguarde o processo encerra
 
 O teste da edição incremental e o roteiro de recuperação estão em [docs/evolucao-incremental.md](docs/evolucao-incremental.md). A comparação sintética de tokens, com contagem local reproduzível e limitações explícitas, está em [docs/benchmark-tokens.md](docs/benchmark-tokens.md). A dependência do tokenizer é exclusiva de desenvolvimento; não é carregada pela CLI.
 
+## Uso independente e integração
+
+A CLI aceita modelos nativos de projetos existentes. A passagem por outras ferramentas é opcional. O [guia de integração e revisão de artefatos](docs/uso-independente-e-integracao.md) descreve a tradução dos dados, os limites e o registro separado de achados.
+
 ## Escopo e continuidade
 
 Implementado nesta branch: **UML de casos de uso** ([issue #3](https://github.com/PHnsilva/Nodiagramn/issues/3)), **UML de atividades** ([issue #2](https://github.com/PHnsilva/Nodiagramn/issues/2)) e **C4 de implantação** ([issue #1](https://github.com/PHnsilva/Nodiagramn/issues/1)), ampliado pela [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30): tema padrão, fonte e logos locais, símbolos semânticos e layout automático horizontal ou vertical. Diagramas grandes podem exigir separar o conteúdo por escopo para leitura na largura de um PR; o agente deve inspecionar cada PNG. Não há garantia de ausência de cruzamentos em grafos arbitrários nem suporte validado a emojis e a todos os alfabetos.
