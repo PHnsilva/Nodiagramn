@@ -15,7 +15,7 @@ Os quatro PNGs foram regenerados com a versão de desenvolvimento 0.2.0 e inspec
 
 ## Testes automatizados
 
-A suíte completa passou com **67 testes, zero falhas**, por `node --test tests/*.test.js`. Os quatro modelos continuam cobrindo contenção, separação de irmãos, extremos das setas nas bordas, ortogonalidade, rótulos, tradução entre grupos e repetição idêntica de PNG. A suíte inclui os modelos anteriores e os novos recursos da [issue #30](https://github.com/PHnsilva/nodiagranm/issues/30), com pessoas, símbolos e logos locais, direção alternativa e rejeição de entradas inválidas.
+A suíte completa passou com **67 testes, zero falhas**, por `node --test tests/*.test.js`. Os quatro modelos continuam cobrindo contenção, separação de irmãos, extremos das setas nas bordas, ortogonalidade, rótulos, tradução entre grupos e repetição idêntica de PNG. A suíte inclui os modelos anteriores e os novos recursos da [issue #30](https://github.com/PHnsilva/Nodiagramn/issues/30), com pessoas, símbolos e logos locais, direção alternativa e rejeição de entradas inválidas.
 
 ## Medições 0.2.0
 

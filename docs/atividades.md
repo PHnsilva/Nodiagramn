@@ -1,6 +1,6 @@
 # UML de atividades
 
-Implementa a [issue #2](https://github.com/PHnsilva/Nodiagranm/issues/2), como subconjunto de [UML 2.5.1 da OMG](https://www.omg.org/spec/UML/2.5.1): ações e fluxo de controle, partições, decisões/merge, fork/join, início e fim da atividade. Não implementa object flows, pins, sinais, regiões de exceção, subatividades ou execução de tokens.
+Implementa a [issue #2](https://github.com/PHnsilva/Nodiagramn/issues/2), como subconjunto de [UML 2.5.1 da OMG](https://www.omg.org/spec/UML/2.5.1): ações e fluxo de controle, partições, decisões/merge, fork/join, início e fim da atividade. Não implementa object flows, pins, sinais, regiões de exceção, subatividades ou execução de tokens.
 
 ```json
 {

@@ -3,6 +3,15 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { render, wrap, arrowHead, elementShape, textWidth, layout } from '../src/render.js';
 const near = (a, b) => Math.abs(a - b) < 0.1;
+test('automatic direction preserves horizontal layouts and narrows wide deployments', async () => {
+  const simple = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));
+  assert.equal((await layout({ ...simple, direction: 'auto' })).direction, 'horizontal');
+  const wide = JSON.parse(await readFile(new URL('../examples/cenarios/cloudflare-aws-edge.json', import.meta.url), 'utf8'));
+  const automatic = await layout({ ...wide, direction: 'auto' });
+  const horizontal = await layout({ ...wide, direction: 'horizontal' });
+  assert.equal(automatic.direction, 'vertical');
+  assert.ok(automatic.graph.width < horizontal.graph.width * 0.75);
+});
 test('technology marks stay attached to headers or named badges without covering glyphs', async () => {
   const source = JSON.parse(await readFile(new URL('../examples/tecnologias.json', import.meta.url), 'utf8'));
   const intersects = (a, b) => a.x < b.x + b.width - 0.1 && b.x < a.x + a.width - 0.1 && a.y < b.y + b.height - 0.1 && b.y < a.y + a.height - 0.1;
@@ -44,15 +53,35 @@ test('component proportions follow role and expand safely for detailed content',
   const expanded = sizes(await layout(detailed)).get('queue');
   assert.ok(expanded.height > base.get('queue').height, 'content expands height rather than clipping');
   assert.ok(expanded.sections.every(section => section.y + section.lines.length * (section.size + 3) < expanded.height));
+
+  for (const filename of ['../examples/cenarios/cache-aside-redis.json', '../examples/cenarios/azure-blob-storage.json']) {
+    const model = JSON.parse(await readFile(new URL(filename, import.meta.url), 'utf8'));
+    const { metadata } = await layout(model);
+    for (const [id, item] of metadata) {
+      if (!['cache', 'storage'].includes(item.role)) continue;
+      assert.ok(item.content.width >= 184, `${id}: semantic shell keeps its minimum width`);
+      for (const region of item.content.textRegions) {
+        assert.ok(region.x >= 12 && region.x + region.width <= item.content.width - 12, `${id}: text stays inside the cache/storage silhouette`);
+      }
+    }
+  }
 });
-test('semantic outlines replace the rectangular shell and retain status on the silhouette', () => {
-  for (const role of ['database', 'queue']) {
+test('semantic outlines distinguish database, queue, cache and object storage shells', () => {
+  for (const role of ['database', 'queue', 'cache', 'storage', 'data-grid', 'filesystem', 'network', 'security', 'event-stream', 'pubsub', 'block-storage']) {
     const svg = elementShape(role, 0, 0, 244, 220, '#fff', '#123', true);
-    assert.ok(!svg.includes('<rect'), `${role} must not have a rectangular shell`);
+    assert.ok(svg.startsWith(`<g data-shape="${role}"><path`), `${role} must use its semantic silhouette as the outer shell`);
     assert.match(svg, /<path[^>]+fill="#fff"[^>]+stroke-dasharray="6 4"/u);
   }
+  assert.notEqual(elementShape('cache', 0, 0, 244, 220, '#fff', '#123'), elementShape('database', 0, 0, 244, 220, '#fff', '#123'));
+  assert.notEqual(elementShape('storage', 0, 0, 244, 220, '#fff', '#123'), elementShape('database', 0, 0, 244, 220, '#fff', '#123'));
   assert.match(elementShape('web', 0, 0, 244, 220, '#fff', '#123'), /<circle/u, 'browser toolbar');
   assert.match(elementShape('mobile', 0, 0, 244, 340, '#fff', '#123'), /rx="26"/u, 'device silhouette');
+});
+
+test('object storage rim remains above the reserved title and logo band', () => {
+  const shape = elementShape('storage', 0, 0, 244, 200, '#fff', '#123');
+  assert.match(shape, /M20,30 Q122,39 224,30/u);
+  assert.doesNotMatch(shape, /M20,44/u);
 });
 test('arrow tips follow final segment in all four directions', () => {
   assert.equal(arrowHead([{ x: 10, y: 0 }, { x: 10, y: 20 }]), 'M6,13 L10,20 L14,13');
@@ -68,7 +97,7 @@ test('wrap preserves long tokens and accented text', () => {
   assert.equal(token.join(''), 'abcdefghijkWWWWW');
   for (const line of token) assert.ok(textWidth(line, 10) <= 30);
 });
-for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'catalogo-tecnologias', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
+for (const name of ['simples', 'implantacao', 'denso', 'cli-local', 'tecnologias', 'tecnologias-vertical', 'catalogo-tecnologias', 'cenarios/comercio', 'cenarios/fila', 'cenarios/sincronizacao', 'cenarios/contingencia', 'cenarios/cache-aside-redis', 'cenarios/cassandra-streaming', 'cenarios/azure-blob-storage', 'cenarios/cloudflare-aws-edge', 'cenarios/rede-arquivos-grade', 'cenarios/armazenamento-tipos']) test(`${name}: PNG, containment, routing, labels and repeatability`, async () => {
   const model = JSON.parse(await readFile(new URL(`../examples/${name}.json`, import.meta.url), 'utf8'));
   const first = await render(model), second = await render(model);
   assert.deepEqual(first.png, second.png);
@@ -139,6 +168,18 @@ test('expanded brand and cloud service marks are embedded from the offline catal
   aws.instances[0].icons = ['aws-simple-queue-service'];
   const awsSvg = (await render(aws)).svg;
   assert.ok(awsSvg.includes('<title>Simple Queue Service</title>'), 'AWS service mark is embedded');
+
+  const cacheAside = JSON.parse(await readFile(new URL('../examples/cenarios/cache-aside-redis.json', import.meta.url), 'utf8'));
+  const cacheSvg = (await render(cacheAside)).svg;
+  assert.ok(cacheSvg.includes('data-shape="cache"'));
+  assert.ok(cacheSvg.includes('data-shape="storage"') === false, 'the PostgreSQL source remains a database, not object storage');
+  assert.ok(cacheSvg.includes('<title>Redis</title>'));
+
+  const cloudflareAws = JSON.parse(await readFile(new URL('../examples/cenarios/cloudflare-aws-edge.json', import.meta.url), 'utf8'));
+  const mixedSvg = (await render(cloudflareAws)).svg;
+  assert.ok(mixedSvg.includes('<title>Cloudflare</title>'));
+  assert.ok(mixedSvg.includes('aws-fargate'));
+  assert.ok(mixedSvg.includes('aws-simple-storage-service'));
 });
 test('XML metacharacters stay text; no SVG injection', async () => {
   const model = JSON.parse(await readFile(new URL('../examples/simples.json', import.meta.url), 'utf8'));
