@@ -37,7 +37,7 @@ O agente recebe escopo, regras de negócio, decisões arquiteturais, requisitos,
 | Simples/denso, tempo, memória, tamanho, inspeção | `validacao.md` e amostras em `benchmark.json`; sem promessa de economia de tokens. |
 | PR vinculado e decisão de merge/release | PR fecha #1 somente se Pedro realizar o merge; sem release nesta entrega. |
 
-Limitação deliberada registrada por orientação posterior: **a licença do código próprio e dos exemplos não foi escolhida** (`UNLICENSED`). Portanto o item original sobre exemplo sob licença de redistribuição adequada fica pendente dessa decisão, preservadas as licenças dos componentes usados. Os exemplos são originais, não contêm material corporativo e preservam fonte sob OFL e logos Devicon sob MIT, com avisos em third_party/.
+O código próprio e os exemplos originais são cobertos pela LPC/PSVL 1.0 descrita em [LICENSE](../LICENSE). A consulta visual é permitida; outros usos devem ser solicitados por e-mail a [PHnsilva1@gmail.com](mailto:PHnsilva1@gmail.com), acompanhados de uma breve descrição, e dependem de autorização expressa por escrito. Os exemplos permanecem sintéticos e não incluem material corporativo. Fontes, logos e dependências mantêm suas licenças e avisos em `third_party/`.
 
 ## Custos e fora de escopo
 
