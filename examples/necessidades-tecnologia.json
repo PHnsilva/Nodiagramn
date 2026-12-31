@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "asOf": "2026-01-15",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "reference": "arquitetura-sintetica.md#cache",
+      "revision": "r1"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "statement": "Consultar resultados recentes.",
+      "tags": [
+        "cache"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "ras": [
+    {
+      "id": "RAS-01",
+      "statement": "Reduzir leituras repetidas.",
+      "tags": [
+        "cache"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "id": "cache",
+      "role": "cache",
+      "requirementIds": [
+        "RF-01"
+      ],
+      "rasIds": [
+        "RAS-01"
+      ],
+      "constraints": [
+        {
+          "id": "C-01",
+          "kind": "max-cost",
+          "metric": "mensal",
+          "unit": "BRL",
+          "region": "teste",
+          "value": 100,
+          "maxAgeDays": 30
+        }
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-01",
+      "needId": "cache",
+      "status": "approved",
+      "technologyId": "redis",
+      "rationale": "Escolha sintética.",
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "alternatives": []
+    }
+  ],
+  "evidence": []
+}

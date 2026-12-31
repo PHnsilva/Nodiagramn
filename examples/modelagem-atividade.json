@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "diagram": "activity",
+  "title": "Consulta de títulos",
+  "elements": [
+    {
+      "type": "system",
+      "id": "portal",
+      "name": "Portal"
+    },
+    {
+      "type": "initial",
+      "id": "start"
+    },
+    {
+      "type": "action",
+      "id": "query",
+      "name": "Consultar títulos",
+      "system": "portal",
+      "icon": "action"
+    },
+    {
+      "type": "final",
+      "id": "end"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "start",
+      "to": "query"
+    },
+    {
+      "from": "query",
+      "to": "end"
+    }
+  ]
+}

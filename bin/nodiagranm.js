@@ -12,6 +12,10 @@ const help = `nodiagranm 0.2.0 — C4 de implantação, UML de atividades e caso
 Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
      node bin/nodiagranm.js config [--purpose ID] [--grouping ID] [--show|--reset] [--json]
      node bin/nodiagranm.js options [--purpose ID] [--json]
+     node bin/nodiagranm.js model --help
+     node bin/nodiagranm.js handoff route fluxo.json
+     node bin/nodiagranm.js handoff map passagem.json --diagram activity|usecase|deployment [--case ID] [--context contexto.json] [--document-context contexto-documental.json] -o modelo.json [--result resultado.json] [--root pasta]
+     node bin/nodiagranm.js handoff review modelo.json --findings achados.json -o revisao.json
      node bin/nodiagranm.js query modelo.json [--id ID] [--self|--related] [--json]
      node bin/nodiagranm.js catalog search TERMOS [--kind decisions|icons|all] [--limit 8] [--json]
      node bin/nodiagranm.js catalog show ID [--json]
@@ -40,6 +44,8 @@ Exemplo: node bin/nodiagranm.js examples/implantacao.json -o work/exemplo.png`;
 async function main(args) {
   if (args.length === 1 && ['--help', '-h'].includes(args[0])) return console.log(help);
   if (args.length === 1 && ['--version', '-v'].includes(args[0])) return console.log('0.2.0');
+  if (args[0] === 'model') return (await import('../src/modeling-cli.js')).modelingCommand(args.slice(1));
+  if (args[0] === 'handoff') return (await import('../src/handoff.js')).handoffCommand(args.slice(1));
   if (args[0] === 'catalog') return (await import('../src/technology-catalog.js')).technologyCatalogCommand(args.slice(1));
   if (['query', 'track', 'apply', 'history', 'revert', 'recover'].includes(args[0])) return incrementalCommand(args);
   if (['config', 'options'].includes(args[0])) return configurationCommand(args[0], args.slice(1));

@@ -14,20 +14,33 @@ function tracks(links, interval) {
   return used.length;
 }
 
-// Order connected use cases together. This is only visual ordering: no sequence
-// edge is introduced in the UML model or drawn in the PNG.
+// Keep dependency components together, then place independent components near
+// their primary actor. Ordering is visual only and introduces no sequence edge.
 function orderCases(model) {
-  const seen = new Set(), ordered = [];
-  const visit = id => {
+  const seen = new Set(), components = [];
+  const actorOrder = new Map(model.actors.map((actor, index) => [actor.id, index]));
+  const caseActors = new Map(model.useCases.map(c => [c.id, []]));
+  for (const rel of model.relationships.filter(r => r.type === 'association')) {
+    const actor = actorOrder.has(rel.from) ? rel.from : rel.to;
+    const useCase = actor === rel.from ? rel.to : rel.from;
+    caseActors.get(useCase).push(actorOrder.get(actor));
+  }
+  const dependencies = model.relationships.filter(r => r.type !== 'association');
+  const visit = (id, items) => {
     if (seen.has(id)) return;
-    seen.add(id); ordered.push(model.useCases.find(c => c.id === id));
-    for (const rel of model.relationships.filter(r => r.type !== 'association')) {
-      if (rel.from === id) visit(rel.to);
-      if (rel.to === id) visit(rel.from);
+    seen.add(id); items.push(model.useCases.find(c => c.id === id));
+    for (const rel of dependencies) {
+      if (rel.from === id) visit(rel.to, items);
+      if (rel.to === id) visit(rel.from, items);
     }
   };
-  for (const c of model.useCases) visit(c.id);
-  return ordered;
+  for (const c of model.useCases) {
+    if (seen.has(c.id)) continue;
+    const items = [];
+    visit(c.id, items);
+    components.push({ items, actor: Math.min(...items.flatMap(item => caseActors.get(item.id)), Infinity), index: components.length });
+  }
+  return components.sort((a, b) => a.actor - b.actor || a.index - b.index).flatMap(component => component.items);
 }
 
 export function useCaseLayout(model, style) {
@@ -67,7 +80,10 @@ export function useCaseLayout(model, style) {
   }
   const actorMap = new Map(actors.map(a => [a.id, a]));
   const associations = relations.filter(r => r.type === 'association');
-  const associationTracks = tracks(associations, r => [actorMap.get(r.from).y + 90, cy(r.to)]);
+  const associationTracks = tracks([...associations].sort((a, b) => {
+    const distance = r => Math.abs(actorMap.get(r.from).y + 90 - cy(r.to));
+    return distance(b) - distance(a);
+  }), r => [actorMap.get(r.from).y + 90, cy(r.to)]);
   const dependencies = relations.filter(r => r.type !== 'association');
   const labels = new Map(dependencies.map(r => [r, label(`«${r.type}»${r.condition ? `\n[${r.condition}]` : ''}`)[0]]));
   const dependencyTracks = tracks(dependencies, r => {
