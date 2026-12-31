@@ -17,11 +17,17 @@ As dimensões variam automaticamente por função e conteúdo: fila em faixa hor
 
 ## Instalar no Windows
 
-Pré-requisitos gratuitos: [Git](https://git-scm.com/downloads/win) e [Node.js 24 LTS ou superior com npm](https://nodejs.org/en/download). Este MVP foi validado no Windows x64 com Node 24.22.3. O instalador do Node deve disponibilizar `node` e `npm.cmd` no PowerShell; reabra o terminal após instalar.
+Pré-requisitos gratuitos: [Git](https://git-scm.com/downloads/win) e [Node.js 24 LTS ou superior com npm](https://nodejs.org/en/download). Este MVP foi validado no Windows x64 com Node 24.22.3. O instalador do Node deve disponibilizar `node` e `npm.cmd` no PowerShell. Reabra o terminal após instalar.
+
+Use uma pasta curta e gravável. A opção `core.longpaths=true` habilita caminhos longos apenas neste checkout, sem alterar a configuração global do Git.
 
 ```powershell
-git clone https://github.com/PHnsilva/Nodiagramn.git
+$src = Join-Path $env:USERPROFILE 'src'
+New-Item -ItemType Directory -Force $src | Out-Null
+Set-Location $src
+git clone -c core.longpaths=true https://github.com/PHnsilva/Nodiagramn.git nodiagranm
 Set-Location .\nodiagranm
+git config --local --get core.longpaths
 node --version
 npm.cmd --version
 npm.cmd ci --ignore-scripts
