@@ -4,6 +4,7 @@ import { InputError } from './model.js';
 import { render, validate } from './diagram.js';
 import { createModel, contextForDraft, modelingOptions, withApprovedTechnologies, contextualMarkdown } from './modeling.js';
 import { adviseTechnologies, advisePassage } from './technology-advice.js';
+import { suggestPassage } from './passage-suggestions.js';
 
 const fail = message => { throw new InputError(message); };
 const json = value => Buffer.from(JSON.stringify(value, null, 2) + '\n', 'utf8');
@@ -67,7 +68,8 @@ export async function modelingCommand(args) {
       '     nodiagranm model export modelo.json -o imagem.png [--markdown arquivo.md] [--context contexto.json]\n' +
       '     nodiagranm model preview modelo.json -o previa.png\n' +
       '     nodiagranm model advise necessidades.json [--limit 8]\n' +
-      '     nodiagranm model advise-passage passagem.json --plan plano.json [--limit 8]');
+      '     nodiagranm model advise-passage passagem.json --plan plano.json [--limit 8]\n' +
+      '     nodiagranm model suggest-passage passagem.json [--limit 3]');
     return;
   }
   if (command === 'options') {
@@ -76,6 +78,12 @@ export async function modelingCommand(args) {
     console.log(JSON.stringify(modelingOptions(o['--diagram'], {
       type: o['--type'], query: o['--query'], limit: number(o['--limit'])
     }), null, 2));
+    return;
+  }
+  if (command === 'suggest-passage') {
+    const { options: o, positional } = parse(rest, ['--limit']);
+    if (positional.length !== 1) fail('model suggest-passage exige passagem.json.');
+    console.log(JSON.stringify(suggestPassage(await readJson(positional[0], 'passagem'), { limit: number(o['--limit']) }), null, 2));
     return;
   }
   if (command === 'advise-passage') {
@@ -91,7 +99,7 @@ export async function modelingCommand(args) {
     console.log(JSON.stringify(adviseTechnologies(await readJson(positional[0], 'necessidades'), { limit: number(o['--limit']) }), null, 2));
     return;
   }
-  if (!['create', 'prepare', 'export', 'preview'].includes(command)) fail('model: use options, create, prepare, export, preview, advise ou advise-passage.');
+  if (!['create', 'prepare', 'export', 'preview'].includes(command)) fail('model: use options, create, prepare, export, preview, advise, advise-passage ou suggest-passage.');
   const allowed = command === 'preview' ? ['-o'] : command === 'export' ? ['-o', '--markdown', '--context'] : ['-o', '--context'];
   const { options: o, positional } = parse(rest, allowed);
   if (positional.length !== 1 || !o['-o']) fail('model ' + command + ' exige um arquivo de entrada e -o.');

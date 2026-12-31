@@ -430,7 +430,7 @@ export async function handoffCommand(args) {
     return;
   }
   if (command === 'map') {
-    const { input, options } = parse(rest, ['--diagram', '--case', '--context', '--document-context', '--result', '--root', '--omit-trace', '-o'], ['--omit-trace']);
+    const { input, options } = parse(rest, ['--diagram', '--case', '--context', '--document-context', '--result', '--root', '--omit-trace', '--image', '--no-markdown', '-o'], ['--omit-trace', '--no-markdown']);
     if (!options['--diagram'] || !options['-o']) fail('handoff map exige --diagram e -o modelo.json.');
     if ((options['--root'] || options['--omit-trace']) && !options['--result']) fail('--root e --omit-trace exigem --result.');
     const output = resolve(options['-o']);
@@ -446,11 +446,20 @@ export async function handoffCommand(args) {
     if (context) trace.contextSha256 = hash(context.bytes);
     if (documentContext) trace.documentContextSha256 = hash(documentContext.bytes);
     const { png, warnings } = await render(model, { preferences: {}, overrides: {} });
-    const stem = output.slice(0, -extname(output).length), image = stem + '.png', tracePath = stem + '.trace.json';
+    const stem = output.slice(0, -extname(output).length), image = options['--image'] ? resolve(options['--image']) : stem + '.png', tracePath = stem + '.trace.json';
+    if (extname(image).toLowerCase() !== '.png') fail('--image deve terminar em .png.');
+    const imageReference = relative(dirname(tracePath), image).split(sep).join('/');
+    if (isAbsolute(imageReference) || win32.isAbsolute(imageReference)) fail('O PNG e o rastreio devem estar na mesma unidade.');
     const markdown = stem + '.md';
-    const documentBytes = Buffer.from(contextualMarkdown(model, { context: documentContext?.value, trace, passage: passage.value }), 'utf8');
-    trace.contextDocument = { path: basename(markdown), sha256: hash(documentBytes) };
-    const files = [[output, modelBytes], [image, png], [tracePath, jsonBytes(trace)], [markdown, documentBytes]];
+    trace.title = model.title;
+    trace.image = { path: imageReference, sha256: hash(png) };
+    let documentBytes;
+    if (!options['--no-markdown']) {
+      documentBytes = Buffer.from(contextualMarkdown(model, { context: documentContext?.value, trace, passage: passage.value }), 'utf8');
+      trace.contextDocument = { path: basename(markdown), sha256: hash(documentBytes) };
+    }
+    const files = [[output, modelBytes], [image, png], [tracePath, jsonBytes(trace)]];
+    if (documentBytes) files.push([markdown, documentBytes]);
     if (options['--result']) {
       const outputs = [['diagram-source', output], ['diagram-image', image]];
       if (!options['--omit-trace']) outputs.push(['diagram-trace', tracePath]);
@@ -459,7 +468,7 @@ export async function handoffCommand(args) {
     }
     await writeNew(files);
     for (const warning of [...trace.notes, ...warnings]) console.error('Aviso: ' + warning);
-    console.log(JSON.stringify({ source: output, image, trace: tracePath, markdown }, null, 2));
+    console.log(JSON.stringify({ source: output, image, trace: tracePath, ...(documentBytes ? { markdown } : {}) }, null, 2));
     return;
   }
   if (command === 'review') {

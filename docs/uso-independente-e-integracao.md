@@ -48,6 +48,23 @@ node .\bin\nodiagranm.js handoff map .\examples\passagem-mytools.json --diagram 
 
 A validação aceita extensões do Dodocx na passagem, incluindo `sources[].revision`, `requirements[].kind`, `useCases[].sourceIds`, `architecture[].kind`, `workItems[].sourceIds` e `uiFlows[].sourceIds`. Referências conhecidas são verificadas. Os campos `kind` e extensões desconhecidas não definem a notação nem criam relações. O rastreio inclui IDs pertinentes, fontes, revisão da passagem, revisões de fontes disponíveis, perguntas abertas e hashes dos arquivos de entrada e do modelo gerado. `sharesSourceWithSelection` indica compartilhamento de fonte, sem confirmar a relação semântica da pergunta com o recorte.
 
+### PNG e arquivos técnicos em pastas separadas
+
+Com as pastas de destino existentes, `--image` define o caminho do PNG e `--no-markdown`
+omite o Markdown individual. Sem essas opções o comportamento anterior é preservado.
+
+```powershell
+New-Item -ItemType Directory -Force .\.mytools, .\docs\arquitetura\diagramas | Out-Null
+node .\bin\nodiagranm.js handoff map .\examples\passagem-mytools.json --diagram usecase -o .\.mytools\casos.json --image .\docs\arquitetura\diagramas\casos.png --no-markdown --result .\.mytools\resultado.json --root .
+```
+
+O rastreio `casos.trace.json` fica ao lado do JSON nativo. `title` reproduz o título do modelo.
+`image.path` é relativo à pasta do rastreio e `image.sha256` identifica o PNG. O rastreio mantém
+os IDs nativos, vínculos, fontes, revisão e hashes de entrada e modelo. Quando o Markdown
+individual é omitido, `contextDocument` não é emitido. Um gerador de documento geral pode
+usar o título e a imagem validada, com links relativos à sua própria pasta. As referências
+internas do rastreio não precisam ser publicadas no documento geral.
+
 ## Revisar um modelo existente
 
 A revisão recebe achados preparados pelo autor. Cada achado informa localização, IDs afetados, evidências, impacto e sugestão. Evidência ausente fica marcada como pendente. A CLI verifica a estrutura do modelo e os IDs informados, registra o hash do original e grava um relatório separado.
