@@ -1,0 +1,2791 @@
+{
+  "version": 1,
+  "pathBase": "nodiagramn-root",
+  "technologies": [
+    {
+      "id": "activemq-artemis",
+      "name": "Apache ActiveMQ Artemis",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://activemq.apache.org/components/artemis/documentation/",
+      "icon": null
+    },
+    {
+      "id": "aerospike",
+      "name": "Aerospike",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://aerospike.com/docs/",
+      "icon": {
+        "id": "aerospike",
+        "scope": "product",
+        "file": "assets/icons/devicon/aerospike.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "airflow",
+      "name": "Apache Airflow",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://airflow.apache.org/docs/",
+      "icon": {
+        "id": "apacheairflow",
+        "scope": "product",
+        "file": "assets/icons/devicon/apacheairflow.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "amazon-bedrock",
+      "name": "Amazon Bedrock",
+      "environment": "AWS",
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/bedrock/",
+      "icon": {
+        "id": "aws-bedrock",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-bedrock.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "amazon-cognito",
+      "name": "Amazon Cognito",
+      "environment": "AWS",
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/cognito/",
+      "icon": {
+        "id": "aws-cognito",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-cognito.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "amazon-neptune",
+      "name": "Amazon Neptune",
+      "environment": "AWS",
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/neptune/",
+      "icon": {
+        "id": "aws-neptune",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-neptune.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "amazon-sagemaker",
+      "name": "Amazon SageMaker AI",
+      "environment": "AWS",
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/sagemaker/",
+      "icon": {
+        "id": "aws-sagemaker-ai",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-sagemaker-ai.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "angular",
+      "name": "Angular",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://angular.dev/",
+      "icon": {
+        "id": "angular",
+        "scope": "product",
+        "file": "assets/icons/angular.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "ansible",
+      "name": "Ansible",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://docs.ansible.com/",
+      "icon": {
+        "id": "ansible",
+        "scope": "product",
+        "file": "assets/icons/ansible.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "apache-beam",
+      "name": "Apache Beam",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://beam.apache.org/documentation/",
+      "icon": null
+    },
+    {
+      "id": "apache-druid",
+      "name": "Apache Druid",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://druid.apache.org/docs/latest/",
+      "icon": null
+    },
+    {
+      "id": "apache-flink",
+      "name": "Apache Flink",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://flink.apache.org/documentation/",
+      "icon": null
+    },
+    {
+      "id": "apache-ignite",
+      "name": "Apache Ignite",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://ignite.apache.org/docs/latest/",
+      "icon": {
+        "id": "apacheignite",
+        "scope": "product",
+        "file": "assets/icons/devicon/apacheignite.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "apache-kafka",
+      "name": "Apache Kafka",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://kafka.apache.org/documentation/",
+      "icon": {
+        "id": "apachekafka",
+        "scope": "product",
+        "file": "assets/icons/kafka.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "apache-nifi",
+      "name": "Apache NiFi",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://nifi.apache.org/documentation/",
+      "icon": null
+    },
+    {
+      "id": "apache-pulsar",
+      "name": "Apache Pulsar",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://pulsar.apache.org/docs/next/",
+      "icon": {
+        "id": "pulsar",
+        "scope": "product",
+        "file": "assets/icons/pulsar.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "apache-spark",
+      "name": "Apache Spark",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://spark.apache.org/docs/latest/",
+      "icon": {
+        "id": "apachespark",
+        "scope": "product",
+        "file": "assets/icons/devicon/apachespark.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "apache-superset",
+      "name": "Apache Superset",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://superset.apache.org/docs/intro",
+      "icon": null
+    },
+    {
+      "id": "apigee",
+      "name": "Google Apigee",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/apigee/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "argo-cd",
+      "name": "Argo CD",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://argo-cd.readthedocs.io/en/stable/",
+      "icon": {
+        "id": "argocd",
+        "scope": "product",
+        "file": "assets/icons/devicon/argocd.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "aspnet-core",
+      "name": "ASP.NET Core",
+      "environment": "Microsoft",
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/aspnet/core/",
+      "icon": {
+        "id": "dot-net",
+        "scope": "family",
+        "file": "assets/icons/dotnet.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "aurora-mysql",
+      "name": "Amazon Aurora MySQL",
+      "environment": "AWS",
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/",
+      "icon": {
+        "id": "aws-aurora",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-aurora.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aurora-postgresql",
+      "name": "Amazon Aurora PostgreSQL",
+      "environment": "AWS",
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/",
+      "icon": {
+        "id": "aws-aurora",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-aurora.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "auth0",
+      "name": "Auth0",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://auth0.com/docs",
+      "icon": null
+    },
+    {
+      "id": "aws-api-gateway",
+      "name": "Amazon API Gateway",
+      "environment": "AWS",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/apigateway/",
+      "icon": {
+        "id": "aws-api-gateway",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-api-gateway.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-application-load-balancer",
+      "name": "AWS Application Load Balancer",
+      "environment": "AWS",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html",
+      "icon": {
+        "id": "aws-elastic-load-balancing",
+        "scope": "family",
+        "file": "assets/icons/aws/service/aws-elastic-load-balancing.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-cloudfront",
+      "name": "Amazon CloudFront",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
+      "icon": {
+        "id": "aws-cloudfront",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-cloudfront.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-cloudwatch",
+      "name": "Amazon CloudWatch",
+      "environment": "AWS",
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/cloudwatch/",
+      "icon": {
+        "id": "aws-cloudwatch",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-cloudwatch.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-ebs",
+      "name": "Amazon EBS",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+      "icon": {
+        "id": "aws-elastic-block-store",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-elastic-block-store.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-ec2",
+      "name": "Amazon EC2",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/ec2/",
+      "icon": {
+        "id": "aws-ec2",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-ec2.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-ecs",
+      "name": "Amazon ECS",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "aws-fargate"
+      ],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/",
+      "icon": {
+        "id": "aws-elastic-container-service",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-elastic-container-service.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-efs",
+      "name": "Amazon Elastic File System",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+      "icon": {
+        "id": "aws-resource-res-storage-amazon-elastic-file-system-file-system",
+        "scope": "product",
+        "file": "assets/icons/aws/resource/aws-resource-res-storage-amazon-elastic-file-system-file-system.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-eks",
+      "name": "Amazon EKS",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/eks/",
+      "icon": {
+        "id": "aws-elastic-kubernetes-service",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-elastic-kubernetes-service.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-elasticache",
+      "name": "Amazon ElastiCache",
+      "environment": "AWS",
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.corecomponents.html",
+      "icon": {
+        "id": "aws-elasticache",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-elasticache.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-eventbridge",
+      "name": "Amazon EventBridge",
+      "environment": "AWS",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/eventbridge/",
+      "icon": {
+        "id": "aws-eventbridge",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-eventbridge.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-fargate",
+      "name": "AWS Fargate",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html",
+      "icon": {
+        "id": "aws-fargate",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-fargate.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-fsx",
+      "name": "Amazon FSx",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/fsx/",
+      "icon": {
+        "id": "aws-fsx",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-fsx.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-kinesis",
+      "name": "Amazon Kinesis Data Streams",
+      "environment": "AWS",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/streams/latest/dev/",
+      "icon": {
+        "id": "aws-kinesis",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-kinesis.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-lambda",
+      "name": "AWS Lambda",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "aws-api-gateway",
+        "aws-sqs",
+        "aws-cloudwatch"
+      ],
+      "docsUrl": "https://docs.aws.amazon.com/lambda/",
+      "icon": {
+        "id": "aws-lambda",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-lambda.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-rds",
+      "name": "Amazon RDS",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "aurora-postgresql",
+        "aurora-mysql"
+      ],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/",
+      "icon": {
+        "id": "aws-rds",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-rds.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-route53",
+      "name": "Amazon Route 53",
+      "environment": "AWS",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html",
+      "icon": {
+        "id": "aws-route-53",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-route-53.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-s3",
+      "name": "Amazon S3",
+      "environment": "AWS",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "aws-cloudfront"
+      ],
+      "docsUrl": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/",
+      "icon": {
+        "id": "aws-simple-storage-service",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-simple-storage-service.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-secrets-manager",
+      "name": "AWS Secrets Manager",
+      "environment": "AWS",
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/secretsmanager/",
+      "icon": {
+        "id": "aws-secrets-manager",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-secrets-manager.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-sns",
+      "name": "Amazon SNS",
+      "environment": "AWS",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/sns/",
+      "icon": {
+        "id": "aws-simple-notification-service",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-simple-notification-service.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-sqs",
+      "name": "Amazon SQS",
+      "environment": "AWS",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/",
+      "icon": {
+        "id": "aws-simple-queue-service",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-simple-queue-service.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-step-functions",
+      "name": "AWS Step Functions",
+      "environment": "AWS",
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html",
+      "icon": {
+        "id": "aws-step-functions",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-step-functions.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "aws-waf",
+      "name": "AWS WAF",
+      "environment": "AWS",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+      "icon": {
+        "id": "aws-waf",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-waf.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-ai-foundry",
+      "name": "Azure AI Foundry",
+      "environment": "Azure",
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/ai-foundry/",
+      "icon": {
+        "id": "azure",
+        "scope": "vendor",
+        "file": "assets/icons/azure.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "azure-aks",
+      "name": "Azure Kubernetes Service",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "azure-container-registry"
+      ],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/aks/",
+      "icon": {
+        "id": "azure-service-kubernetes-services",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-kubernetes-services.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-api-management",
+      "name": "Azure API Management",
+      "environment": "Azure",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/api-management/",
+      "icon": {
+        "id": "azure-service-api-management-services",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-api-management-services.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-app-service",
+      "name": "Azure App Service",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/app-service/overview",
+      "icon": {
+        "id": "azure-service-app-services",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-app-services.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-application-gateway",
+      "name": "Azure Application Gateway",
+      "environment": "Azure",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
+      "icon": {
+        "id": "azure-service-application-gateways",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-application-gateways.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-blob-storage",
+      "name": "Azure Blob Storage",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/storage/blobs/",
+      "icon": {
+        "id": "azure-service-storage-container",
+        "scope": "family",
+        "file": "assets/icons/azure-services/azure-service-storage-container.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-container-apps",
+      "name": "Azure Container Apps",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/container-apps/",
+      "icon": {
+        "id": "azure-service-container-apps-environments",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-container-apps-environments.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-container-registry",
+      "name": "Azure Container Registry",
+      "environment": "Azure",
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro",
+      "icon": {
+        "id": "azure-service-container-registries",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-container-registries.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-data-lake-storage-gen2",
+      "name": "Azure Data Lake Storage Gen2",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
+      "icon": {
+        "id": "azure-service-storage-accounts",
+        "scope": "family",
+        "file": "assets/icons/azure-services/azure-service-storage-accounts.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-devops",
+      "name": "Azure DevOps",
+      "environment": "Azure",
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/devops/",
+      "icon": {
+        "id": "azure-service-azure-devops",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-azure-devops.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-event-hubs",
+      "name": "Azure Event Hubs",
+      "environment": "Azure",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/event-hubs/",
+      "icon": {
+        "id": "azure-service-event-hubs",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-event-hubs.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-files",
+      "name": "Azure Files",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction",
+      "icon": {
+        "id": "azure-service-files",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-files.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-front-door",
+      "name": "Azure Front Door",
+      "environment": "Azure",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
+      "icon": {
+        "id": "azure-service-front-door-and-cdn-profiles",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-front-door-and-cdn-profiles.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-functions",
+      "name": "Azure Functions",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "azure-service-bus",
+        "azure-monitor"
+      ],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/azure-functions/",
+      "icon": {
+        "id": "azure-service-function-apps",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-function-apps.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-key-vault",
+      "name": "Azure Key Vault",
+      "environment": "Azure",
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/key-vault/",
+      "icon": {
+        "id": "azure-service-key-vaults",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-key-vaults.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-managed-disks",
+      "name": "Azure Managed Disks",
+      "environment": "Azure",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
+      "icon": {
+        "id": "azure-service-disks",
+        "scope": "family",
+        "file": "assets/icons/azure-services/azure-service-disks.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-managed-redis",
+      "name": "Azure Managed Redis",
+      "environment": "Azure",
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/redis/overview",
+      "icon": {
+        "id": "azure-service-azure-managed-redis",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-azure-managed-redis.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-monitor",
+      "name": "Azure Monitor",
+      "environment": "Azure",
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/azure-monitor/",
+      "icon": {
+        "id": "azure-service-monitor",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-monitor.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-openai",
+      "name": "Azure OpenAI Service",
+      "environment": "Azure",
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [
+        "azure-ai-foundry"
+      ],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/ai-services/openai/",
+      "icon": {
+        "id": "azure-service-azure-openai",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-azure-openai.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-service-bus",
+      "name": "Azure Service Bus",
+      "environment": "Azure",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/",
+      "icon": {
+        "id": "azure-service-azure-service-bus",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-azure-service-bus.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-sql-database",
+      "name": "Azure SQL Database",
+      "environment": "Azure",
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/azure-sql/database/",
+      "icon": {
+        "id": "azure-service-sql-database",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-sql-database.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "azure-storage-queue",
+      "name": "Azure Queue Storage",
+      "environment": "Azure",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/storage/queues/storage-queues-introduction",
+      "icon": {
+        "id": "azure-service-storage-queue",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-storage-queue.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "backstage",
+      "name": "Backstage",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://backstage.io/docs/",
+      "icon": null
+    },
+    {
+      "id": "bigquery",
+      "name": "Google BigQuery",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/bigquery/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cassandra",
+      "name": "Apache Cassandra",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://cassandra.apache.org/doc/latest/",
+      "icon": {
+        "id": "cassandra",
+        "scope": "product",
+        "file": "assets/icons/cassandra.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "clickhouse",
+      "name": "ClickHouse",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://clickhouse.com/docs",
+      "icon": {
+        "id": "clickhouse",
+        "scope": "product",
+        "file": "assets/icons/clickhouse.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloud-spanner",
+      "name": "Google Cloud Spanner",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/spanner/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloud-sql",
+      "name": "Google Cloud SQL",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/sql/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-cdn",
+      "name": "Cloudflare CDN e segurança",
+      "environment": "Cloudflare",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-d1",
+      "name": "Cloudflare D1",
+      "environment": "Cloudflare",
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/d1/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-dns",
+      "name": "Cloudflare DNS",
+      "environment": "Cloudflare",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/dns/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-durable-objects",
+      "name": "Cloudflare Durable Objects",
+      "environment": "Cloudflare",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/durable-objects/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-pages",
+      "name": "Cloudflare Pages",
+      "environment": "Cloudflare",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "cloudflare-workers"
+      ],
+      "docsUrl": "https://developers.cloudflare.com/pages/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-queues",
+      "name": "Cloudflare Queues",
+      "environment": "Cloudflare",
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/queues/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-r2",
+      "name": "Cloudflare R2",
+      "environment": "Cloudflare",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/r2/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-waf",
+      "name": "Cloudflare WAF",
+      "environment": "Cloudflare",
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/waf/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-workers",
+      "name": "Cloudflare Workers",
+      "environment": "Cloudflare",
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [
+        "cloudflare-r2",
+        "cloudflare-queues",
+        "cloudflare-d1"
+      ],
+      "docsUrl": "https://developers.cloudflare.com/workers/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cloudflare-workers-kv",
+      "name": "Cloudflare Workers KV",
+      "environment": "Cloudflare",
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://developers.cloudflare.com/kv/",
+      "icon": {
+        "id": "cloudflare",
+        "scope": "vendor",
+        "file": "assets/icons/cloudflare.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "cockroachdb",
+      "name": "CockroachDB",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://www.cockroachlabs.com/docs/",
+      "icon": null
+    },
+    {
+      "id": "cosmos-db",
+      "name": "Azure Cosmos DB",
+      "environment": "Azure",
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/azure/cosmos-db/",
+      "icon": {
+        "id": "azure-service-azure-cosmos-db",
+        "scope": "product",
+        "file": "assets/icons/azure-services/azure-service-azure-cosmos-db.svg",
+        "source": "azure-architecture-icons"
+      }
+    },
+    {
+      "id": "couchbase",
+      "name": "Couchbase",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://docs.couchbase.com/",
+      "icon": {
+        "id": "couchbase",
+        "scope": "product",
+        "file": "assets/icons/devicon/couchbase.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "couchdb",
+      "name": "Apache CouchDB",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://docs.couchdb.org/en/stable/",
+      "icon": {
+        "id": "couchdb",
+        "scope": "product",
+        "file": "assets/icons/devicon/couchdb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "dagster",
+      "name": "Dagster",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://docs.dagster.io/",
+      "icon": null
+    },
+    {
+      "id": "databricks",
+      "name": "Databricks",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.databricks.com/",
+      "icon": null
+    },
+    {
+      "id": "datadog",
+      "name": "Datadog",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.datadoghq.com/",
+      "icon": {
+        "id": "datadog",
+        "scope": "product",
+        "file": "assets/icons/datadog.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "dbt",
+      "name": "dbt",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://docs.getdbt.com/",
+      "icon": null
+    },
+    {
+      "id": "debezium",
+      "name": "Debezium",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://debezium.io/documentation/",
+      "icon": null
+    },
+    {
+      "id": "django",
+      "name": "Django",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://docs.djangoproject.com/en/stable/",
+      "icon": null
+    },
+    {
+      "id": "docker",
+      "name": "Docker",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://docs.docker.com/",
+      "icon": {
+        "id": "docker",
+        "scope": "product",
+        "file": "assets/icons/docker.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "documentdb",
+      "name": "Amazon DocumentDB",
+      "environment": "AWS",
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/documentdb/",
+      "icon": {
+        "id": "aws-documentdb",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-documentdb.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "dotnet-maui",
+      "name": ".NET MAUI",
+      "environment": "Microsoft",
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/dotnet/maui/",
+      "icon": {
+        "id": "dot-net",
+        "scope": "family",
+        "file": "assets/icons/dotnet.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "dragonfly",
+      "name": "Dragonfly",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://www.dragonflydb.io/docs/",
+      "icon": null
+    },
+    {
+      "id": "dynamodb",
+      "name": "Amazon DynamoDB",
+      "environment": "AWS",
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/amazondynamodb/",
+      "icon": {
+        "id": "dynamodb",
+        "scope": "product",
+        "file": "assets/icons/dynamodb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "elastic-observability",
+      "name": "Elastic Observability",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://www.elastic.co/guide/en/observability/current/index.html",
+      "icon": {
+        "id": "elasticsearch",
+        "scope": "vendor",
+        "file": "assets/icons/elasticsearch.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "elasticsearch",
+      "name": "Elasticsearch",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://www.elastic.co/guide/index.html",
+      "icon": {
+        "id": "elasticsearch",
+        "scope": "product",
+        "file": "assets/icons/elasticsearch.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "entra",
+      "name": "Microsoft Entra ID",
+      "environment": "Microsoft",
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/entra/",
+      "icon": {
+        "id": "entra",
+        "scope": "product",
+        "file": "assets/icons/entra.svg",
+        "source": "microsoft-entra-icons"
+      }
+    },
+    {
+      "id": "envoy",
+      "name": "Envoy Proxy",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://www.envoyproxy.io/docs/envoy/latest/",
+      "icon": {
+        "id": "envoy",
+        "scope": "product",
+        "file": "assets/icons/envoy.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "fastapi",
+      "name": "FastAPI",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://fastapi.tiangolo.com/",
+      "icon": {
+        "id": "fastapi",
+        "scope": "product",
+        "file": "assets/icons/fastapi.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "firestore",
+      "name": "Cloud Firestore",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://firebase.google.com/docs/firestore",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "fivetran",
+      "name": "Fivetran",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://fivetran.com/docs",
+      "icon": null
+    },
+    {
+      "id": "flutter",
+      "name": "Flutter",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://docs.flutter.dev/",
+      "icon": {
+        "id": "flutter",
+        "scope": "product",
+        "file": "assets/icons/flutter.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "github-actions",
+      "name": "GitHub Actions",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://docs.github.com/en/actions",
+      "icon": {
+        "id": "githubactions",
+        "scope": "product",
+        "file": "assets/icons/github-actions.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "gitlab-ci",
+      "name": "GitLab CI/CD",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://docs.gitlab.com/ci/",
+      "icon": {
+        "id": "gitlab",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/gitlab.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://go.dev/doc/",
+      "icon": {
+        "id": "go",
+        "scope": "product",
+        "file": "assets/icons/go.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-artifact-registry",
+      "name": "Google Artifact Registry",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/artifact-registry/docs/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-bigtable",
+      "name": "Google Cloud Bigtable",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/bigtable/docs/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-armor",
+      "name": "Google Cloud Armor",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.cloud.google.com/armor/docs/cloud-armor-overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-cdn",
+      "name": "Google Cloud CDN",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/cdn/docs/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-dns",
+      "name": "Google Cloud DNS",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/dns/docs/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-load-balancing",
+      "name": "Google Cloud Load Balancing",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/load-balancing/docs/load-balancing-overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-operations",
+      "name": "Google Cloud Operations",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/products/operations",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-run",
+      "name": "Google Cloud Run",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/run/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-run-functions",
+      "name": "Cloud Run functions",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/functions/docs/concepts/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-cloud-storage",
+      "name": "Google Cloud Storage",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/storage/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-compute-engine",
+      "name": "Google Compute Engine",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/compute/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-filestore",
+      "name": "Google Cloud Filestore",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/filestore/docs/overview",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-gke",
+      "name": "Google Kubernetes Engine",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/kubernetes-engine/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-memorystore",
+      "name": "Google Cloud Memorystore",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://docs.cloud.google.com/memorystore/docs/redis/",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-persistent-disk",
+      "name": "Google Cloud Persistent Disk",
+      "environment": null,
+      "category": "nuvem-computacao-e-armazenamento",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/compute/docs/disks",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-pubsub",
+      "name": "Google Cloud Pub/Sub",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/pubsub/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "google-secret-manager",
+      "name": "Google Secret Manager",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/secret-manager/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "grafana",
+      "name": "Grafana",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://grafana.com/docs/",
+      "icon": {
+        "id": "grafana",
+        "scope": "product",
+        "file": "assets/icons/grafana.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "graphql",
+      "name": "GraphQL",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://graphql.org/learn/",
+      "icon": null
+    },
+    {
+      "id": "grpc",
+      "name": "gRPC",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://grpc.io/docs/",
+      "icon": {
+        "id": "grpc",
+        "scope": "product",
+        "file": "assets/icons/devicon/grpc.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "hazelcast",
+      "name": "Hazelcast",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://docs.hazelcast.com/",
+      "icon": null
+    },
+    {
+      "id": "hbase",
+      "name": "Apache HBase",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://hbase.apache.org/book.html",
+      "icon": null
+    },
+    {
+      "id": "helm",
+      "name": "Helm",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://helm.sh/docs/",
+      "icon": {
+        "id": "helm",
+        "scope": "product",
+        "file": "assets/icons/helm.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "hugging-face-hub",
+      "name": "Hugging Face Hub",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://huggingface.co/docs/hub/",
+      "icon": null
+    },
+    {
+      "id": "ibm-mq",
+      "name": "IBM MQ",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://www.ibm.com/docs/en/ibm-mq",
+      "icon": null
+    },
+    {
+      "id": "influxdb",
+      "name": "InfluxDB",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://docs.influxdata.com/",
+      "icon": {
+        "id": "influxdb",
+        "scope": "product",
+        "file": "assets/icons/devicon/influxdb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "ionic",
+      "name": "Ionic",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://ionicframework.com/docs",
+      "icon": {
+        "id": "ionic",
+        "scope": "product",
+        "file": "assets/icons/ionic.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "istio",
+      "name": "Istio",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://istio.io/latest/docs/",
+      "icon": {
+        "id": "istio",
+        "scope": "product",
+        "file": "assets/icons/devicon/istio.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "jaeger",
+      "name": "Jaeger",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://www.jaegertracing.io/docs/latest/",
+      "icon": {
+        "id": "jaegertracing",
+        "scope": "product",
+        "file": "assets/icons/devicon/jaegertracing.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "janusgraph",
+      "name": "JanusGraph",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://docs.janusgraph.org/",
+      "icon": null
+    },
+    {
+      "id": "java",
+      "name": "Java",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://docs.oracle.com/en/java/",
+      "icon": {
+        "id": "java",
+        "scope": "product",
+        "file": "assets/icons/java.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "jenkins",
+      "name": "Jenkins",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://www.jenkins.io/doc/",
+      "icon": {
+        "id": "jenkins",
+        "scope": "product",
+        "file": "assets/icons/devicon/jenkins.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "kafka-connect",
+      "name": "Kafka Connect",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://kafka.apache.org/documentation/#connect",
+      "icon": {
+        "id": "apachekafka",
+        "scope": "family",
+        "file": "assets/icons/kafka.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "keycloak",
+      "name": "Keycloak",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://www.keycloak.org/documentation",
+      "icon": null
+    },
+    {
+      "id": "kong-gateway",
+      "name": "Kong Gateway",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://docs.konghq.com/gateway/latest/",
+      "icon": null
+    },
+    {
+      "id": "kubeflow",
+      "name": "Kubeflow",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://www.kubeflow.org/docs/",
+      "icon": {
+        "id": "kubeflow",
+        "scope": "product",
+        "file": "assets/icons/devicon/kubeflow.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "kubernetes",
+      "name": "Kubernetes",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://kubernetes.io/docs/home/",
+      "icon": {
+        "id": "kubernetes",
+        "scope": "product",
+        "file": "assets/icons/kubernetes.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "langchain",
+      "name": "LangChain",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://docs.langchain.com/",
+      "icon": null
+    },
+    {
+      "id": "linkerd",
+      "name": "Linkerd",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://linkerd.io/2.18/overview/",
+      "icon": null
+    },
+    {
+      "id": "loki",
+      "name": "Grafana Loki",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://grafana.com/docs/loki/latest/",
+      "icon": {
+        "id": "grafanaloki",
+        "scope": "product",
+        "file": "assets/icons/devicon/grafanaloki.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "mariadb",
+      "name": "MariaDB",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://mariadb.com/kb/en/documentation/",
+      "icon": {
+        "id": "mariadb",
+        "scope": "product",
+        "file": "assets/icons/mariadb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "memcached",
+      "name": "Memcached",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://docs.memcached.org/",
+      "icon": {
+        "id": "memcached",
+        "scope": "product",
+        "file": "assets/icons/devicon/memcached.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "metabase",
+      "name": "Metabase",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://www.metabase.com/docs/latest/",
+      "icon": {
+        "id": "metabase",
+        "scope": "product",
+        "file": "assets/icons/devicon/metabase.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "micronaut",
+      "name": "Micronaut",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://docs.micronaut.io/latest/guide/",
+      "icon": null
+    },
+    {
+      "id": "milvus",
+      "name": "Milvus",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://milvus.io/docs",
+      "icon": null
+    },
+    {
+      "id": "mlflow",
+      "name": "MLflow",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://mlflow.org/docs/latest/",
+      "icon": null
+    },
+    {
+      "id": "mongodb",
+      "name": "MongoDB",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://www.mongodb.com/docs/",
+      "icon": {
+        "id": "mongodb",
+        "scope": "product",
+        "file": "assets/icons/mongodb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "mysql",
+      "name": "MySQL",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://dev.mysql.com/doc/",
+      "icon": {
+        "id": "mysql",
+        "scope": "product",
+        "file": "assets/icons/mysql.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nats",
+      "name": "NATS",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.nats.io/",
+      "icon": {
+        "id": "nats",
+        "scope": "product",
+        "file": "assets/icons/nats.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "neo4j",
+      "name": "Neo4j",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://neo4j.com/docs/",
+      "icon": {
+        "id": "neo4j",
+        "scope": "product",
+        "file": "assets/icons/devicon/neo4j.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nestjs",
+      "name": "NestJS",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://docs.nestjs.com/",
+      "icon": {
+        "id": "nestjs",
+        "scope": "product",
+        "file": "assets/icons/nestjs.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "new-relic",
+      "name": "New Relic",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.newrelic.com/",
+      "icon": {
+        "id": "newrelic",
+        "scope": "product",
+        "file": "assets/icons/devicon/newrelic.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nextjs",
+      "name": "Next.js",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://nextjs.org/docs",
+      "icon": {
+        "id": "nextjs",
+        "scope": "product",
+        "file": "assets/icons/nextjs.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nginx",
+      "name": "NGINX",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://nginx.org/en/docs/",
+      "icon": {
+        "id": "nginx",
+        "scope": "product",
+        "file": "assets/icons/nginx.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://nodejs.org/docs/latest/api/",
+      "icon": {
+        "id": "nodejs",
+        "scope": "product",
+        "file": "assets/icons/nodejs.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "nuxt",
+      "name": "Nuxt",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://nuxt.com/docs",
+      "icon": {
+        "id": "nuxt",
+        "scope": "product",
+        "file": "assets/icons/devicon/nuxt.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "okta",
+      "name": "Okta",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://developer.okta.com/docs/",
+      "icon": {
+        "id": "okta",
+        "scope": "product",
+        "file": "assets/icons/devicon/okta.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://github.com/ollama/ollama/blob/main/README.md",
+      "icon": {
+        "id": "ollama",
+        "scope": "product",
+        "file": "assets/icons/devicon/ollama.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "open-policy-agent",
+      "name": "Open Policy Agent",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://www.openpolicyagent.org/docs/latest/",
+      "icon": null
+    },
+    {
+      "id": "openai-api",
+      "name": "OpenAI API",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://platform.openai.com/docs/",
+      "icon": null
+    },
+    {
+      "id": "opensearch",
+      "name": "OpenSearch",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://opensearch.org/docs/latest/",
+      "icon": null
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://opentelemetry.io/docs/",
+      "icon": {
+        "id": "opentelemetry",
+        "scope": "product",
+        "file": "assets/icons/opentelemetry.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "opentofu",
+      "name": "OpenTofu",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://opentofu.org/docs/",
+      "icon": null
+    },
+    {
+      "id": "oracle-database",
+      "name": "Oracle Database",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://docs.oracle.com/en/database/",
+      "icon": {
+        "id": "oracle",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/oracle.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "packer",
+      "name": "Packer",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://developer.hashicorp.com/packer/docs",
+      "icon": {
+        "id": "packer",
+        "scope": "product",
+        "file": "assets/icons/devicon/packer.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "pinecone",
+      "name": "Pinecone",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://docs.pinecone.io/",
+      "icon": null
+    },
+    {
+      "id": "ping-identity",
+      "name": "Ping Identity",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.pingidentity.com/",
+      "icon": null
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://www.postgresql.org/docs/current/",
+      "icon": {
+        "id": "postgresql",
+        "scope": "product",
+        "file": "assets/icons/postgresql.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "power-bi",
+      "name": "Microsoft Power BI",
+      "environment": "Microsoft",
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/power-bi/",
+      "icon": null
+    },
+    {
+      "id": "prometheus",
+      "name": "Prometheus",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://prometheus.io/docs/",
+      "icon": {
+        "id": "prometheus",
+        "scope": "product",
+        "file": "assets/icons/prometheus.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "prometheus-monitoring",
+      "name": "Prometheus",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://prometheus.io/docs/",
+      "icon": {
+        "id": "prometheus",
+        "scope": "product",
+        "file": "assets/icons/prometheus.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "pulumi",
+      "name": "Pulumi",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://www.pulumi.com/docs/",
+      "icon": {
+        "id": "pulumi",
+        "scope": "product",
+        "file": "assets/icons/devicon/pulumi.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "quarkus",
+      "name": "Quarkus",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://quarkus.io/guides/",
+      "icon": {
+        "id": "quarkus",
+        "scope": "product",
+        "file": "assets/icons/devicon/quarkus.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "questdb",
+      "name": "QuestDB",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://questdb.com/docs/",
+      "icon": null
+    },
+    {
+      "id": "rabbitmq",
+      "name": "RabbitMQ",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://www.rabbitmq.com/docs",
+      "icon": {
+        "id": "rabbitmq",
+        "scope": "product",
+        "file": "assets/icons/rabbitmq.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "ray",
+      "name": "Ray",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://docs.ray.io/",
+      "icon": null
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://react.dev/",
+      "icon": {
+        "id": "react",
+        "scope": "product",
+        "file": "assets/icons/react.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "react-native",
+      "name": "React Native",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://reactnative.dev/docs/getting-started",
+      "icon": {
+        "id": "reactnative",
+        "scope": "product",
+        "file": "assets/icons/react-native.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "redis",
+      "name": "Redis",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://redis.io/docs/latest/",
+      "icon": {
+        "id": "redis",
+        "scope": "product",
+        "file": "assets/icons/redis.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "redpanda",
+      "name": "Redpanda",
+      "environment": null,
+      "category": "filas-eventos-streaming",
+      "relatedIds": [],
+      "docsUrl": "https://docs.redpanda.com/",
+      "icon": null
+    },
+    {
+      "id": "redshift",
+      "name": "Amazon Redshift",
+      "environment": "AWS",
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.aws.amazon.com/redshift/",
+      "icon": {
+        "id": "aws-redshift",
+        "scope": "product",
+        "file": "assets/icons/aws/service/aws-redshift.svg",
+        "source": "aws-architecture-icons"
+      }
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://doc.rust-lang.org/book/",
+      "icon": {
+        "id": "rust",
+        "scope": "product",
+        "file": "assets/icons/rust.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "scylladb",
+      "name": "ScyllaDB",
+      "environment": null,
+      "category": "documento-coluna-chave-valor",
+      "relatedIds": [],
+      "docsUrl": "https://opensource.docs.scylladb.com/stable/",
+      "icon": null
+    },
+    {
+      "id": "sentry",
+      "name": "Sentry",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.sentry.io/",
+      "icon": {
+        "id": "sentry",
+        "scope": "product",
+        "file": "assets/icons/devicon/sentry.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "snowflake",
+      "name": "Snowflake",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.snowflake.com/",
+      "icon": null
+    },
+    {
+      "id": "solr",
+      "name": "Apache Solr",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://solr.apache.org/guide/solr/latest/",
+      "icon": null
+    },
+    {
+      "id": "splunk",
+      "name": "Splunk",
+      "environment": null,
+      "category": "observabilidade-monitoramento",
+      "relatedIds": [],
+      "docsUrl": "https://docs.splunk.com/Documentation",
+      "icon": null
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "environment": null,
+      "category": "backend-linguagens-e-frameworks",
+      "relatedIds": [],
+      "docsUrl": "https://docs.spring.io/spring-boot/reference/",
+      "icon": {
+        "id": "spring",
+        "scope": "family",
+        "file": "assets/icons/spring.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "sql-server",
+      "name": "Microsoft SQL Server",
+      "environment": "Microsoft",
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/sql/sql-server/",
+      "icon": {
+        "id": "microsoftsqlserver",
+        "scope": "product",
+        "file": "assets/icons/devicon/microsoftsqlserver.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "svelte",
+      "name": "Svelte",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://svelte.dev/docs/",
+      "icon": {
+        "id": "svelte",
+        "scope": "product",
+        "file": "assets/icons/svelte.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "tableau",
+      "name": "Tableau",
+      "environment": null,
+      "category": "dados-etl-bi-integracao",
+      "relatedIds": [],
+      "docsUrl": "https://help.tableau.com/",
+      "icon": null
+    },
+    {
+      "id": "terraform",
+      "name": "Terraform",
+      "environment": null,
+      "category": "containers-iac-ci-cd-plataforma",
+      "relatedIds": [],
+      "docsUrl": "https://developer.hashicorp.com/terraform/docs",
+      "icon": {
+        "id": "terraform",
+        "scope": "product",
+        "file": "assets/icons/terraform.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "timescaledb",
+      "name": "TimescaleDB",
+      "environment": null,
+      "category": "series-temporais-grafos-vetores",
+      "relatedIds": [],
+      "docsUrl": "https://docs.timescale.com/",
+      "icon": null
+    },
+    {
+      "id": "traefik",
+      "name": "Traefik Proxy",
+      "environment": null,
+      "category": "api-rede-gateway-malha",
+      "relatedIds": [],
+      "docsUrl": "https://doc.traefik.io/traefik/",
+      "icon": {
+        "id": "traefikproxy",
+        "scope": "product",
+        "file": "assets/icons/traefik.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "trino",
+      "name": "Trino",
+      "environment": null,
+      "category": "busca-analiticos",
+      "relatedIds": [],
+      "docsUrl": "https://trino.io/docs/current/",
+      "icon": null
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "environment": null,
+      "category": "cache-coordenacao-em-memoria",
+      "relatedIds": [],
+      "docsUrl": "https://valkey.io/topics/",
+      "icon": null
+    },
+    {
+      "id": "vault",
+      "name": "HashiCorp Vault",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://developer.hashicorp.com/vault/docs",
+      "icon": {
+        "id": "vault",
+        "scope": "product",
+        "file": "assets/icons/vault.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "vertex-ai",
+      "name": "Google Vertex AI",
+      "environment": null,
+      "category": "ia-ml-modelos-e-plataformas",
+      "relatedIds": [],
+      "docsUrl": "https://cloud.google.com/vertex-ai/docs",
+      "icon": {
+        "id": "googlecloud",
+        "scope": "vendor",
+        "file": "assets/icons/devicon/googlecloud.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "vuejs",
+      "name": "Vue.js",
+      "environment": null,
+      "category": "frontend-web-mobile",
+      "relatedIds": [],
+      "docsUrl": "https://vuejs.org/guide/",
+      "icon": {
+        "id": "vuejs",
+        "scope": "product",
+        "file": "assets/icons/vuejs.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "yugabytedb",
+      "name": "YugabyteDB",
+      "environment": null,
+      "category": "bancos-relacionais",
+      "relatedIds": [],
+      "docsUrl": "https://docs.yugabyte.com/",
+      "icon": {
+        "id": "yugabytedb",
+        "scope": "product",
+        "file": "assets/icons/devicon/yugabytedb.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "zitadel",
+      "name": "ZITADEL",
+      "environment": null,
+      "category": "identidade-seguranca-segredos",
+      "relatedIds": [],
+      "docsUrl": "https://zitadel.com/docs",
+      "icon": null
+    }
+  ],
+  "attribution": {
+    "aws-architecture-icons": {
+      "version": "2026-07-31",
+      "license": null,
+      "termsUrl": "https://aws.amazon.com/architecture/icons/",
+      "sourceUrl": "https://aws.amazon.com/architecture/icons/",
+      "packageUrl": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip"
+    },
+    "azure-architecture-icons": {
+      "version": "V25",
+      "license": null,
+      "termsUrl": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "sourceUrl": "https://learn.microsoft.com/en-us/azure/architecture/icons/",
+      "packageUrl": "https://arch-center.azureedge.net/icons/Azure_Public_Service_Icons_V25.zip",
+      "includedTermsFile": "third_party/AZURE-ICON-TERMS.pdf",
+      "includedFaqFile": "third_party/AZURE-ICON-FAQ.pdf"
+    },
+    "devicon": {
+      "version": "32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+      "license": "MIT",
+      "licenseUrl": "https://github.com/devicons/devicon/blob/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/LICENSE",
+      "sourceUrl": "https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6",
+      "brandPolicyUrl": "https://github.com/devicons/devicon#license"
+    },
+    "microsoft-entra-icons": {
+      "version": "2023-10",
+      "license": null,
+      "termsUrl": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
+      "sourceFile": "third_party/MICROSOFT-ICON-TERMS.docx",
+      "provenanceFile": "assets/icons/ENTRA-SOURCE.json"
+    }
+  },
+  "revision": "490085f70a7b9fb343e8c7bd3ca1b6577f54fe32694749d6b7ff51a59d080ee2"
+}
