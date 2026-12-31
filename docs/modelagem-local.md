@@ -113,6 +113,22 @@ Os exemplos locais são sintéticos. Consulte a [validação da integração](va
 
 ## Consulta a partir da passagem
 
+### Sugestões sem plano
+
+Para consultar alternativas diretamente a partir dos requisitos, execute
+`node .\bin\nodiagranm.js model suggest-passage .\examples\passagem-mytools.json --limit 3`.
+O comando usa regras locais de termos explícitos e fichas do catálogo. Cada sugestão identifica
+os requisitos ou fatos de arquitetura e as fontes correspondentes. A saída informa também os
+requisitos sem correspondência. O limite vale por capacidade, de 1 a 20.
+
+As regras cobrem um vocabulário limitado. Menções negativas, hipóteses e termos ambíguos podem
+gerar correspondências. A ordem das opções não indica aprovação ou compatibilidade. Algumas
+opções são complementares e exigem análise de função, versão, restrições e custos. Os valores
+de custo e cota não são verificados por essa consulta. O comando não altera a passagem nem
+registra escolhas. Use a consulta com plano para restrições e decisões explícitas.
+
+### Consulta com plano
+
 `model advise-passage` reutiliza os requisitos e as fontes da passagem v1. O plano informa quais requisitos são RAS, quais etiquetas usar, necessidades, decisões e vínculos de arquitetura. Nenhuma classificação é inferida da redação dos fatos.
 
 ~~~powershell
