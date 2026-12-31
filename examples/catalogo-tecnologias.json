@@ -71,7 +71,7 @@
       "id": "cache",
       "parent": "azure",
       "kind": "container",
-      "role": "database",
+      "role": "cache",
       "name": "Cache de catálogo",
       "responsibility": "Mantém respostas derivadas com expiração definida.",
       "technology": "Redis",

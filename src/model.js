@@ -28,7 +28,7 @@ export function validate(model) {
   text(model.title, 'title', true, 100);
   text(model.environment, 'environment', true, 80);
   text(model.summary, 'summary', false, 300);
-  if (model.direction !== undefined && !['horizontal', 'vertical'].includes(model.direction)) fail('direction: use horizontal ou vertical.');
+  if (model.direction !== undefined && !['horizontal', 'vertical', 'auto'].includes(model.direction)) fail('direction: use horizontal, vertical ou auto.');
   list(model.people === undefined ? [] : model.people, 'people', 0, 20);
   list(model.nodes, 'nodes', 1, 40);
   list(model.instances, 'instances', 1, 80);
@@ -47,7 +47,7 @@ export function validate(model) {
       text(item.name, `${path}.name`, true, 80);
       text(item.technology, `${path}.technology`, false, 80);
       status(item, path);
-      const allowedRoles = category === 'people' ? ['user'] : category === 'nodes' ? ['hosting'] : ['web', 'mobile', 'queue', 'database', 'hosting'];
+      const allowedRoles = category === 'people' ? ['user'] : category === 'nodes' ? ['hosting'] : ['web', 'mobile', 'queue', 'database', 'cache', 'storage', 'hosting', 'data-grid', 'filesystem', 'network', 'security', 'event-stream', 'pubsub', 'block-storage'];
       if (item.role !== undefined && !allowedRoles.includes(item.role)) fail(`${path}.role: use ${allowedRoles.join(', ')}.`);
       if (item.icons !== undefined) {
         list(item.icons, `${path}.icons`, 0, 4);

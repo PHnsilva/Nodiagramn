@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "title": "Documentos de atendimento · Azure Blob Storage",
+  "summary": "Exemplo sintético: a aplicação guarda documentos como objetos. O símbolo de armazenamento é de família Azure, não uma alegação de logo exclusivo de Blob Storage.",
+  "environment": "Microsoft Azure · implantação ilustrativa",
+  "people": [
+    { "id": "agent", "name": "Agente de atendimento", "responsibility": "Anexa e consulta documentos de um atendimento." }
+  ],
+  "nodes": [
+    { "id": "azure", "name": "Microsoft Azure", "role": "hosting", "description": "Recursos de aplicação e armazenamento deste exemplo.", "icons": ["azure"] },
+    { "id": "app", "parent": "azure", "name": "Aplicação", "role": "hosting", "description": "Interface e serviço de documentos." },
+    { "id": "data", "parent": "azure", "name": "Dados de documentos", "role": "hosting", "description": "Metadados e objetos enviados pela aplicação." }
+  ],
+  "instances": [
+    { "id": "web", "parent": "app", "kind": "container", "role": "web", "name": "Portal de atendimento", "responsibility": "Permite anexar e localizar documentos.", "technology": "Vue.js", "icons": ["vue"] },
+    { "id": "api", "parent": "app", "kind": "container", "role": "hosting", "name": "API de documentos", "responsibility": "Autoriza operações e grava metadados.", "technology": "Azure App Service", "icons": ["azure-service-app-services"] },
+    { "id": "blob", "parent": "data", "kind": "container", "role": "storage", "name": "Objetos de atendimento", "responsibility": "Armazena o conteúdo binário dos documentos.", "technology": "Azure Blob Storage", "details": "Ícone oficial de família Azure Storage; avaliar conta, container, acesso, retenção e redundância.", "icons": ["azure-service-storage-container"] },
+    { "id": "metadata", "parent": "data", "kind": "container", "role": "database", "name": "Metadados", "responsibility": "Mantém referências e atributos dos documentos.", "technology": "Azure SQL Database", "icons": ["azure-service-sql-database"] }
+  ],
+  "relationships": [
+    { "from": "agent", "to": "web", "label": "Anexa ou consulta", "technology": "HTTPS" },
+    { "from": "web", "to": "api", "label": "Solicita operação", "technology": "HTTPS / JSON" },
+    { "from": "api", "to": "blob", "label": "Grava ou lê objeto", "technology": "Azure Storage API" },
+    { "from": "api", "to": "metadata", "label": "Persiste referência", "technology": "SQL" }
+  ]
+}

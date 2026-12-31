@@ -1,5 +1,4 @@
 import { readTechnologyIcon } from './catalog.js';
-import { systemIcons } from './uml-systems.js';
 import { umlWrap } from './uml-type.js';
 
 const escape = value => String(value).replace(/[&<>"']/gu, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' })[c]);

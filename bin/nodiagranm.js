@@ -16,6 +16,7 @@ Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
      node bin/nodiagranm.js catalog search TERMOS [--kind decisions|icons|all] [--limit 8] [--json]
      node bin/nodiagranm.js catalog show ID [--json]
      node bin/nodiagranm.js catalog icons search TERMOS [--limit 8] [--json]
+  --icon-pack ARQUIVO  Carregar ícones SVG locais autorizados nesta execução
      node bin/nodiagranm.js track modelo.json [-o saida.png] [--replace|--rebase]
      node bin/nodiagranm.js apply modelo.json --delta alteracoes.json [--dry-run|--apply]
      node bin/nodiagranm.js history modelo.json [--json]
@@ -30,8 +31,6 @@ Uso: node bin/nodiagranm.js entrada.json [-o saida.png] [--check]
   track registra revisão+PNG; apply valida o delta,
   apresenta diff sem gravação (--dry-run) ou aplica (--apply); history/revert consultam e restauram;
   recover restaura a última transação interrompida. Veja docs/evolucao-incremental.md.
-  Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
-  ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
   Catálogo offline: busca fichas técnicas revisadas ou marcas visuais locais. Resultados limitados;
   ícones não inferem tecnologias nem constituem recomendação. Veja docs/tecnologias.md.
   -h, --help    Mostrar ajuda
@@ -92,7 +91,18 @@ async function main(args) {
   console.log(`PNG: ${relative(process.cwd(), outputPath) || basename(outputPath)}`);
 }
 
-try { await main(process.argv.slice(2)); }
+async function withLocalIcons(args) {
+  const indexes = args.flatMap((arg, index) => arg === '--icon-pack' ? [index] : []);
+  if (indexes.length > 1) throw new InputError('--icon-pack: informe apenas um manifesto.');
+  if (indexes.length) {
+    const index = indexes[0], path = args[index + 1];
+    if (!path || path.startsWith('-')) throw new InputError('--icon-pack: informe o manifesto JSON.');
+    await (await import('../src/local-icons.js')).loadLocalIconPack(path);
+    args.splice(index, 2);
+  }
+  return main(args);
+}
+try { await withLocalIcons(process.argv.slice(2)); }
 catch (error) {
   const io = { ENOENT: 'Arquivo ou pasta não encontrado; confira os caminhos e crie a pasta de saída.', EACCES: 'Sem permissão para ler ou gravar o arquivo.', EPERM: 'Arquivo bloqueado ou sem permissão; feche o PNG e tente novamente.', EISDIR: 'Esperado um arquivo, mas o caminho é uma pasta.' };
   const dependency = ['ERR_MODULE_NOT_FOUND', 'MODULE_NOT_FOUND'].includes(error.code);

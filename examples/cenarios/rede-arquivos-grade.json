@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "direction": "auto",
+  "title": "Serviço de análise · rede e dados compartilhados",
+  "summary": "Exemplo sintético de aplicação atrás de um balanceador, com filtro web, grade em memória e arquivos compartilhados.",
+  "environment": "Implantação ilustrativa",
+  "people": [
+    { "id": "operator", "name": "Analista", "responsibility": "Consulta resultados da análise." }
+  ],
+  "nodes": [
+    { "id": "cloud", "name": "Ambiente de aplicação", "role": "hosting", "description": "Recursos de entrada, processamento e dados." }
+  ],
+  "instances": [
+    { "id": "waf", "parent": "cloud", "kind": "container", "role": "security", "name": "Filtro web", "technology": "AWS WAF", "icons": ["aws-waf"], "responsibility": "Avalia regras das requisições web." },
+    { "id": "gateway", "parent": "cloud", "kind": "container", "role": "network", "name": "Balanceador", "technology": "AWS Application Load Balancer", "icons": ["aws-elastic-load-balancing"], "responsibility": "Distribui tráfego aos destinos da aplicação." },
+    { "id": "app", "parent": "cloud", "kind": "container", "role": "hosting", "name": "Processador", "technology": "Aplicação", "responsibility": "Coordena consultas e prepara os resultados." },
+    { "id": "grid", "parent": "cloud", "kind": "container", "role": "data-grid", "name": "Grade em memória", "technology": "Apache Ignite", "icons": ["apacheignite"], "responsibility": "Mantém dados particionados para consultas distribuídas." },
+    { "id": "files", "parent": "cloud", "kind": "container", "role": "filesystem", "name": "Arquivos compartilhados", "technology": "Amazon EFS", "icons": ["aws-resource-res-storage-amazon-elastic-file-system-file-system"], "responsibility": "Disponibiliza arquivos por sistema de arquivos compartilhado." }
+  ],
+  "relationships": [
+    { "from": "operator", "to": "gateway", "label": "Consulta o portal", "technology": "HTTPS" },
+    { "from": "waf", "to": "gateway", "label": "Associa regras de proteção" },
+    { "from": "gateway", "to": "app", "label": "Distribui requisições" },
+    { "from": "app", "to": "grid", "label": "Consulta dados distribuídos" },
+    { "from": "app", "to": "files", "label": "Lê e grava arquivos", "technology": "NFS" }
+  ]
+}
