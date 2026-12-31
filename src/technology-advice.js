@@ -101,10 +101,18 @@ export function adviseTechnologies(input, { limit = 8 } = {}) {
     decisionsByNeed.get(d.needId).push(structuredClone(d));
   }
   const allCards = catalogCards();
+  const categories = new Set(allCards.map(card => card.category));
+  const kinds = new Set(allCards.map(card => card.technologyKind).filter(Boolean));
   const results = [];
   for (const need of needs.values()) {
-    object(need, 'need', ['id', 'role', 'tags', 'requirementIds', 'rasIds', 'constraints']);
-    if (!Object.hasOwn(roles, need.role) || need.role === 'user') fail('need.role: papel de tecnologia inválido.');
+    object(need, 'need', ['id', 'role', 'category', 'technologyKind', 'tags', 'requirementIds', 'rasIds', 'constraints']);
+    if (need.role !== undefined && (!Object.hasOwn(roles, need.role) || need.role === 'user')) fail('need.role: papel de tecnologia inválido.');
+    if (need.category !== undefined && !categories.has(need.category)) fail('need.category: categoria desconhecida.');
+    if (need.technologyKind !== undefined && !kinds.has(need.technologyKind)) fail('need.technologyKind: tipo de tecnologia desconhecido.');
+    if (need.role === undefined && need.category === undefined && need.technologyKind === undefined) fail('need: informe role, category ou technologyKind.');
+    const matches = card => (need.role === undefined || card.diagramRole === need.role) &&
+      (need.category === undefined || card.category === need.category) &&
+      (need.technologyKind === undefined || card.technologyKind === need.technologyKind);
     references(need.requirementIds, requirements, 'need.requirementIds'); references(need.rasIds, ras, 'need.rasIds');
     const desired = new Set([...tags(need.tags, 'need.tags'),
       ...[...(need.requirementIds ?? []).map(id => requirements.get(id)), ...(need.rasIds ?? []).map(id => ras.get(id))]
@@ -142,7 +150,7 @@ export function adviseTechnologies(input, { limit = 8 } = {}) {
       });
     }
     const chosen = approved.get(need.id);
-    const candidates = allCards.filter(card => card.diagramRole === need.role).map(card => {
+    const candidates = allCards.filter(matches).map(card => {
       const available = new Set([...(card.tags ?? []).map(tag), tag(card.category), tag(card.diagramRole ?? '')]);
       const matched = [...desired].filter(t => available.has(t));
       const checks = assess(card);
@@ -154,7 +162,9 @@ export function adviseTechnologies(input, { limit = 8 } = {}) {
       b.score - a.score || a.id.localeCompare(b.id, 'en'));
     const selected = chosen ? getTechnologyCard(chosen.technologyId) : undefined;
     results.push({ id: need.id, requirementIds: need.requirementIds ?? [], rasIds: need.rasIds ?? [],
-      approved: chosen ? { ...chosen, roleMatches: selected.diagramRole === need.role, checks: assess(selected) } : null,
+      approved: chosen ? { ...chosen, roleMatches: need.role === undefined || selected.diagramRole === need.role,
+        ...(need.category === undefined ? {} : { categoryMatches: selected.category === need.category }),
+        ...(need.technologyKind === undefined ? {} : { kindMatches: selected.technologyKind === need.technologyKind }), checks: assess(selected) } : null,
       decisions: decisionsByNeed.get(need.id) ?? [], candidates: candidates.slice(0, limit) });
   }
   return { version: 1, asOf: input.asOf, catalogVersion: digest(JSON.stringify(allCards)), needs: results,

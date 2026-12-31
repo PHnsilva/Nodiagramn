@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "asOf": "2026-12-14",
+  "rasIds": [
+    "RAS-01",
+    "RAS-02"
+  ],
+  "requirementTags": [
+    {
+      "id": "RF-02",
+      "tags": [
+        "authoring",
+        "animation"
+      ]
+    },
+    {
+      "id": "RF-07",
+      "tags": [
+        "fabric",
+        "build"
+      ]
+    },
+    {
+      "id": "RF-08",
+      "tags": [
+        "minecraft",
+        "animation"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "id": "editor",
+      "category": "engenharia-de-jogos",
+      "technologyKind": "authoring-tool",
+      "requirementIds": [
+        "RF-02"
+      ],
+      "constraints": [
+        {
+          "id": "C-01",
+          "kind": "require-tag",
+          "tag": "animation"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "category": "engenharia-de-jogos",
+      "technologyKind": "build-plugin",
+      "requirementIds": [
+        "RF-07"
+      ],
+      "rasIds": [
+        "RAS-01"
+      ],
+      "constraints": [
+        {
+          "id": "C-02",
+          "kind": "max-cost",
+          "metric": "mensal",
+          "unit": "BRL",
+          "region": "teste",
+          "value": 100,
+          "maxAgeDays": 30
+        }
+      ]
+    },
+    {
+      "id": "runtime",
+      "category": "engenharia-de-jogos",
+      "technologyKind": "animation-library",
+      "requirementIds": [
+        "RF-08"
+      ],
+      "constraints": [
+        {
+          "id": "C-03",
+          "kind": "min-quota",
+          "metric": "clipes",
+          "unit": "quantidade",
+          "region": "teste",
+          "value": 10,
+          "maxAgeDays": 30
+        }
+      ]
+    },
+    {
+      "id": "poses",
+      "category": "engenharia-de-jogos",
+      "technologyKind": "data-format",
+      "requirementIds": [
+        "RF-06"
+      ],
+      "tags": [
+        "poser"
+      ],
+      "constraints": []
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-01",
+      "needId": "editor",
+      "status": "proposed",
+      "technologyId": "blockbench",
+      "rationale": "Editor candidato para modelos com quadros-chave.",
+      "alternatives": [
+        "blender"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "evidence": [],
+  "architectureLinks": [
+    {
+      "needId": "editor",
+      "architectureIds": [
+        "AR-01"
+      ]
+    },
+    {
+      "needId": "build",
+      "architectureIds": [
+        "AR-04"
+      ]
+    }
+  ]
+}

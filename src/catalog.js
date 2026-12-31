@@ -1,9 +1,10 @@
 import { readFileSync } from 'node:fs';
 import iconKeys from '../data/icon-keys.json' with { type: 'json' };
+import { gameIcons, gameSymbols } from '../data/game-icons.js';
 
 // Keys and file paths are generated from pinned, reviewed icon sources. Input
 // JSON can select an ID, but can never provide a filesystem path or SVG markup.
-export const technologyIcons = Object.assign(Object.create(null), iconKeys);
+export const technologyIcons = Object.assign(Object.create(null), iconKeys, Object.fromEntries([...gameIcons, ...gameSymbols].map(({ id, name, file }) => [id, { name, file }])));
 // Readable labels for frequently used source IDs; the original SVGs stay unchanged.
 const displayNames = Object.freeze({
   apacheignite: 'Apache Ignite', apachekafka: 'Apache Kafka', postgresql: 'PostgreSQL',
