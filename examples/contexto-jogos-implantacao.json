@@ -1,0 +1,158 @@
+{
+  "reference": "escopo-jogos.md#topologia",
+  "model": {
+    "version": 1,
+    "diagram": "deployment",
+    "title": "Oficina de conteúdo de jogo",
+    "environment": "Ambiente sintético",
+    "nodes": [
+      {
+        "id": "author",
+        "name": "Estação de autoria"
+      },
+      {
+        "id": "buildHost",
+        "name": "Ambiente de build"
+      },
+      {
+        "id": "testHost",
+        "name": "Ambiente de teste"
+      }
+    ],
+    "instances": [
+      {
+        "id": "editor",
+        "parent": "author",
+        "kind": "container",
+        "name": "Editor de ativos",
+        "technology": "Blockbench",
+        "responsibility": "Editar geometria e clipes.",
+        "icons": [
+          "blockbench"
+        ]
+      },
+      {
+        "id": "validator",
+        "parent": "author",
+        "kind": "container",
+        "name": "Validador",
+        "responsibility": "Conferir referências de recursos."
+      },
+      {
+        "id": "builder",
+        "parent": "buildHost",
+        "kind": "container",
+        "name": "Build do mod",
+        "technology": "Fabric Loom",
+        "responsibility": "Compilar recursos validados."
+      },
+      {
+        "id": "runtime",
+        "parent": "testHost",
+        "kind": "container",
+        "name": "Runtime de teste",
+        "technology": "Fabric Loader",
+        "responsibility": "Carregar o mod."
+      },
+      {
+        "id": "animation",
+        "parent": "testHost",
+        "kind": "container",
+        "name": "Animação",
+        "technology": "GeckoLib",
+        "responsibility": "Executar animações suportadas."
+      },
+      {
+        "id": "packages",
+        "parent": "buildHost",
+        "kind": "container",
+        "name": "Repositório de pacotes",
+        "role": "storage",
+        "responsibility": "Guardar versões aprovadas."
+      }
+    ],
+    "relationships": [
+      {
+        "from": "editor",
+        "to": "validator",
+        "label": "Exporta recursos"
+      },
+      {
+        "from": "validator",
+        "to": "builder",
+        "label": "Entrega recursos validados"
+      },
+      {
+        "from": "builder",
+        "to": "runtime",
+        "label": "Entrega pacote de teste"
+      },
+      {
+        "from": "runtime",
+        "to": "animation",
+        "label": "Executa clipes"
+      },
+      {
+        "from": "builder",
+        "to": "packages",
+        "label": "Publica pacote aprovado"
+      }
+    ]
+  },
+  "links": [
+    {
+      "elementId": "author",
+      "architectureIds": [
+        "AR-01"
+      ]
+    },
+    {
+      "elementId": "buildHost",
+      "architectureIds": [
+        "AR-04"
+      ]
+    },
+    {
+      "elementId": "testHost",
+      "architectureIds": [
+        "AR-05"
+      ]
+    },
+    {
+      "elementId": "editor",
+      "architectureIds": [
+        "AR-01"
+      ]
+    },
+    {
+      "elementId": "validator",
+      "architectureIds": [
+        "AR-03"
+      ]
+    },
+    {
+      "elementId": "builder",
+      "architectureIds": [
+        "AR-04"
+      ]
+    },
+    {
+      "elementId": "runtime",
+      "architectureIds": [
+        "AR-05"
+      ]
+    },
+    {
+      "elementId": "animation",
+      "architectureIds": [
+        "AR-05"
+      ]
+    },
+    {
+      "elementId": "packages",
+      "architectureIds": [
+        "AR-07"
+      ]
+    }
+  ]
+}

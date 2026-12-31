@@ -14,3 +14,11 @@ Official Azure Public Service Icons V25. Package source and usage rules are list
 ## Microsoft Entra ID
 
 Separate official icon set dated 2023-10. This is not Devicon and is not licensed under its MIT license. Preserve `third_party/MICROSOFT-ICON-TERMS.docx` and provenance/hashes in `ENTRA-SOURCE.json`; follow https://learn.microsoft.com/en-us/entra/architecture/architecture-icons.
+
+## Simple Icons
+
+Blockbench and glTF SVGs are copied unchanged from https://github.com/simple-icons/simple-icons at bdb4f106a53f2468024038146b41b590200caa87. Preserve third_party/SIMPLE-ICONS-LICENSE.md and third_party/SIMPLE-ICONS-DISCLAIMER.md. CC0 does not grant trademark rights.
+
+## Símbolos de engenharia de jogos
+
+Os SVGs em assets/icons/game-symbols/ são símbolos funcionais criados para o Nodiagramn. Não representam marcas de fornecedores. A decisão de licença do código próprio permanece pendente, conforme AGENTS.md.

@@ -1,8 +1,11 @@
-import iconIndex from '../data/icon-index.json' with { type: 'json' };
+import baseIconIndex from '../data/icon-index.json' with { type: 'json' };
+import { gameIcons, gameSymbols } from '../data/game-icons.js';
 import { technologyCards } from '../data/technology-cards.js';
 import iconSources from '../data/icon-sources.json' with { type: 'json' };
 import { InputError } from './model.js';
 import { localTechnologyIcons, localIconForCard, technologyIconName } from './catalog.js';
+
+const iconIndex = [...baseIconIndex, ...gameIcons, ...gameSymbols];
 
 const normalize = value => String(value ?? '').normalize('NFKD').replace(/[\u0300-\u036f]/gu, '')
   .toLowerCase().replace(/[^a-z0-9]+/gu, ' ').trim();
@@ -97,7 +100,8 @@ function compactCard(card, details = false) {
     diagramRole: card.diagramRole, iconKey: local?.id ?? card.iconKey ?? null, iconScope: local?.scope ?? card.iconScope ?? null, tags: card.tags };
   return details ? { ...result, whenToConsider: card.whenToConsider, architectureFit: card.architectureFit,
     tradeoffs: card.tradeoffs, costModel: card.costModel, costFactors: card.costFactors,
-    docsUrl: card.docsUrl, pricingUrl: card.pricingUrl, licenseUrl: card.licenseUrl } : result;
+    docsUrl: card.docsUrl, pricingUrl: card.pricingUrl, licenseUrl: card.licenseUrl,
+    ...(card.technologyKind ? { technologyKind: card.technologyKind, compatibility: card.compatibility, license: card.license } : {}) } : result;
 }
 function compactIcon(icon, cards) {
   return { kind: 'icon', id: icon.id, name: icon.name, category: icon.category, source: icon.source,
@@ -140,6 +144,7 @@ function show(id, json, visualOnly = false) {
     else {
       console.log(`${value.name} [${value.category}]`);
       console.log(value.summary);
+      if (value.technologyKind) console.log("Tipo: " + value.technologyKind + "; compatibilidade: " + value.compatibility + "; licença: " + value.license);
       console.log(`Considere: ${value.whenToConsider}`);
       console.log(`Encaixe: ${value.architectureFit}`);
       console.log(`Limitações: ${value.tradeoffs}`);
@@ -147,7 +152,7 @@ function show(id, json, visualOnly = false) {
       console.log(`Documentação: ${value.docsUrl}`);
       if (value.pricingUrl) console.log(`Preços: ${value.pricingUrl}`);
       if (value.licenseUrl) console.log(`Licença/termos: ${value.licenseUrl}`);
-      if (value.icon) console.log(`Logo ${value.iconScope === 'vendor' ? 'do fornecedor' : value.iconScope === 'family' ? 'da família tecnológica' : 'do produto'}: ${value.icon.id} (${value.icon.source}); selecione explicitamente em icons.`);
+      if (value.icon) console.log(`Ícone ${value.iconScope === 'semantic' ? 'semântico' : value.iconScope === 'vendor' ? 'do fornecedor' : value.iconScope === 'family' ? 'da família tecnológica' : 'do produto'}: ${value.icon.id} (${value.icon.source}); selecione explicitamente em icons.`);
       if (value.icon?.terms?.notice) console.log(`Aviso do ícone: ${value.icon.terms.notice}`);
     }
     return;

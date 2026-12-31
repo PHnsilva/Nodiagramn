@@ -4,7 +4,7 @@ O catálogo serve a dois usos: consulta técnica durante a definição de uma ar
 
 ## O que contém
 
-Esta revisão contém 212 fichas em 15 famílias e 2.125 IDs visuais indexados. 164 fichas associam um logo e 48 mantêm `iconKey: null` por falta de correspondência suficientemente precisa. O checkout inclui 2.126 arquivos SVG e aproximadamente 6,97 MB de vetores. A consulta e a renderização são locais, sem SLM, API, busca remota ou nova dependência de execução. A [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) inclui serviços AWS, Azure, Google Cloud e Cloudflare, além de armazenamento em arquivos e bloco.
+Esta revisão contém 225 fichas em 16 famílias e 2.134 IDs visuais indexados. 168 fichas associam um logo, 9 fichas de jogos usam símbolo funcional e 48 mantêm `iconKey: null` por falta de correspondência suficientemente precisa. O checkout inclui 2.135 arquivos SVG e aproximadamente 6,97 MB de vetores. A consulta e a renderização são locais, sem SLM, API, busca remota ou nova dependência de execução. A [issue #45](https://github.com/PHnsilva/Nodiagramn/issues/45) inclui serviços AWS, Azure, Google Cloud e Cloudflare, além de armazenamento em arquivos e bloco.
 
 As fichas fornecem descrição, quando considerar a tecnologia, encaixe geral da família, limitações, fatores que afetam custo e links para documentação, preço ou termos. Os encaixes são orientações amplas: por exemplo, a ficha de banco relacional descreve características da família, sem provar que uma tecnologia é adequada a um sistema específico. Os fatores de custo não são estimativas nem preços. Confirme recursos, versões, regiões, contratos, licenças, quotas e preços atuais nos sites oficiais.
 
@@ -35,7 +35,7 @@ node .\bin\nodiagranm.js catalog icons categories --json
 
 `catalog search` procura fichas de decisão; `--kind icons` procura símbolos; `--kind all` combina as duas classes. `catalog icons search` limita a busca à biblioteca visual. `show` apresenta uma ficha ou a origem e os termos de um ícone. `categories` lista contagens. Todas as buscas são determinísticas, retornam no máximo 8 itens por padrão e aceitam `--limit` de 1 a 20. `--category` filtra pela chave devolvida por `categories` e `--json` facilita consumo por agentes. O modo padrão de decisão é compacto; `--details` acrescenta critérios de uso, limitações, custos e links oficiais sem aumentar o limite de resultados. `show` continua sendo a forma de obter uma ficha individual completa. O comando não serializa o catálogo inteiro em uma busca normal.
 
-Na busca por decisão, `iconKey` é a chave selecionável pelo diagrama, `iconScope` informa se é marca do produto, do fornecedor ou de uma família tecnológica, e `diagramRole` descreve a forma semântica sugerida quando aplicável. Os papéis de implantação incluem `cache` e `storage`; fichas com `diagramRole: null` usam forma genérica. A escolha deve ser comparada com o modelo real e declarada explicitamente. Para PNG C4, use a chave em `icons` e informe a tecnologia em texto; para UML, use `systems[].icon` e mantenha nome do sistema. Não inferir logo de `technology`, `name`, finalidade ou relações. As seis chaves antigas `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic` e `capacitor` permanecem válidas.
+Na busca por decisão, `iconKey` é a chave selecionável pelo diagrama, `iconScope` informa se é marca do produto, do fornecedor ou de uma família tecnológica, ou identifica um símbolo funcional, e `diagramRole` descreve a forma semântica sugerida quando aplicável. Os papéis de implantação incluem `cache` e `storage`; fichas com `diagramRole: null` usam forma genérica. A escolha deve ser comparada com o modelo real e declarada explicitamente. Para PNG C4, use a chave em `icons` e informe a tecnologia em texto; para UML, use `systems[].icon` e mantenha nome do sistema. Não inferir logo de `technology`, `name`, finalidade ou relações. As seis chaves antigas `azure`, `vue`, `rabbitmq`, `postgresql`, `ionic` e `capacitor` permanecem válidas.
 
 ## Conteúdo visual e proveniência
 
@@ -50,7 +50,7 @@ Os arquivos originais são copiados sem alteração e acompanhados pelo manifest
 
 O catálogo não redistribui os pacotes oficiais de serviços Google Cloud ou Cloudflare. As fichas usam a marca genérica do fornecedor, marcada com `iconScope: "vendor"`. O símbolo Azure de Blob Storage representa a família Storage. Formas próprias distinguem EFS e arquivos compartilhados, rede, segurança, grades de dados, fluxos e distribuição de eventos. Marcas e ícones identificam tecnologias declaradas sem indicar parceria ou endosso.
 
-Os papéis visuais são mais restritos que as categorias do catálogo. Aerospike usa a forma de banco. Hazelcast e Apache Ignite sugerem `data-grid` quando o componente exerce essa função. EFS, FSx, Azure Files e Filestore sugerem `filesystem`. EBS, discos gerenciados Azure e Persistent Disk sugerem `block-storage`. DNS e balanceadores sugerem `network`, e WAF sugere `security`. Kafka, Kinesis e Event Hubs sugerem `event-stream`, enquanto SNS, Pub/Sub e EventBridge sugerem `pubsub`. Descreva a função real no diagrama, especialmente para serviços que oferecem mais de uma modalidade. Durable Objects e Workers KV permanecem genéricos. 48 fichas não têm marca associada.
+Os papéis visuais são mais restritos que as categorias do catálogo. Aerospike usa a forma de banco. Hazelcast e Apache Ignite sugerem `data-grid` quando o componente exerce essa função. EFS, FSx, Azure Files e Filestore sugerem `filesystem`. EBS, discos gerenciados Azure e Persistent Disk sugerem `block-storage`. DNS e balanceadores sugerem `network`, e WAF sugere `security`. Kafka, Kinesis e Event Hubs sugerem `event-stream`, enquanto SNS, Pub/Sub e EventBridge sugerem `pubsub`. Descreva a função real no diagrama, especialmente para serviços que oferecem mais de uma modalidade. Durable Objects e Workers KV permanecem genéricos. 48 fichas anteriores não têm ícone associado e 9 fichas de jogos usam símbolos funcionais.
 
 ## Ícones locais autorizados
 
@@ -94,10 +94,14 @@ O primeiro comando verifica a estrutura local. O segundo é uma ferramenta de ma
 
 ## Manutenção
 
-Antes de acrescentar uma ficha, leia fontes oficiais do produto e registre descrição, critérios de uso, limites, fatores de custo e termos corretos. Não publique preços estáticos. Diferencie software, serviço gerenciado e marca; termos e licenças podem variar por edição e versão. Se não houver evidência ou marca com permissão clara, mantenha `iconKey: null` ou ofereça um resultado visual sem ficha. Não classifique um ícone visual como orientação arquitetural.
+Antes de acrescentar uma ficha, leia fontes oficiais do produto e registre descrição, critérios de uso, limites, fatores de custo e termos corretos. Não publique preços estáticos. Diferencie software, serviço gerenciado e marca; termos e licenças podem variar por edição e versão. Se não houver marca específica com permissão clara, mantenha a ausência de logo ou use um símbolo funcional identificado como tal. Não atribua ao fornecedor um símbolo genérico. Não classifique um ícone visual como orientação arquitetural.
 
 Os arquivos de importação ficam no checkout de desenvolvimento em `work/catalog-source/`, fora do conteúdo público. A reprodução do índice usa `node scripts/import-icon-catalog.mjs` quando as mesmas fontes fixadas estão staged nesse diretório. O script remove e recria somente as subpastas geradas do catálogo e copia os originais. Não execute sem as fontes completas disponíveis.
 
 ## Revisão de arquitetura de referência
 
 O contrato usa a base adaptável do [Triangulum](https://github.com/PHnsilva/Triangulum), consultada em README, AGENTS.md e documentos de arquitetura/diagramas para orientar entradas declarativas, exemplos genéricos, proveniência e decisões verificáveis. O Nodiagranm mantém sua CLI offline, os contratos e os limites de uso de marca; não copia o catálogo como substituto de análise específica.
+
+## Engenharia de jogos
+
+As 13 fichas de jogos distinguem carregadores, APIs, plugins de build, bibliotecas de animação, editores, motores e formatos. Blockbench e glTF usam marcas do Simple Icons; Blender e Godot usam o Devicon. Os demais usam símbolos funcionais próprios, identificados por `iconScope: "semantic"`. A presença do símbolo não indica uma marca oficial. As versões, licenças de ativos e compatibilidade entre ferramentas precisam de validação independente. Consulte [a validação](validacao-catalogo-jogos.md).

@@ -1,8 +1,16 @@
+import { gameIcons, gameSymbols } from './game-icons.js';
+import { gameTechnologies } from './game-technologies.js';
 import iconIndex from './icon-index.json' with { type: 'json' };
 
 // Curated, offline decision cards. Links point to product owners' documentation;
 // the catalog gives prompts for analysis, never automatic architecture decisions.
 const families = {
+  games: {
+    category: 'engenharia-de-jogos', role: null,
+    fit: 'Considere conforme o jogo alvo, pipeline de conteúdo, runtime e compatibilidade de versões. Separe ferramentas de autoria e build de bibliotecas e formatos consumidos em execução.',
+    costModel: 'A licença do software ou os termos do formato não cobrem automaticamente ativos, plugins, hardware, distribuição, suporte e operação. Verifique os termos da revisão escolhida.',
+    costFactors: ['licença e termos', 'hardware de autoria e build', 'plugins', 'ativos e distribuição', 'suporte e operação']
+  },
   relational: {
     category: 'bancos-relacionais', role: 'database',
     fit: 'Considere quando o modelo e as invariantes pedem relações, consultas declarativas e transações; valide carga, escala, HA, operação e estratégia de migração.',
@@ -112,6 +120,9 @@ const licensing = {
 // Row: id, display name, family, summary, consider, tradeoffs, docs, pricing,
 // license/terms, visual icon ID, extra search terms, optional cost note.
 const rows = [
+  ...gameTechnologies.map(g => [g.id, g.name, 'games', g.summary, g.consider, g.limits, g.docs, null, g.terms, g.icon ?? null, [g.kind, ...g.tags], g.kind === 'data-format'
+    ? 'O formato não tem preço de execução próprio. Verifique os termos da especificação, dos ativos e dos importadores, além dos custos de produção.'
+    : 'A licença indicada permite uso sob suas condições. Avalie separadamente hardware, plugins, ativos, distribuição, suporte e operação. Não há estimativa de custo neste catálogo.']),
   ['aws-fsx','Amazon FSx','cloud','Família de sistemas de arquivos gerenciados na AWS.','Quando a aplicação precisa de um sistema de arquivos compartilhado compatível com os protocolos e recursos de uma variante FSx.','Lustre, Windows File Server, ONTAP e OpenZFS têm características diferentes; valide protocolo, disponibilidade, throughput e backup.','https://docs.aws.amazon.com/fsx/','https://aws.amazon.com/fsx/pricing/',licensing.aws,'aws-fsx',['filesystem','file storage','shared files','nfs','smb']],
   ['azure-files','Azure Files','cloud','Compartilhamentos de arquivos gerenciados acessíveis por SMB, NFS ou API conforme a modalidade.','Quando aplicações precisam montar compartilhamentos de arquivos na nuvem ou em ambiente híbrido.','Valide protocolo, autenticação, redundância, desempenho e suporte regional da modalidade escolhida.','https://learn.microsoft.com/en-us/azure/storage/files/storage-files-introduction','https://azure.microsoft.com/en-us/pricing/details/storage/files/',licensing.azure,'azure-service-files',['filesystem','file storage','shared files','nfs','smb']],
   ['google-filestore','Google Cloud Filestore','cloud','Serviço gerenciado de arquivos compartilhados para workloads compatíveis com NFS.','Quando aplicações em Compute Engine ou GKE precisam de armazenamento de arquivos compartilhado.','Valide níveis de serviço, localização, capacidade provisionada, desempenho e proteção de dados.','https://cloud.google.com/filestore/docs/overview','https://cloud.google.com/filestore/pricing',licensing.google,'googlecloud',['google cloud','filesystem','file storage','shared files','nfs']],
@@ -421,11 +432,15 @@ const iconOverrides = {
   'apache-nifi': null, 'dagster': null, 'apache-beam': null,
   'mlflow': null, 'hugging-face-hub': null, 'openai-api': null
 };
-const knownIcons = new Set(iconIndex.map(icon => icon.id));
+const knownIcons = new Set([...iconIndex, ...gameIcons, ...gameSymbols].map(icon => icon.id));
+const gameSymbolByKind = { loader:'compute', 'api-library':'api', 'build-plugin':'delivery', 'animation-library':'animation', 'authoring-tool':'editor', 'game-engine':'game', 'data-format':'format' };
+const gameDetails = new Map(gameTechnologies.map(item => [item.id, item]));
 export const technologyCards = Object.freeze(rows.map(([id, name, familyId, summary, whenToConsider, tradeoffs, docsUrl, pricingUrl, licenseUrl, iconKey = id, tags = [], costNote]) => {
   const family = families[familyId];
   if (!family) throw new Error(`Família do catálogo ausente: ${familyId}`);
-  const selectedIcon = Object.hasOwn(iconOverrides, id) ? iconOverrides[id] : iconKey;
+  const game = gameDetails.get(id);
+  const originalIcon = Object.hasOwn(iconOverrides, id) ? iconOverrides[id] : iconKey;
+  const selectedIcon = originalIcon ?? (game ? 'game-symbol-' + gameSymbolByKind[game.kind] : null);
   if (selectedIcon && !knownIcons.has(selectedIcon)) throw new Error(`Ícone indisponível no catálogo: ${id} -> ${selectedIcon}`);
   const model = familyId === 'cloud' || familyId === 'identity' || familyId === 'api' || familyId === 'observability' || familyId === 'data'
     ? costNotes.managed
@@ -435,7 +450,8 @@ export const technologyCards = Object.freeze(rows.map(([id, name, familyId, summ
     : Object.hasOwn(diagramRoleOverrides, id) ? diagramRoleOverrides[id]
       : genericRoleFamilies.has(familyId) ? null : family.role;
   return Object.freeze({ id, name, category: family.category, diagramRole,
-    iconScope: !selectedIcon ? null : vendorLogoCards.has(id) ? 'vendor' : familyLogoCards.has(id) ? 'family' : 'product', summary, whenToConsider,
+    ...(game ? { technologyKind: game.kind, compatibility: game.compatibility, license: game.license } : {}),
+    iconScope: game && !originalIcon ? 'semantic' : !selectedIcon ? null : vendorLogoCards.has(id) ? 'vendor' : familyLogoCards.has(id) ? 'family' : 'product', summary, whenToConsider,
     architectureFit: family.fit, tradeoffs, costModel: costNote ?? model, costFactors: family.costFactors,
     docsUrl, pricingUrl: officialPricingUrl, licenseUrl: licenseUrl || null, iconKey: selectedIcon || null,
     tags: [...new Set([family.category, familyId, ...tags])] });
