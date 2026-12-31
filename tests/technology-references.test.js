@@ -21,7 +21,7 @@ test('exportação referencia tecnologias e ícones locais existentes', () => {
     const rel = relative(process.cwd(),path);
     assert.ok(!isAbsolute(rel) && !rel.startsWith('..') && existsSync(path), t.id);
     assert.ok(data.attribution[t.icon.source], t.id);
-    assert.ok(['product','vendor','family'].includes(t.icon.scope), t.id);
+    assert.ok(['product','vendor','family','semantic'].includes(t.icon.scope), t.id);
   }
   for (const id of ['aws-lambda','azure-functions','cloudflare-workers','entra']) {
     assert.ok(data.technologies.find(t => t.id === id)?.icon, id);

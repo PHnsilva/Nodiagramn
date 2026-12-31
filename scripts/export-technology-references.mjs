@@ -3,7 +3,9 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { technologyCards } from '../data/technology-cards.js';
-import icons from '../data/icon-index.json' with { type: 'json' };
+import baseIcons from '../data/icon-index.json' with { type: 'json' };
+import { gameIcons, gameSymbols } from '../data/game-icons.js';
+const icons = [...baseIcons, ...gameIcons, ...gameSymbols];
 import sources from '../data/icon-sources.json' with { type: 'json' };
 
 const root = fileURLToPath(new URL('../', import.meta.url));

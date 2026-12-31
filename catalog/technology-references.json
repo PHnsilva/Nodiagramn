@@ -961,6 +961,34 @@
       "icon": null
     },
     {
+      "id": "bedrock-animation-json",
+      "name": "Bedrock Animation JSON",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/animationsreference/examples/animationdefinitions/animation_document?view=minecraft-bedrock-stable",
+      "icon": {
+        "id": "game-symbol-format",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/format.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
+      "id": "bedrock-geometry-json",
+      "name": "Bedrock Geometry JSON",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://learn.microsoft.com/en-us/minecraft/creator/reference/content/schemasreference/schemas/minecraftschema_geometry_1.12.0",
+      "icon": {
+        "id": "game-symbol-format",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/format.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
       "id": "bigquery",
       "name": "Google BigQuery",
       "environment": null,
@@ -972,6 +1000,48 @@
         "scope": "vendor",
         "file": "assets/icons/devicon/googlecloud.svg",
         "source": "devicon"
+      }
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.blender.org/manual/en/latest/",
+      "icon": {
+        "id": "blender",
+        "scope": "product",
+        "file": "assets/icons/devicon/blender.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "blockbench",
+      "name": "Blockbench",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://blockbench.net/wiki/blockbench/formats/",
+      "icon": {
+        "id": "blockbench",
+        "scope": "product",
+        "file": "assets/icons/simple-icons/blockbench.svg",
+        "source": "simple-icons"
+      }
+    },
+    {
+      "id": "blockbench-bbmodel",
+      "name": "Blockbench .bbmodel",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://blockbench.net/wiki/docs/bbmodel/",
+      "icon": {
+        "id": "game-symbol-format",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/format.svg",
+        "source": "nodiagramn-game-symbols"
       }
     },
     {
@@ -1174,6 +1244,20 @@
         "scope": "vendor",
         "file": "assets/icons/cloudflare.svg",
         "source": "devicon"
+      }
+    },
+    {
+      "id": "cobblemon-poser-json",
+      "name": "Cobblemon Poser JSON",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://wiki.cobblemon.com/index.php?title=Poser",
+      "icon": {
+        "id": "game-symbol-format",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/format.svg",
+        "source": "nodiagramn-game-symbols"
       }
     },
     {
@@ -1408,6 +1492,48 @@
       }
     },
     {
+      "id": "fabric-api",
+      "name": "Fabric API",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://github.com/FabricMC/fabric-api",
+      "icon": {
+        "id": "game-symbol-api",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/api.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
+      "id": "fabric-loader",
+      "name": "Fabric Loader",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://github.com/FabricMC/fabric-loader",
+      "icon": {
+        "id": "game-symbol-compute",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/compute.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
+      "id": "fabric-loom",
+      "name": "Fabric Loom",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.fabricmc.net/develop/loom/",
+      "icon": {
+        "id": "game-symbol-delivery",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/delivery.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
       "id": "fastapi",
       "name": "FastAPI",
       "environment": null,
@@ -1459,6 +1585,34 @@
       }
     },
     {
+      "id": "geckolib",
+      "name": "GeckoLib",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://wiki.geckolib.com/",
+      "icon": {
+        "id": "game-symbol-animation",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/animation.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
+      "id": "geckolib-model-json",
+      "name": "GeckoLib Model JSON",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://wiki.geckolib.com/docs/geckolib5/making-models/exporting-the-files/",
+      "icon": {
+        "id": "game-symbol-format",
+        "scope": "semantic",
+        "file": "assets/icons/game-symbols/format.svg",
+        "source": "nodiagramn-game-symbols"
+      }
+    },
+    {
       "id": "github-actions",
       "name": "GitHub Actions",
       "environment": null,
@@ -1487,6 +1641,20 @@
       }
     },
     {
+      "id": "gltf",
+      "name": "glTF / GLB",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://www.khronos.org/gltf/",
+      "icon": {
+        "id": "gltf",
+        "scope": "product",
+        "file": "assets/icons/simple-icons/gltf.svg",
+        "source": "simple-icons"
+      }
+    },
+    {
       "id": "go",
       "name": "Go",
       "environment": null,
@@ -1497,6 +1665,20 @@
         "id": "go",
         "scope": "product",
         "file": "assets/icons/go.svg",
+        "source": "devicon"
+      }
+    },
+    {
+      "id": "godot",
+      "name": "Godot Engine",
+      "environment": null,
+      "category": "engenharia-de-jogos",
+      "relatedIds": [],
+      "docsUrl": "https://docs.godotengine.org/en/stable/",
+      "icon": {
+        "id": "godot",
+        "scope": "product",
+        "file": "assets/icons/devicon/godot.svg",
         "source": "devicon"
       }
     },
@@ -2785,7 +2967,22 @@
       "termsUrl": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
       "sourceFile": "third_party/MICROSOFT-ICON-TERMS.docx",
       "provenanceFile": "assets/icons/ENTRA-SOURCE.json"
+    },
+    "nodiagramn-game-symbols": {
+      "version": "1",
+      "license": "UNLICENSED",
+      "sourceUrl": "data/game-icons.js",
+      "termsUrl": "AGENTS.md",
+      "notice": "Símbolo funcional do Nodiagramn, sem representar um logo de fornecedor."
+    },
+    "simple-icons": {
+      "version": "bdb4f106a53f2468024038146b41b590200caa87",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/LICENSE.md",
+      "sourceUrl": "https://github.com/simple-icons/simple-icons/tree/bdb4f106a53f2468024038146b41b590200caa87",
+      "termsUrl": "https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/DISCLAIMER.md",
+      "includedTermsFile": "third_party/SIMPLE-ICONS-DISCLAIMER.md"
     }
   },
-  "revision": "490085f70a7b9fb343e8c7bd3ca1b6577f54fe32694749d6b7ff51a59d080ee2"
+  "revision": "040df5ffda36132d7c1623a22f01f48f0d63f2ef02f688911d8309222d8aba24"
 }
