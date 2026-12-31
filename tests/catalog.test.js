@@ -5,7 +5,9 @@ import { resolve, sep } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { technologyCards } from '../data/technology-cards.js';
-import iconIndex from '../data/icon-index.json' with { type: 'json' };
+import baseIconIndex from '../data/icon-index.json' with { type: 'json' };
+import { gameIcons, gameSymbols } from '../data/game-icons.js';
+const iconIndex = [...baseIconIndex, ...gameIcons, ...gameSymbols];
 import iconSources from '../data/icon-sources.json' with { type: 'json' };
 
 const root = resolve('.');
@@ -23,7 +25,7 @@ test('architecture cards cover broad enterprise categories and resolve declared 
     assert.match(card.docsUrl, /^https:\/\//u, card.id);
     assert.ok(card.pricingUrl === null || /(?:pric(?:e|ing)|plans?|cost|billing|rates?)/iu.test(card.pricingUrl), card.id);
     assert.ok(card.iconKey === null || icons.has(card.iconKey), `${card.id}: ${card.iconKey}`);
-    assert.ok([null, 'product', 'vendor', 'family'].includes(card.iconScope), card.id);
+    assert.ok([null, 'product', 'vendor', 'family', 'semantic'].includes(card.iconScope), card.id);
     assert.equal(card.iconScope === null, card.iconKey === null, card.id);
     assert.ok([null, 'database', 'queue', 'hosting', 'web', 'mobile', 'cache', 'storage', 'user', 'data-grid', 'filesystem', 'network', 'security', 'event-stream', 'pubsub', 'block-storage'].includes(card.diagramRole), card.id);
     assert.ok(card.tags.length >= 3, card.id);

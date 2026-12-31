@@ -28,5 +28,20 @@
     "termsUrl": "https://learn.microsoft.com/en-us/entra/architecture/architecture-icons",
     "sourceFile": "third_party/MICROSOFT-ICON-TERMS.docx",
     "provenanceFile": "assets/icons/ENTRA-SOURCE.json"
+  },
+  "simple-icons": {
+    "version": "bdb4f106a53f2468024038146b41b590200caa87",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/LICENSE.md",
+    "sourceUrl": "https://github.com/simple-icons/simple-icons/tree/bdb4f106a53f2468024038146b41b590200caa87",
+    "termsUrl": "https://github.com/simple-icons/simple-icons/blob/bdb4f106a53f2468024038146b41b590200caa87/DISCLAIMER.md",
+    "includedTermsFile": "third_party/SIMPLE-ICONS-DISCLAIMER.md"
+  },
+  "nodiagramn-game-symbols": {
+    "version": "1",
+    "license": "UNLICENSED",
+    "sourceUrl": "data/game-icons.js",
+    "termsUrl": "AGENTS.md",
+    "notice": "Símbolo funcional do Nodiagramn, sem representar um logo de fornecedor."
   }
 }

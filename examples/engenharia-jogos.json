@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "title": "Ferramentas de criação de jogos",
+  "environment": "Ambiente sintético",
+  "summary": "Exemplo ilustrativo de autoria, build e execução. A compatibilidade depende das versões escolhidas.",
+  "nodes": [
+    {
+      "id": "workstation",
+      "name": "Estação de autoria",
+      "role": "hosting"
+    },
+    {
+      "id": "build",
+      "name": "Ambiente de build e teste",
+      "role": "hosting"
+    }
+  ],
+  "instances": [
+    {
+      "id": "editor",
+      "parent": "workstation",
+      "kind": "container",
+      "role": "hosting",
+      "name": "Editor de modelos",
+      "technology": "Blockbench",
+      "responsibility": "Produz modelos e animações.",
+      "icons": [
+        "blockbench"
+      ]
+    },
+    {
+      "id": "loom",
+      "parent": "build",
+      "kind": "container",
+      "role": "hosting",
+      "name": "Build do mod",
+      "technology": "Fabric Loom",
+      "responsibility": "Prepara o build com versões compatíveis.",
+      "icons": [
+        "game-symbol-delivery"
+      ]
+    },
+    {
+      "id": "runtime",
+      "parent": "build",
+      "kind": "container",
+      "role": "hosting",
+      "name": "Runtime de teste",
+      "technology": "GeckoLib",
+      "responsibility": "Executa animações suportadas pelo mod.",
+      "icons": [
+        "game-symbol-animation"
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "from": "editor",
+      "to": "loom",
+      "label": "Entrega arquivos exportados"
+    },
+    {
+      "from": "loom",
+      "to": "runtime",
+      "label": "Entrega build de teste"
+    }
+  ]
+}
