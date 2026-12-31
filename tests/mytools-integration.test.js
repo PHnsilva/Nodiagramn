@@ -32,7 +32,7 @@ test('MyTools registra as três notações e detecta alteração de artefato', {
     const outputs = [];
     for (const [notation, extra] of [
       ['deployment', ['--context', resolve('examples/contexto-mytools-c4.json'), '--document-context', resolve('examples/contexto-passagem-documental.json')]],
-      ['usecase', ['--context', resolve('examples/contexto-mytools-uc.json')]],
+      ['usecase', []],
       ['activity', ['--case', 'UC-01']]
     ]) {
       const result = join(root, 'diagramas', notation + '-result.json');

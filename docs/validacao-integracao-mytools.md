@@ -11,3 +11,9 @@ Para repetir, disponibilize uma cópia autorizada do MyTools na revisão indicad
 ## Limites
 
 O teste verifica contratos e arquivos locais. A fidelidade dos fatos, a adequação arquitetural e os preços dependem de evidência do projeto. Não há chamadas a serviços de IA ou execução de tecnologias catalogadas. O resultado não mede consumo de tokens.
+
+## Ator explícito na passagem
+
+O mapeamento de casos de uso sem `--context` usa o nome do projeto como limite e o campo `actor` de cada caso. Ausência, listas aparentes e variações de grafia que diferem apenas em maiúsculas exigem contexto explícito ou correção da entrada. O reconhecimento é conservador e não verifica se dois nomes distintos representam o mesmo papel. Relações `include` e `extend` continuam exigindo contexto.
+
+Foi executada a geração dos seis Markdown canônicos e a reconstrução da passagem sintética do Dodocx na revisão `f07fe4cece5069e011a1b6f3dac6c1bbfed5e23c`. O Nodiagramn produziu e validou JSON e PNG de casos de uso sem contexto adicional. Testes locais cobrem múltiplos atores, ausência e ambiguidade, recorte por caso, procedência e precedência do contexto explícito.

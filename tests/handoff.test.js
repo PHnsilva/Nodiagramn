@@ -29,7 +29,9 @@ test('passagem conserva referências, revisão e pendências sem inferir topolog
   assert.equal(trace.revision, 'r1');
   assert.equal(trace.openQuestions[0].id, 'Q-01');
   assert.deepEqual(passage, before);
-  assert.throws(() => mapPassage(passage, 'usecase'), /context/u);
+  const withoutActor = structuredClone(passage);
+  delete withoutActor.useCases[0].actor;
+  assert.throws(() => mapPassage(withoutActor, 'usecase'), /context/u);
   assert.throws(() => mapPassage(passage, 'deployment'), /context/u);
   assert.throws(() => mapPassage(passage, 'activity', { caseId: 'missing' }), /não encontrado/u);
 });
@@ -74,7 +76,7 @@ test('rota admite etapas omitidas e revisão por etapa sem executar outras ferra
   assert.throws(() => selectDiagramRoute(invalid), /ordem/u);
 });
 
-test('casos de uso e implantação exigem contexto explícito e validam vínculos', async () => {
+test('casos de uso aceitam contexto explícito e implantação valida vínculos', async () => {
   const passage = await fixture('passagem-mytools.json');
   const context = await fixture('contexto-mytools-uc.json');
   const { model, trace } = mapPassage(passage, 'usecase', { context });
@@ -95,6 +97,46 @@ test('casos de uso e implantação exigem contexto explícito e validam vínculo
   passage.architecture = [];
   assert.throws(() => mapPassage(passage, 'deployment', { context: deployment }), /não há arquitetura/u);
 });
+
+test('casos de uso usam somente o ator explícito da passagem Dodocx sem contexto duplicado', async () => {
+  const passage = JSON.parse(await readFile('tests/fixtures/passagem-dodocx.json', 'utf8'));
+  const first = passage.useCases[0];
+  passage.useCases.push({ ...structuredClone(first), id: 'UC-02', name: 'Reservar título' },
+    { ...structuredClone(first), id: 'UC-03', name: 'Revisar catálogo', actor: 'Bibliotecário' });
+  const before = structuredClone(passage);
+  const { model, trace } = mapPassage(passage, 'usecase');
+  assert.equal(validate(model), model);
+  assert.equal(model.system, passage.project.name);
+  assert.deepEqual(model.actors.map(actor => actor.name), ['Leitor', 'Bibliotecário']);
+  assert.equal(model.relationships[0].from, model.relationships[1].from);
+  assert.notEqual(model.relationships[0].from, model.relationships[2].from);
+  assert.deepEqual(trace.elements.find(element => element.nativeId === model.actors[0].id).useCaseIds, ['UC-01', 'UC-02']);
+  assert.deepEqual(passage, before);
+  assert.deepEqual(mapPassage(passage, 'usecase').model, model);
+  assert.equal(mapPassage(passage, 'usecase', { caseId: 'UC-03' }).model.actors[0].name, 'Bibliotecário');
+  for (const actor of [undefined, null, '', ['Leitor'], 'Leitor / Revisor', 'Leitor ou Revisor', 'Leitor; Revisor', 'Leitor\nRevisor']) {
+    const invalid = structuredClone(passage);
+    invalid.useCases[0].actor = actor;
+    assert.throws(() => mapPassage(invalid, 'usecase'), /actor.*--context/u);
+  }
+  const ambiguous = structuredClone(passage);
+  ambiguous.useCases[1].actor = 'LEITOR';
+  assert.throws(() => mapPassage(ambiguous, 'usecase'), /ambíguas/u);
+  const context = await fixture('contexto-mytools-uc.json');
+  const explicit = mapPassage(passage, 'usecase', { caseId: 'UC-01', context });
+  assert.equal(explicit.model.system, context.system);
+  assert.equal(explicit.trace.contextReference, context.reference);
+});
+
+test('CLI gera casos de uso da passagem com ator sem --context', async () => inTemp(async dir => {
+  const output = join(dir, 'casos.json');
+  const result = run('handoff', 'map', resolve('tests/fixtures/passagem-dodocx.json'), '--diagram', 'usecase', '-o', output);
+  assert.equal(result.status, 0, result.stderr);
+  const model = JSON.parse(await readFile(output, 'utf8'));
+  assert.equal(model.actors[0].name, 'Leitor');
+  assert.equal(validate(model), model);
+  assert.ok((await readFile(join(dir, 'casos.png'))).length > 100);
+}));
 
 test('CLI gera JSON, PNG e rastreio, preserva originais e nunca sobrescreve saídas', async () => inTemp(async dir => {
   const passage = resolve('examples/passagem-mytools.json');

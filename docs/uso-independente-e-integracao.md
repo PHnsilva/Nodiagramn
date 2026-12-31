@@ -28,7 +28,13 @@ Para a revisão 5618f6a do MyTools, use `--omit-trace` junto de `--result`. O ra
 
 Atividades usam os passos de um caso de uso em sequência linear. O contexto opcional pode fornecer sistemas, raias, grupos e vínculos de passos. A CLI não deduz decisões ou exceções. Se houver vários casos, selecione um com `--case`. Confirme a sequência e complemente o modelo nativo quando necessário.
 
-Casos de uso exigem contexto com o limite do sistema, atores e associações explícitas. O contexto pode declarar sistemas, grupos, vínculos por caso e relações `include` e `extend` entre casos selecionados.
+Casos de uso podem usar o campo `actor` de cada caso da passagem. Sem `--context`, o nome do projeto define o limite do sistema e cada ator explícito recebe uma associação ao respectivo caso. Ator ausente, lista de atores ou grafias ambíguas exigem correção da passagem ou `--context`. A CLI não deduz relações `include` ou `extend`. O contexto explícito prevalece sobre esse mapeamento e pode declarar sistemas, grupos, vínculos por caso e relações `include` e `extend` entre casos selecionados.
+
+```powershell
+node .\bin\nodiagranm.js handoff map .\examples\passagem-mytools.json --diagram usecase -o .\work\casos.json
+```
+
+Os IDs dos atores são derivados do nome normalizado. A equivalência entre papéis com nomes diferentes exige revisão humana. Os vínculos de origem dos atores e casos constam do rastreio.
 
 ```powershell
 node .\bin\nodiagranm.js handoff map .\examples\passagem-mytools.json --diagram usecase --context .\examples\contexto-mytools-uc.json -o .\work\casos.json

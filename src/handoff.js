@@ -177,6 +177,33 @@ function validateNative(model) {
   return model;
 }
 
+// The passage provides one free-text actor per use case. Reject obvious lists
+// instead of guessing how to split roles. Explicit context handles those cases.
+function actorsFromPassage(cases) {
+  const actors = [], associations = [], actorCases = new Map(), spellings = new Map();
+  for (const item of cases) {
+    const value = item.actor;
+    if (typeof value !== 'string' || !value.trim() || value.length > 100 ||
+        /[\r\n,;|/+&\x00-\x1f\x7f]/u.test(value) || /\s(?:e|ou|and|or)\s/iu.test(value)) {
+      fail(item.id + '.actor: informe um único ator explícito ou forneça --context.');
+    }
+    const name = value.normalize('NFC').trim().replace(/\s+/gu, ' ');
+    const folded = name.toLocaleLowerCase('pt-BR');
+    if (spellings.has(folded) && spellings.get(folded) !== name) {
+      fail(item.id + '.actor: grafias ambíguas; padronize o ator ou forneça --context.');
+    }
+    spellings.set(folded, name);
+    const id = 'actor_' + hash(name).slice(0, 20);
+    if (!actorCases.has(id)) {
+      actors.push({ id, name });
+      actorCases.set(id, []);
+    }
+    actorCases.get(id).push(item.id);
+    associations.push({ actorId: id, useCaseId: item.id });
+  }
+  return { actors, associations, actorCases };
+}
+
 /** Map only explicit facts. Additional topology or actor associations must be supplied by the author. */
 export function mapPassage(passage, diagram, { caseId, context } = {}) {
   validatePassage(passage);
@@ -221,11 +248,19 @@ export function mapPassage(passage, diagram, { caseId, context } = {}) {
     notes.push('Passos em sequência linear. Decisões e exceções exigem confirmação do autor.');
   } else if (diagram === 'usecase') {
     if (!selected.length) fail('usecase exige casos de uso na passagem.');
-    if (context === undefined) fail('usecase exige --context com limite, atores e associações explícitos.');
-    object(context, 'contexto', ['reference', 'system', 'actors', 'associations', 'relationships', 'systems', 'groups', 'caseLinks']);
-    text(context.reference, 'contexto.reference'); text(context.system, 'contexto.system');
-    array(context.actors, 'contexto.actors', 1, 20);
-    array(context.associations, 'contexto.associations', 1, 160);
+    let actorCases;
+    if (context === undefined) {
+      const inferred = actorsFromPassage(selected);
+      actorCases = inferred.actorCases;
+      context = { system: passage.project.name, actors: inferred.actors, associations: inferred.associations };
+      array(context.actors, 'atores da passagem', 1, 20);
+      array(context.associations, 'associações da passagem', 1, 160);
+    } else {
+      object(context, 'contexto', ['reference', 'system', 'actors', 'associations', 'relationships', 'systems', 'groups', 'caseLinks']);
+      text(context.reference, 'contexto.reference'); text(context.system, 'contexto.system');
+      array(context.actors, 'contexto.actors', 1, 20);
+      array(context.associations, 'contexto.associations', 1, 160);
+    }
     const ids = new Map(selected.map(item => [item.id, nativeId(item.id)]));
     model = { version: 1, diagram, title: passage.project.name, system: context.system,
       actors: structuredClone(context.actors),
@@ -241,6 +276,7 @@ export function mapPassage(passage, diagram, { caseId, context } = {}) {
       for (const key of ['system', 'group', 'icon']) if (link[key] !== undefined) target[key] = link[key];
     }
     for (const item of selected) links.push({ nativeId: ids.get(item.id), ...provenance(passage, [item.id]) });
+    if (actorCases) for (const [id, caseIds] of actorCases) links.push({ nativeId: id, ...provenance(passage, caseIds) });
     for (const association of context.associations) {
       object(association, 'associação', ['actorId', 'useCaseId']);
       if (!ids.has(association.useCaseId)) fail('associação.useCaseId: caso ausente ou fora do recorte.');
@@ -251,7 +287,9 @@ export function mapPassage(passage, diagram, { caseId, context } = {}) {
       if (!['include', 'extend'].includes(rel.type) || !ids.has(rel.from) || !ids.has(rel.to)) fail('relação: informe include/extend entre casos selecionados.');
       model.relationships.push({ ...rel, from: ids.get(rel.from), to: ids.get(rel.to) });
     }
-    notes.push('Limite, atores e relações foram fornecidos pelo autor em contexto externo.');
+    notes.push(actorCases
+      ? 'Limite pelo nome do projeto e associações pelo ator explícito de cada caso. Include/extend exigem contexto explícito.'
+      : 'Limite, atores e relações foram fornecidos pelo autor em contexto externo.');
   } else {
     if (!(passage.architecture ?? []).length) fail('deployment exige fatos em architecture e topologia explícita em --context; não há arquitetura na passagem.');
     if (context === undefined) fail('deployment exige --context com topologia e vínculos explícitos.');
