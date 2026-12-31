@@ -546,3 +546,5 @@ export async function incrementalCommand(args) {
   }
   fail(`Comando incremental desconhecido: ${command}. Use query, track, apply, history, revert ou recover.`);
 }
+
+export { elements as modelElements };

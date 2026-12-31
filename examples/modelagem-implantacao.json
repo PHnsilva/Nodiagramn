@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "diagram": "deployment",
+  "title": "Biblioteca Aurora",
+  "environment": "Ambiente de demonstração",
+  "elements": [
+    {
+      "type": "node",
+      "id": "host",
+      "name": "Hospedagem local"
+    },
+    {
+      "type": "person",
+      "id": "reader",
+      "name": "Leitor",
+      "responsibility": "Consulta o acervo."
+    },
+    {
+      "type": "system",
+      "id": "portal",
+      "parent": "host",
+      "name": "Portal",
+      "responsibility": "Consulta títulos disponíveis.",
+      "group": "catalogo"
+    },
+    {
+      "type": "cache",
+      "id": "cache",
+      "kind": "container",
+      "parent": "host",
+      "name": "Cache de consulta",
+      "responsibility": "Mantém resultados recentes.",
+      "technologyId": "redis",
+      "group": "catalogo"
+    },
+    {
+      "type": "database",
+      "id": "store",
+      "kind": "container",
+      "parent": "host",
+      "name": "Acervo",
+      "responsibility": "Persiste títulos.",
+      "technologyId": "cassandra",
+      "group": "catalogo"
+    }
+  ],
+  "groups": [
+    {
+      "id": "catalogo",
+      "name": "Catálogo",
+      "kind": "module"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "r1",
+      "from": "reader",
+      "to": "portal",
+      "label": "Consulta"
+    },
+    {
+      "id": "r2",
+      "from": "portal",
+      "to": "cache",
+      "label": "Consulta cache"
+    },
+    {
+      "id": "r3",
+      "from": "portal",
+      "to": "store",
+      "label": "Consulta acervo"
+    }
+  ]
+}

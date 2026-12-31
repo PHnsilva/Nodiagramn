@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "asOf": "2026-01-15",
+  "rasIds": [],
+  "requirementTags": [
+    {
+      "id": "RF-01",
+      "tags": [
+        "consulta"
+      ]
+    }
+  ],
+  "needs": [
+    {
+      "id": "hosting",
+      "role": "hosting",
+      "tags": [
+        "local"
+      ],
+      "requirementIds": [
+        "RF-01"
+      ],
+      "rasIds": [],
+      "constraints": []
+    }
+  ],
+  "decisions": [],
+  "evidence": [],
+  "evidenceSources": [],
+  "architectureLinks": [
+    {
+      "needId": "hosting",
+      "architectureIds": [
+        "AR-01"
+      ]
+    }
+  ]
+}

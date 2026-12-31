@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "project": {
+    "id": "biblioteca",
+    "name": "Biblioteca Aurora"
+  },
+  "route": {
+    "mode": "sequence",
+    "entry": "diagrams",
+    "action": "model",
+    "stages": [
+      "diagrams",
+      "planning"
+    ],
+    "actions": {
+      "diagrams": "model",
+      "planning": "organize"
+    }
+  },
+  "request": {
+    "scope": "escopo-mytools.md",
+    "documents": [],
+    "inputFiles": [],
+    "handoff": "passagem-mytools.json"
+  },
+  "stages": [
+    {
+      "id": "diagrams",
+      "status": "pending",
+      "outputs": []
+    },
+    {
+      "id": "planning",
+      "status": "pending",
+      "outputs": []
+    }
+  ],
+  "events": []
+}

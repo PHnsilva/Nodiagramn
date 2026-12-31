@@ -254,3 +254,7 @@ A tipografia UML usa Inter SemiBold, peso 600, com ações e atores em 18 unidad
 `systems` declara até 20 sistemas `{id, name, icon?, mark?, external?}`. `icon` aceita uma chave local do catálogo, obtida com `nodiagranm catalog icons search TERMOS`; `mark` usa 1–3 letras/números para uma marca textual própria, sem SVG arbitrário. Escolha um ou outro. A ação referencia `system` por ID; o nome e o logo/marca ficam em uma faixa reservada abaixo da ação. A ausência de sistema ou ícone não gera símbolo genérico automaticamente. `icon` na ação continua opcional para resultados como recusa. `presentation.icons: false` oculta as marcas, mas mantém os nomes dos sistemas. Microsoft Entra ID exige identificação por nome junto ao logo e seus termos específicos em third_party/. Os exemplos são sintéticos, sem inferir a tecnologia de sistemas reais.
 
 Agrupamentos por módulo, processo ou camada: [contrato e recomendações](docs/agrupamentos.md).
+
+## Modelagem e integração opcional
+
+A CLI aceita modelos nativos e passagens MyTools v1. Consulte [modelagem local](docs/modelagem-local.md) e [uso independente e integração](docs/uso-independente-e-integracao.md). Para consultar tecnologias a partir de necessidades estruturadas, execute `node bin/nodiagranm.js model advise examples/necessidades-tecnologia.json`. O resultado exige revisão das evidências.

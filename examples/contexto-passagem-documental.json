@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "project": {
+    "id": "biblioteca",
+    "name": "Biblioteca Aurora"
+  },
+  "revision": "r1",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "reference": "escopo-mytools.md#consulta"
+    }
+  ],
+  "annotations": [
+    {
+      "elementId": "library",
+      "module": "Consulta",
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "decisionIds": [
+        "ADR-02"
+      ],
+      "implementation": "planned"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-02",
+      "status": "approved",
+      "statement": "Representar a aplicação na estação local.",
+      "rationale": "Topologia sintética explicitada no escopo de exemplo.",
+      "elementIds": [
+        "library"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ]
+}
