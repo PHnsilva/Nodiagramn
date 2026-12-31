@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "diagram": "usecase",
+  "title": "Biblioteca Aurora",
+  "system": "Biblioteca",
+  "elements": [
+    {
+      "type": "actor",
+      "id": "reader",
+      "name": "Leitor"
+    },
+    {
+      "type": "system",
+      "id": "portal",
+      "name": "Portal"
+    },
+    {
+      "type": "usecase",
+      "id": "query",
+      "name": "Consultar títulos",
+      "system": "portal",
+      "group": "catalogo"
+    }
+  ],
+  "groups": [
+    {
+      "id": "catalogo",
+      "name": "Catálogo",
+      "kind": "module"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "reader",
+      "to": "query",
+      "type": "association"
+    }
+  ]
+}

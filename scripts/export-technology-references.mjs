@@ -47,7 +47,7 @@ const revision = createHash('sha256').update(JSON.stringify(content)).digest('he
 const output = JSON.stringify({ ...content, revision }, null, 2)+'\n';
 const path = resolve(root, 'catalog/technology-references.json');
 if (process.argv.includes('--check')) {
-  if (!existsSync(path) || readFileSync(path,'utf8') !== output) {
+  if (!existsSync(path) || readFileSync(path,'utf8').replace(/\r\n/g,'\n') !== output) {
     console.error('A exportação do catálogo está desatualizada.');
     process.exitCode = 1;
   } else console.log('Exportação validada:', technologies.length, 'tecnologias.');

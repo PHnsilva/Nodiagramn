@@ -1,0 +1,39 @@
+{
+  "reference": "escopo-mytools.md#consulta",
+  "model": {
+    "version": 1,
+    "diagram": "deployment",
+    "title": "Biblioteca Aurora",
+    "environment": "Estação local",
+    "nodes": [
+      {
+        "id": "station",
+        "name": "Estação local"
+      }
+    ],
+    "instances": [
+      {
+        "id": "library",
+        "parent": "station",
+        "kind": "system",
+        "name": "Biblioteca",
+        "responsibility": "Consulta títulos disponíveis."
+      }
+    ],
+    "relationships": []
+  },
+  "links": [
+    {
+      "elementId": "station",
+      "architectureIds": [
+        "AR-01"
+      ]
+    },
+    {
+      "elementId": "library",
+      "architectureIds": [
+        "AR-01"
+      ]
+    }
+  ]
+}

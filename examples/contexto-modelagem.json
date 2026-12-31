@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "project": {
+    "id": "biblioteca",
+    "name": "Biblioteca Aurora"
+  },
+  "revision": "r1",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "reference": "arquitetura-sintetica.md#cache",
+      "revision": "r1"
+    }
+  ],
+  "annotations": [
+    {
+      "elementId": "cache",
+      "module": "Catálogo",
+      "technologyIds": [
+        "redis"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "decisionIds": [
+        "ADR-01"
+      ],
+      "implementation": "planned"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "ADR-01",
+      "status": "approved",
+      "statement": "Usar Redis para cache de consulta.",
+      "rationale": "Decisão sintética para demonstrar a passagem.",
+      "technologyId": "redis",
+      "alternatives": [],
+      "elementIds": [
+        "cache"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ]
+}

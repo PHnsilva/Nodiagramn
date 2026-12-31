@@ -136,6 +136,33 @@ test('usecase automatic vertical columns avoid bodies and labels for dense and l
   }
 });
 
+test('usecase keeps independent cases of each actor together to avoid crossed associations', async () => {
+  const source = {
+    version: 1, diagram: 'usecase', title: 'Catálogo sintético', system: 'Portal',
+    actors: [{ id: 'reader', name: 'Leitor' }, { id: 'reviewer', name: 'Revisor' }],
+    useCases: Array.from({ length: 6 }, (_, i) => ({ id: `case${i}`, name: `Objetivo ${i}` })),
+    relationships: [0, 1, 2, 3, 4, 5].map(i => ({ type: 'association', from: i === 0 || i === 5 ? 'reader' : 'reviewer', to: `case${i}` }))
+  };
+  const result = await render(source);
+  const ordered = [...source.useCases].sort((a, b) => result.boxes.get(a.id).y - result.boxes.get(b.id).y).map(c => c.id);
+  assert.equal(Math.abs(ordered.indexOf('case0') - ordered.indexOf('case5')), 1, 'reader cases stay adjacent');
+  const first = result.routes.find(r => r.from === 'reader' && r.to === 'case0');
+  const last = result.routes.find(r => r.from === 'reader' && r.to === 'case5');
+  const reviews = result.routes.filter(r => r.from === 'reviewer');
+  const intersects = (a, b, c, d) => {
+    const horizontal = Math.abs(a.y - b.y) < 0.01, otherHorizontal = Math.abs(c.y - d.y) < 0.01;
+    if (horizontal === otherHorizontal) return false;
+    if (!horizontal) return intersects(c, d, a, b);
+    return c.x > Math.min(a.x, b.x) + 0.01 && c.x < Math.max(a.x, b.x) - 0.01 &&
+      a.y > Math.min(c.y, d.y) + 0.01 && a.y < Math.max(c.y, d.y) - 0.01;
+  };
+  for (const one of [first, last]) for (const two of reviews) {
+    for (let i = 1; i < one.points.length; i++) for (let j = 1; j < two.points.length; j++) {
+      assert.ok(!intersects(one.points[i - 1], one.points[i], two.points[j - 1], two.points[j]), 'independent actors must not cross in this separable layout');
+    }
+  }
+});
+
 test('usecase multiline extend conditions stay within the diagram bounds', async () => {
   const source = model();
   const extend = source.relationships.find(r => r.type === 'extend');

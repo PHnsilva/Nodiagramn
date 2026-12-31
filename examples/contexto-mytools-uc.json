@@ -1,0 +1,16 @@
+{
+  "reference": "escopo-mytools.md#consulta",
+  "system": "Biblioteca Aurora",
+  "actors": [
+    {
+      "id": "reader",
+      "name": "Leitor"
+    }
+  ],
+  "associations": [
+    {
+      "actorId": "reader",
+      "useCaseId": "UC-01"
+    }
+  ]
+}

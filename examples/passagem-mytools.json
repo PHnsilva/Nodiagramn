@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "project": {
+    "id": "biblioteca",
+    "name": "Biblioteca Aurora"
+  },
+  "revision": "r1",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "reference": "escopo-mytools.md#consulta"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "statement": "Consultar títulos disponíveis.",
+      "acceptance": [
+        "A consulta lista títulos disponíveis."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-01",
+      "name": "Consultar títulos",
+      "actor": "Leitor",
+      "steps": [
+        "Informar o título.",
+        "Consultar a disponibilidade."
+      ],
+      "requirementIds": [
+        "RF-01"
+      ]
+    }
+  ],
+  "architecture": [
+    {
+      "id": "AR-01",
+      "statement": "A aplicação Biblioteca opera na estação local.",
+      "requirementIds": [
+        "RF-01"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "workItems": [],
+  "uiFlows": [],
+  "openQuestions": [
+    {
+      "id": "Q-01",
+      "question": "Há limite de resultados?",
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ]
+}

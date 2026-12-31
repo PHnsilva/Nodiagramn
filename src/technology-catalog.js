@@ -13,11 +13,20 @@ const cardsById = new Map(technologyCards.map(card => [card.id, card]));
 const iconsById = new Map(iconIndex.map(icon => [icon.id, icon]));
 const allIcons = () => [...iconIndex, ...localTechnologyIcons()];
 const cardsByIcon = new Map();
-for (const card of technologyCards) {
-  const key = localIconForCard(card.id)?.id ?? card.iconKey;
-  if (!key) continue;
-  if (!cardsByIcon.has(key)) cardsByIcon.set(key, []);
-  cardsByIcon.get(key).push(card);
+let indexedLocalCount = -1;
+function iconCards() {
+  const count = localTechnologyIcons().length;
+  if (count !== indexedLocalCount) {
+    cardsByIcon.clear();
+    for (const card of technologyCards) {
+      const key = localIconForCard(card.id)?.id ?? card.iconKey;
+      if (!key) continue;
+      if (!cardsByIcon.has(key)) cardsByIcon.set(key, []);
+      cardsByIcon.get(key).push(card);
+    }
+    indexedLocalCount = count;
+  }
+  return cardsByIcon;
 }
 
 function parseSearch(args, start, defaultKind) {
@@ -69,7 +78,7 @@ function scoreEntry(entry, query, type, associated = '') {
 function iconMatches(query) {
   return allIcons().map(original => {
     const icon = { ...original, name: technologyIconName(original.id) ?? original.name };
-    const cards = cardsByIcon.get(icon.id) ?? [];
+    const cards = iconCards().get(icon.id) ?? [];
     const associated = cards.flatMap(card => [card.name, card.summary, card.whenToConsider, ...(card.tags ?? [])]).join(' ');
     return { icon, cards, ...scoreEntry(icon, query, 'icon', associated) };
   }).filter(result => result.matched)
@@ -118,7 +127,7 @@ function cardDetail(card) {
   return { ...card, ...(local ? { iconKey: local.id, iconScope: local.scope } : {}), icon: icon ? { id: icon.id, name: icon.name, file: icon.file, source: icon.source, terms: source } : undefined };
 }
 function iconDetail(icon) {
-  const cards = cardsByIcon.get(icon.id) ?? [];
+  const cards = iconCards().get(icon.id) ?? [];
   return { ...icon, name: technologyIconName(icon.id) ?? icon.name, architectureCards: cards.map(card => card.id), sourceDetails: icon.sourceDetails ?? iconSources[icon.source] };
 }
 
@@ -195,4 +204,25 @@ export function technologyCatalogCommand(args) {
     return categories(true, rest[0] === '--json');
   }
   throw new InputError('Subcomando de catálogo inválido; use "nodiagranm catalog --help".');
+}
+
+// Programmatic access for structured modeling. No text is interpreted as a decision.
+export function getTechnologyCard(id) {
+  const card = cardsById.get(id);
+  if (!card) throw new InputError('Tecnologia desconhecida: ' + String(id) + '. Consulte catalog search.');
+  return compactCard(card, true);
+}
+
+export function searchTechnologyCards({ role, query = '', limit = 8 } = {}) {
+  if (!Number.isInteger(limit) || limit < 1 || limit > 20) throw new InputError('limit: use um número de 1 a 20.');
+  if (typeof query !== 'string' || query.length > 200) throw new InputError('query: informe até 200 caracteres.');
+  if (role !== undefined && (typeof role !== 'string' || !role)) throw new InputError('role: informe um papel de catálogo.');
+  const matches = query.trim() ? decisionMatches(query).map(item => item.card) :
+    [...technologyCards].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR') || a.id.localeCompare(b.id));
+  return matches.filter(card => role === undefined || card.diagramRole === role)
+    .slice(0, limit).map(card => compactCard(card, true));
+}
+
+export function catalogCards() {
+  return technologyCards.map(card => compactCard(card, true));
 }
