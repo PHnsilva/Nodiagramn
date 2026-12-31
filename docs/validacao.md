@@ -115,3 +115,11 @@ O benchmark usou `node scripts/benchmark.js simples implantacao denso cenarios/r
 | Cloudflare e AWS | 2.275 ms | 1.701–2.992 ms | 162,2 MiB | 975 × 4.511 |
 
 O resultado bruto fica em `work/benchmark/results.json`. Os tempos dependem da carga e do ambiente local. A medição não estabelece uma garantia de desempenho ou economia de tokens. `npm.cmd pack --dry-run --json --ignore-scripts` mediu 8.426.738 bytes compactados e 16.252.960 bytes descompactados, com 2.301 entradas. Nenhum pacote foi publicado.
+
+## Disposição de atores em casos de uso — 2026-12-31
+
+Uma regressão sintética com dois atores e associações intercaladas reproduziu a dispersão de casos independentes do mesmo ator. O layout agora ordena componentes de dependência pela afinidade com o ator e reserva os canais de associação pela distância. Grupos explícitos mantêm sua ordem. O teste verifica proximidade, ortogonalidade e ausência de cruzamentos entre atores nesse cenário. A técnica não garante ausência de cruzamentos em grafos compartilhados ou com grupos interligados.
+
+`node --test tests/*.test.js`, com a integração MyTools habilitada, aprovou 209 testes, sem falhas ou testes ignorados. Os cinco exemplos sintéticos de casos de uso foram renderizados com `--no-config` e permaneceram idênticos aos PNGs versionados. Foi inspecionado visualmente o exemplo agrupado por processo e uma renderização local do cenário de regressão, sem incorporar dados externos ao repositório.
+
+`node scripts/benchmark.js simples implantacao denso casos-de-uso casos-de-uso-processos atividades atividades-agrupadas` executou cinco processos com guarda de rede por exemplo. Os hashes foram determinísticos em todos os casos. As medianas de casos de uso e casos por processo foram 516 ms e 645 ms, com pico de 187 e 192 MiB. Atividades e atividades agrupadas mediram 660 ms e 666 ms, com pico de 182 e 190 MiB. Valores locais sujeitos à carga, sem garantia de desempenho.
