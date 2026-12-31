@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "project": {
+    "id": "oficina",
+    "name": "Oficina de conteúdo de jogo"
+  },
+  "revision": "r1",
+  "sources": [
+    {
+      "id": "SRC-01",
+      "reference": "escopo-jogos.md",
+      "revision": "r1"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "RF-01",
+      "kind": "functional",
+      "statement": "Cadastrar modelos e versões de ativos.",
+      "acceptance": [
+        "Cadastrar modelos e versões de ativos."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-02",
+      "kind": "functional",
+      "statement": "Editar modelos e texturas em ferramenta de autoria.",
+      "acceptance": [
+        "Editar modelos e texturas em ferramenta de autoria."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-03",
+      "kind": "functional",
+      "statement": "Registrar clipes e seus quadros-chave.",
+      "acceptance": [
+        "Registrar clipes e seus quadros-chave."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-04",
+      "kind": "functional",
+      "statement": "Validar nomes de ossos e canais de animação.",
+      "acceptance": [
+        "Validar nomes de ossos e canais de animação."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-05",
+      "kind": "functional",
+      "statement": "Exportar recursos no formato declarado pelo consumidor.",
+      "acceptance": [
+        "Exportar recursos no formato declarado pelo consumidor."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-06",
+      "kind": "functional",
+      "statement": "Associar estados a animações no arquivo de poses.",
+      "acceptance": [
+        "Associar estados a animações no arquivo de poses."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-07",
+      "kind": "functional",
+      "statement": "Compilar o mod com a versão de jogo declarada.",
+      "acceptance": [
+        "Compilar o mod com a versão de jogo declarada."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-08",
+      "kind": "functional",
+      "statement": "Executar testes de carregamento do mod.",
+      "acceptance": [
+        "Executar testes de carregamento do mod."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-09",
+      "kind": "functional",
+      "statement": "Revisar ativos antes da publicação.",
+      "acceptance": [
+        "Revisar ativos antes da publicação."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-10",
+      "kind": "functional",
+      "statement": "Publicar um pacote aprovado com identificação de versão.",
+      "acceptance": [
+        "Publicar um pacote aprovado com identificação de versão."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-11",
+      "kind": "functional",
+      "statement": "Consultar o histórico de publicação.",
+      "acceptance": [
+        "Consultar o histórico de publicação."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RF-12",
+      "kind": "functional",
+      "statement": "Reverter a publicação para uma versão anterior.",
+      "acceptance": [
+        "Reverter a publicação para uma versão anterior."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RAS-01",
+      "kind": "ras",
+      "statement": "Registrar versões do jogo, carregador e bibliotecas antes do build.",
+      "acceptance": [
+        "Registrar versões do jogo, carregador e bibliotecas antes do build."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    },
+    {
+      "id": "RAS-02",
+      "kind": "ras",
+      "statement": "Manter os arquivos de origem e os avisos de licença separados dos artefatos publicados.",
+      "acceptance": [
+        "Manter os arquivos de origem e os avisos de licença separados dos artefatos publicados."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ],
+      "dependsOn": []
+    }
+  ],
+  "useCases": [
+    {
+      "id": "UC-01",
+      "name": "Preparar modelo",
+      "steps": [
+        "Criar geometria e texturas.",
+        "Registrar a versão do modelo."
+      ],
+      "requirementIds": [
+        "RF-01",
+        "RF-02"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-02",
+      "name": "Criar animação",
+      "steps": [
+        "Selecionar os ossos.",
+        "Registrar quadros-chave.",
+        "Associar estados aos clipes."
+      ],
+      "requirementIds": [
+        "RF-03",
+        "RF-06"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-03",
+      "name": "Validar recursos",
+      "steps": [
+        "Ler os recursos exportados.",
+        "Conferir ossos e canais.",
+        "Registrar o resultado da validação."
+      ],
+      "requirementIds": [
+        "RF-04",
+        "RF-05"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-04",
+      "name": "Gerar pacote",
+      "steps": [
+        "Informar versões de jogo e dependências.",
+        "Executar o build.",
+        "Testar o carregamento do pacote."
+      ],
+      "requirementIds": [
+        "RF-07",
+        "RF-08",
+        "RAS-01"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-05",
+      "name": "Revisar publicação",
+      "steps": [
+        "Consultar o pacote validado.",
+        "Registrar a aprovação ou rejeição."
+      ],
+      "requirementIds": [
+        "RF-09"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-06",
+      "name": "Publicar pacote",
+      "steps": [
+        "Selecionar um pacote aprovado.",
+        "Registrar a versão publicada."
+      ],
+      "requirementIds": [
+        "RF-10",
+        "RAS-02"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-07",
+      "name": "Consultar histórico",
+      "steps": [
+        "Informar o pacote.",
+        "Listar versões e decisões."
+      ],
+      "requirementIds": [
+        "RF-11"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UC-08",
+      "name": "Reverter publicação",
+      "steps": [
+        "Selecionar uma versão anterior.",
+        "Registrar a reversão."
+      ],
+      "requirementIds": [
+        "RF-12"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "architecture": [
+    {
+      "id": "AR-01",
+      "statement": "A estação de autoria mantém os modelos e clipes editáveis.",
+      "requirementIds": [
+        "RF-02",
+        "RF-03"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-02",
+      "statement": "O editor exporta recursos para validação local.",
+      "requirementIds": [
+        "RF-05"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-03",
+      "statement": "O validador verifica referências entre ossos, poses e clipes.",
+      "requirementIds": [
+        "RF-04",
+        "RF-06"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-04",
+      "statement": "O executor de build recebe recursos validados e versões declaradas.",
+      "requirementIds": [
+        "RF-07",
+        "RAS-01"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-05",
+      "statement": "O ambiente de teste carrega o mod e registra o resultado.",
+      "requirementIds": [
+        "RF-08"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-06",
+      "statement": "A revisão registra a decisão sobre o pacote.",
+      "requirementIds": [
+        "RF-09"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-07",
+      "statement": "O repositório de pacotes guarda versões aprovadas.",
+      "requirementIds": [
+        "RF-10",
+        "RF-11"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-08",
+      "statement": "O serviço de publicação registra a reversão.",
+      "requirementIds": [
+        "RF-12"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "AR-09",
+      "statement": "A origem dos ativos e seus avisos são mantidos em separado.",
+      "requirementIds": [
+        "RAS-02"
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "workItems": [
+    {
+      "id": "WI-01",
+      "title": "Preparar modelo",
+      "requirementIds": [
+        "RF-01",
+        "RF-02"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-02",
+      "title": "Criar animação",
+      "requirementIds": [
+        "RF-03",
+        "RF-06"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-03",
+      "title": "Validar recursos",
+      "requirementIds": [
+        "RF-04",
+        "RF-05"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-04",
+      "title": "Gerar pacote",
+      "requirementIds": [
+        "RF-07",
+        "RF-08",
+        "RAS-01"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-05",
+      "title": "Revisar publicação",
+      "requirementIds": [
+        "RF-09"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-06",
+      "title": "Publicar pacote",
+      "requirementIds": [
+        "RF-10",
+        "RAS-02"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-07",
+      "title": "Consultar histórico",
+      "requirementIds": [
+        "RF-11"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "WI-08",
+      "title": "Reverter publicação",
+      "requirementIds": [
+        "RF-12"
+      ],
+      "dependsOn": [],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "uiFlows": [
+    {
+      "id": "UI-01",
+      "name": "Preparar modelo",
+      "useCaseIds": [
+        "UC-01"
+      ],
+      "steps": [
+        "Criar geometria e texturas.",
+        "Registrar a versão do modelo."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UI-02",
+      "name": "Criar animação",
+      "useCaseIds": [
+        "UC-02"
+      ],
+      "steps": [
+        "Selecionar os ossos.",
+        "Registrar quadros-chave.",
+        "Associar estados aos clipes."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UI-03",
+      "name": "Validar recursos",
+      "useCaseIds": [
+        "UC-03"
+      ],
+      "steps": [
+        "Ler os recursos exportados.",
+        "Conferir ossos e canais.",
+        "Registrar o resultado da validação."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UI-04",
+      "name": "Gerar pacote",
+      "useCaseIds": [
+        "UC-04"
+      ],
+      "steps": [
+        "Informar versões de jogo e dependências.",
+        "Executar o build.",
+        "Testar o carregamento do pacote."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    },
+    {
+      "id": "UI-05",
+      "name": "Revisar publicação",
+      "useCaseIds": [
+        "UC-05"
+      ],
+      "steps": [
+        "Consultar o pacote validado.",
+        "Registrar a aprovação ou rejeição."
+      ],
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ],
+  "openQuestions": [
+    {
+      "id": "Q-01",
+      "question": "Quais versões do jogo e das bibliotecas serão homologadas?",
+      "sourceIds": [
+        "SRC-01"
+      ]
+    }
+  ]
+}

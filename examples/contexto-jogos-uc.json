@@ -1,0 +1,52 @@
+{
+  "reference": "escopo-jogos.md#atores",
+  "system": "Oficina de conteúdo de jogo",
+  "actors": [
+    {
+      "id": "artist",
+      "name": "Artista"
+    },
+    {
+      "id": "developer",
+      "name": "Desenvolvedor"
+    },
+    {
+      "id": "reviewer",
+      "name": "Revisor"
+    }
+  ],
+  "associations": [
+    {
+      "actorId": "artist",
+      "useCaseId": "UC-01"
+    },
+    {
+      "actorId": "artist",
+      "useCaseId": "UC-02"
+    },
+    {
+      "actorId": "artist",
+      "useCaseId": "UC-03"
+    },
+    {
+      "actorId": "developer",
+      "useCaseId": "UC-04"
+    },
+    {
+      "actorId": "reviewer",
+      "useCaseId": "UC-05"
+    },
+    {
+      "actorId": "reviewer",
+      "useCaseId": "UC-06"
+    },
+    {
+      "actorId": "developer",
+      "useCaseId": "UC-07"
+    },
+    {
+      "actorId": "reviewer",
+      "useCaseId": "UC-08"
+    }
+  ]
+}
